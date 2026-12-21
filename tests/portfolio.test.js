@@ -1,0 +1,107 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const html = read("index.html");
+const scripts = Array.from(html.matchAll(/<script src="([^"]+)"/g), match => match[1]);
+const files = ["Code", "assets"].flatMap(dir =>
+  fs.readdirSync(path.join(root, dir), { recursive: true })
+    .map(file => dir + "/" + file.split(path.sep).join("/"))
+);
+const data = ["Code/data/projects.js", "Code/data/profile.js", "Code/JS/shared.js"].map(read).join("\n");
+const { projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft } = vm.runInNewContext(
+  data + "\n({ projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft })"
+);
+
+function assertLocal(file) {
+  assert.ok(files.includes(file), "Recurso ausente o con distinta capitalización: " + file);
+}
+
+test("El HTML enlaza recursos existentes y el JavaScript es válido", () => {
+  assert.ok(scripts.length > 0);
+  scripts.forEach(file => new vm.Script(read(file), { filename: file }));
+  for (const [, file] of html.matchAll(/(?:src|href)="((?:assets|Code)\/[^"]+)"/g)) assertLocal(file);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);
+  for (const group of skillGroups) assert.ok(ids.includes(group.icon));
+});
+
+test("Cada destino principal tiene su sección y encabezado", () => {
+  const nav = html.match(/<nav id="navigation"[\s\S]*?<\/nav>/)[0];
+  const destinations = [...nav.matchAll(/<a [^>]*href="#([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(destinations, ["inicio", "proyectos", "experiencia", "stack", "contacto"]);
+  for (const id of destinations) {
+    const section = html.match(new RegExp('<section id="' + id + '"[^>]*aria-labelledby="([^"]+)"'));
+    assert.ok(section && html.includes('<h1 id="' + section[1] + '"'), id);
+  }
+});
+
+test("El catálogo tiene IDs únicos, fichas completas e imágenes locales", () => {
+  assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
+  for (const project of projects) {
+    assert.match(project.id, /^[a-z0-9-]+$/);
+    assert.match(project.year, /^\d{4}$/);
+    for (const field of ["title", "category", "description", "alt", "technologies", "features"]) {
+      assert.ok(project[field].length > 0, project.id + " / " + field);
+    }
+    assertLocal(project.image);
+    assertLocal(project.cover || `assets/previews/${project.id}.webp`);
+    assert.equal(new URL(project.url).protocol, "https:");
+    if (project.repository) assert.equal(new URL(project.repository).hostname, "github.com");
+  }
+});
+
+test("El carrusel respeta las prioridades y los empates sin reordenar el catálogo", () => {
+  const order = vm.runInNewContext(read("Code/JS/components/carousel.js") + "\norderFeaturedProjects");
+  const items = [{ orden: null }, { id: "a", orden: 2 }, {}, { orden: 1 }, { id: "b", orden: 2 }];
+  const original = [...items];
+  assert.deepEqual(Array.from(order(items)), [original[3], original[1], original[4], original[0], original[2]]);
+  assert.deepEqual(items, original);
+  assert.deepEqual(Array.from(order([{ id: "a" }, { id: "b" }])), [{ id: "a" }, { id: "b" }]);
+});
+
+test("Las búsquedas ignoran mayúsculas y tildes y reconocen la tecnología R", () => {
+  const results = text => projects.filter(project => matchesProject(project, text));
+  assert.ok(results("INDIGENAS").some(item => item.id === "comunidades"));
+  assert.ok(results("   LeafLet  ").some(item => item.id === "biodiversidad"));
+  assert.ok(results("r").length > 0);
+  assert.ok(results("r").every(project => project.technologies.includes("R")));
+  assert.equal(results("").length, projects.length);
+  assert.equal(results("zzzzzzzzz").length, 0);
+});
+
+test("El perfil, las redes y los datos estructurados son coherentes", () => {
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(schema.sameAs.includes(contact.github) && schema.sameAs.includes(contact.linkedin));
+});
+
+test("La trayectoria tiene periodos, instituciones y actividades complementarias", () => {
+  assert.deepEqual(new Set(milestones.map(item => item.type)), new Set(["Experiencia", "Formación"]));
+  for (const item of milestones) {
+    assert.ok(item.title && item.start && item.institution);
+    if (item.end !== undefined) assert.match(item.end, /\d{4}$/);
+    if (item.license) assert.match(item.license, /^\d+$/);
+  }
+  assert.ok(academicActivities.length > 0);
+  for (const item of academicActivities) {
+    assert.ok(item.title && item.period);
+    assert.ok((item.institution && item.location) || item.description, item.title);
+  }
+});
+
+test("El borrador codifica signos y saltos de línea sin añadir destinatarios", () => {
+  const data = { name: "Ángela & Sol", email: "hola+web@example.com", message: "¿Mapas?\n#1 &cc=prueba@example.com" };
+  const draft = createDraft(contact.email, data);
+  const url = new URL(draft.href);
+  assert.equal(url.protocol, "mailto:");
+  assert.equal(url.pathname, contact.email);
+  assert.deepEqual([...url.searchParams.keys()], ["subject", "body"]);
+  assert.ok(url.searchParams.get("subject").includes(data.name));
+  assert.equal(url.searchParams.get("body"), draft.body);
+  assert.ok(draft.body.includes(data.email) && draft.body.includes(data.message));
+});

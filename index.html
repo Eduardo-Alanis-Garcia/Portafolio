@@ -1,48 +1,237 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio de Eduardo Alanis Garcia">
-  <title>Portafolio Eduardo Alanis Garcia</title>
-  <link rel="stylesheet" href="Code/styles.css">
-  <script src="Code/JS/funciones_extras.js" defer></script>
+  <meta name="description" content="Portafolio de Eduardo Alanís García, desarrollador web y analista de datos en Hidalgo, México. Mapas interactivos, aplicaciones geográficas y tableros de indicadores.">
+  <meta name="theme-color" content="#111112">
+  <meta name="author" content="Eduardo Alanís García">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Eduardo Alanís García · Desarrollo web y análisis de datos">
+  <meta property="og:description" content="Proyectos de cartografía, visualización de datos y desarrollo web en Hidalgo, México.">
+  <title>Eduardo Alanís García · Desarrollo web y análisis de datos</title>
+  <link rel="icon" href="assets/ea.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Code/css/base.css">
+  <link rel="stylesheet" href="Code/css/sidebar.css">
+  <link rel="stylesheet" href="Code/css/pages.css">
+  <link rel="stylesheet" href="Code/css/profile.css">
+  <link rel="stylesheet" href="Code/css/projects.css">
+  <script src="Code/JS/preferences.js"></script>
+  <script src="Code/data/profile.js" defer></script>
+  <script src="Code/data/projects.js" defer></script>
+  <script src="Code/JS/shared.js" defer></script>
+  <script src="Code/JS/project-view.js" defer></script>
+  <script src="Code/JS/components/navigation.js" defer></script>
+  <script src="Code/JS/components/home.js" defer></script>
+  <script src="Code/JS/components/carousel.js" defer></script>
+  <script src="Code/JS/components/projects.js" defer></script>
+  <script src="Code/JS/components/contact.js" defer></script>
+  <script src="Code/JS/components/profile.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Eduardo Alanís García",
+      "jobTitle": "Desarrollador web y analista de datos",
+      "sameAs": ["https://github.com/Eduardo-Alanis-Garcia", "https://www.linkedin.com/in/eduardo-alanis-garcia"]
+    }
+  </script>
 </head>
 <body>
-  <main class="page">
-    <header class="page-header">
-      <h1>Portafolio Eduardo Alanis Garcia</h1>
-    </header>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7.5 9 7.5v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M4 4h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM2 10h20"/></symbol>
+    <symbol id="briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M7 7v14M17 7v14"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M3.5 17A10 10 0 1 1 7 20.6L2 22z"/><path fill="currentColor" stroke="none" d="M9.6 6.8c-.2-.5-.4-.5-.8-.5H8c-.7 0-1.8 1.4-1.8 2.9 0 2.1 2.4 5.2 4.8 6.7 2.2 1.4 4.3 2.1 5.7 1.3.9-.5 1.3-1.2 1.3-2.3 0-.3-.2-.4-.5-.6l-2.4-1.1c-.4-.2-.6-.2-.9.2l-1 1.2c-.2.2-.4.2-.7.1a9 9 0 0 1-3.5-3.1c-.2-.3-.1-.5.1-.7l.9-1.1c.2-.3.2-.5.1-.8z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7.5 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-2.5a2 2 0 0 0-1.4-1.9l-3.1-1a2 2 0 0 0-2 .5L13 15.6A13 13 0 0 1 8.4 11l1.5-1.5a2 2 0 0 0 .5-2l-1-3.1A2 2 0 0 0 7.5 3Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 21.5v-3.2c-4 1.4-4-2-5.5-2.5m11.5 5.7V18a3.2 3.2 0 0 0-.9-2.5c3.2-.36 6.5-1.6 6.5-7a5.35 5.35 0 0 0-1.4-3.7 5 5 0 0 0-.15-3.4s-1.2-.38-4 1.4a13.4 13.4 0 0 0-6.1 0C6.2 1 5 1.4 5 1.4a5 5 0 0 0-.16 3.4 5.35 5.35 0 0 0-1.4 3.7c0 5.4 3.3 6.64 6.5 7A3.2 3.2 0 0 0 9 18v.3"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17m0-10v.1M11.5 17v-6.5m0 2.8c0-3.5 5-4 5 0V17" stroke-width="2.1"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15.2h8"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3 9.25 9.25 0 1 0 20.8 14.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="school" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></symbol>
+    <symbol id="tools" viewBox="0 0 24 24"><path d="M13 5a6 6 0 0 0-1.4 6.2l-8.2 7.1a2 2 0 0 0 2.9 2.9l7.1-8.2a6 6 0 0 0 7.8-7.5L17.5 9 15 6.5 18.5 3A6 6 0 0 0 13 5Z"/></symbol>
+  </svg>
 
-    <section class="catalog" aria-label="Catálogo de publicaciones">
-      <div id="product-grid" class="product-grid"></div>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <header class="mobile-header">
+    <a href="#inicio"><img src="assets/ea.svg" width="36" height="36" alt="">Eduardo Alanís</a>
+    <button id="open-menu" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
+      <svg aria-hidden="true"><use href="#menu"/></svg>Menú
+    </button>
+  </header>
+  <div id="sidebar-slot">
+    <aside class="sidebar" aria-label="Portafolio">
+      <div class="identity">
+        <a href="#inicio" aria-label="Eduardo Alanís García, inicio">
+          <img src="assets/ea.svg" width="44" height="44" alt="">
+          <span>Eduardo Alanís<span class="role">Analista de datos</span></span>
+        </a>
+        <button id="collapse" type="button" aria-label="Contraer barra lateral" aria-expanded="true" aria-controls="navigation">
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
+        <button id="close-menu" type="button" aria-label="Cerrar menú"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="sidebar-body">
+        <nav id="navigation" aria-label="Principal">
+          <div class="nav-heading">
+            <h2 class="eyebrow">Navegación</h2>
+            <button id="shortcuts" type="button" aria-label="Atajos de teclado del 1 al 5" aria-pressed="true">
+              <svg aria-hidden="true"><use href="#keyboard"/></svg>
+            </button>
+          </div>
+          <a href="#inicio" aria-current="page" aria-keyshortcuts="1"><svg aria-hidden="true"><use href="#home"/></svg><span>Inicio</span><kbd aria-hidden="true">1</kbd></a>
+          <a href="#proyectos" aria-keyshortcuts="2"><svg aria-hidden="true"><use href="#folder"/></svg><span>Proyectos</span><kbd aria-hidden="true">2</kbd></a>
+          <a href="#experiencia" aria-keyshortcuts="3"><svg aria-hidden="true"><use href="#briefcase"/></svg><span>Experiencia</span><kbd aria-hidden="true">3</kbd></a>
+          <a href="#stack" aria-keyshortcuts="4"><svg aria-hidden="true"><use href="#layers"/></svg><span>Stack y habilidades</span><kbd aria-hidden="true">4</kbd></a>
+          <a href="#contacto" aria-keyshortcuts="5"><svg aria-hidden="true"><use href="#mail"/></svg><span>Contacto</span><kbd aria-hidden="true">5</kbd></a>
+        </nav>
+        <section class="connections" aria-labelledby="connect-title">
+          <h2 class="eyebrow" id="connect-title">Conectar</h2>
+          <div id="social-links"></div>
+        </section>
+      </div>
+      <div class="sidebar-base">
+        <button type="button" id="theme" role="switch" aria-checked="true" aria-label="Modo oscuro">
+          <svg aria-hidden="true"><use href="#moon"/></svg><span>Modo oscuro</span><span class="switch" aria-hidden="true"></span>
+        </button>
+      </div>
+    </aside>
+  </div>
+  <dialog id="drawer" aria-label="Menú de navegación"></dialog>
+
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" class="page" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="intro">
+          <div class="location"><span class="signal"></span>Hidalgo, México<time id="local-time" aria-label="Hora local"></time></div>
+          <h1 id="home-title">Hola, soy Eduardo<span class="period">.</span><span class="profession">Desarrollador web<br>y analista de datos.</span></h1>
+          <p>Transformo datos geográficos y estadísticos en mapas interactivos, tableros y aplicaciones web para entender mejor el territorio.</p>
+          <div class="actions">
+            <a class="button primary" href="#proyectos">Ver proyectos <span class="arrow-disc"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+            <button type="button" class="button secondary" data-copy><svg aria-hidden="true"><use href="#copy"/></svg><span>Copiar correo</span></button>
+          </div>
+        </div>
+        <div class="terrain" aria-hidden="true">
+          <div class="model">
+            <img src="assets/relieve.webp" alt="" width="1200" height="960" fetchpriority="high">
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+      <section class="featured" aria-labelledby="featured-title" aria-roledescription="carrusel">
+        <div class="section-heading">
+          <h2 id="featured-title">Proyectos destacados</h2>
+          <button type="button" id="carousel-toggle" aria-controls="featured-grid" hidden>
+            <svg aria-hidden="true"><use href="#pause"/></svg>
+          </button>
+          <a href="#proyectos" class="more" id="all-projects">Ver todos <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div id="featured-grid"><div class="carousel-track"></div></div>
+      </section>
+      <section class="overview" aria-labelledby="about-title">
+        <h2 id="about-title">Sobre mí</h2>
+        <p>Soy Eduardo Alanís García. Trabajo con información pública de Hidalgo. Me interesa cómo cambia la vida de las personas según dónde viven, desde el tiempo que tardan en llegar a un centro de salud hasta las rutas de transporte que tienen a su alcance.</p>
+        <p>Desde 2024 he trabajado en infografías, análisis territoriales y herramientas de consulta para el estado. Complemento esta práctica con mi formación en ciencia de datos en INFOTEC.</p>
+        <div class="actions">
+          <a class="more" href="#experiencia">Experiencia y formación <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="more" href="#stack">Stack y habilidades <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+      <noscript>Activa JavaScript para explorar el catálogo y el resto de secciones. También puedes visitar <a href="https://github.com/Eduardo-Alanis-Garcia">mi perfil de GitHub</a> o escribirme a <a href="mailto:eag.eleven1@gmail.com">eag.eleven1@gmail.com</a>.</noscript>
     </section>
 
-    <section class="platforms" aria-labelledby="platforms-title">
-      <h2 id="platforms-title">Nota:</h2>
-      <p class="platforms-copy">
-        Estas son algunas de las plataformas web públicas que he realizado y que puedes visitar. Mis proyectos suelen aparecer en:
-      </p>
-      <ul class="platform-list">
-        <li>
-          <a href="https://sigeh.hidalgo.gob.mx/" target="_blank" rel="noopener noreferrer">
-            SIGEH Hidalgo
-          </a>
-        </li>
-        <li>
-          <a href="https://labpoliticas.hidalgo.gob.mx/" target="_blank" rel="noopener noreferrer">
-            Laboratorio de Políticas Públicas
-          </a>
-        </li>
-      </ul>
-      <p class="maintenance-note">
-        Si alguno de los enlaces aparece caído, es debido al mantenimiento de las páginas del Gobierno.
-      </p>
-      <p class="github-note">
-        Puedes ver mi perfil de trabajo en
-        <a href="https://github.com/Eduardo-Alanis-Garcia" target="_blank" rel="noopener noreferrer">GitHub</a>.
-      </p>
+    <section id="proyectos" class="page" aria-labelledby="projects-title" hidden>
+      <header class="page-header">
+        <h1 id="projects-title">Proyectos<span class="period">.</span></h1>
+        <p>Mapas, tableros y estudios que he desarrollado o en los que he colaborado para el estado de Hidalgo.</p>
+      </header>
+      <div class="catalog-tools">
+        <div id="categories" class="filters" role="group" aria-label="Filtrar por categoría"></div>
+        <label class="search">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" id="search-projects" placeholder="Buscar proyectos" aria-label="Buscar por proyecto o tecnología" maxlength="100">
+        </label>
+      </div>
+      <p id="result-count" role="status"></p>
+      <div id="catalog" class="project-grid"></div>
+      <button type="button" id="reset-search" class="button secondary" hidden>Limpiar filtros</button>
+      <section class="overview" aria-labelledby="sources">
+        <h2 id="sources">Plataformas de publicación</h2>
+        <p>También puedes consultar mi trabajo en estos portales del Gobierno de Hidalgo. Algunas aplicaciones pueden quedar fuera de servicio durante tareas de mantenimiento.</p>
+        <div class="actions">
+          <a class="more" href="https://sigeh.hidalgo.gob.mx/" target="_blank" rel="noopener noreferrer">SIGEH Hidalgo <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="more" href="https://labpoliticas.hidalgo.gob.mx/" target="_blank" rel="noopener noreferrer">Laboratorio de Políticas Públicas <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </section>
     </section>
+
+    <section id="experiencia" class="page" aria-labelledby="experience-title" hidden>
+      <header class="page-header">
+        <h1 id="experience-title">Experiencia <span>y formación</span><span class="period">.</span></h1>
+        <p>Mi trayectoria en el análisis de información pública y la ciencia de datos.</p>
+      </header>
+      <div id="timeline-filters" class="filters" role="group" aria-label="Filtrar trayectoria"></div>
+      <ol id="timeline"></ol>
+    </section>
+
+    <section id="stack" class="page" aria-labelledby="stack-title" hidden>
+      <header class="page-header">
+        <h1 id="stack-title">Stack <span>y habilidades</span><span class="period">.</span></h1>
+        <p>Las herramientas y técnicas que uso para analizar datos, representar el territorio y construir aplicaciones web.</p>
+      </header>
+      <div id="skills"></div>
+      <a class="button primary" href="#proyectos">Ver proyectos <span class="arrow-disc"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    </section>
+
+    <section id="contacto" class="page" aria-labelledby="contact-title" hidden>
+      <header class="page-header">
+        <h1 id="contact-title">Hablemos<span class="period">.</span></h1>
+        <p>¿Tienes un proyecto en mente o alguna pregunta sobre mi trabajo? Cuéntame qué necesitas.</p>
+      </header>
+      <div class="contact-layout">
+        <section aria-label="Canales de contacto">
+          <div id="channels"></div>
+          <button type="button" class="button secondary" data-copy><svg aria-hidden="true"><use href="#copy"/></svg><span>Copiar correo</span></button>
+        </section>
+        <form id="message-form">
+          <h2>Escríbeme</h2>
+          <label>Nombre<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*" title="Escribe tu nombre"></label>
+          <label>Correo electrónico<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+          <label>Mensaje<textarea name="message" required rows="5" maxlength="1200"></textarea></label>
+          <p>Se abrirá tu aplicación de correo con el mensaje listo para revisar y enviar.</p>
+          <button type="submit" class="button primary">Preparar correo <span class="arrow-disc"><svg aria-hidden="true"><use href="#external"/></svg></span></button>
+          <div id="draft-help" hidden>
+            <p>Si no se abrió tu correo, copia el mensaje y envíalo a <a id="recipient"></a>.</p>
+            <button type="button" class="more" id="copy-message">Copiar mensaje</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer><span>© <span id="year"></span> Eduardo Alanís García</span><a href="#contacto" class="more">Contacto <svg aria-hidden="true"><use href="#external"/></svg></a></footer>
   </main>
+  <dialog id="project-detail" aria-labelledby="detail-title">
+    <form method="dialog"><button type="submit" aria-label="Cerrar proyecto" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div id="project-body"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
 </body>
 </html>
