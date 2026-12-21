@@ -55,7 +55,7 @@
     }
     pages.forEach(page => { page.hidden = page !== section; });
     const heading = section.querySelector("h1");
-    document.title = section === pages[0] ? homeTitle : heading.textContent.replace(/\.$/, "") + " · Eduardo Alanís García";
+    document.title = section === pages[0] ? homeTitle : heading.textContent.replace(/\.$/, "") + " · " + homeTitle;
     if (!initial) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });

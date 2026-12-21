@@ -80,6 +80,19 @@ test("El perfil, las redes y los datos estructurados son coherentes", () => {
   assert.ok(schema.sameAs.includes(contact.github) && schema.sameAs.includes(contact.linkedin));
 });
 
+test("Al compartir el enlace se usan el título de la pestaña y la foto del CV", () => {
+  const meta = Object.fromEntries(
+    Array.from(html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)"/g), ([, key, value]) => [key, value])
+  );
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  const photo = "assets/foto-cv-preview.jpg";
+  assertLocal(photo);
+  for (const prefix of ["og", "twitter"]) {
+    assert.equal(meta[prefix + ":title"], title);
+    assert.equal(meta[prefix + ":image"], new URL(photo, meta["og:url"]).href);
+  }
+});
+
 test("La trayectoria tiene periodos, instituciones y actividades complementarias", () => {
   assert.deepEqual(new Set(milestones.map(item => item.type)), new Set(["Experiencia", "Formación"]));
   for (const item of milestones) {

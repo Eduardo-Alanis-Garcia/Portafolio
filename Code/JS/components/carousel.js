@@ -16,7 +16,6 @@ function setupProjectCarousel(items, onOpen) {
 
   const toggle = section.querySelector("#carousel-toggle");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const canHover = matchMedia("(hover: hover)");
   const pixelsPerSecond = 28;
   const wrap = index => (index % total + total) % total;
   const buttons = cards.map(card => card.querySelector("button"));
@@ -33,9 +32,8 @@ function setupProjectCarousel(items, onOpen) {
 
   function updatePlayback() {
     cancelAnimationFrame(autoFrame);
-    const hovering = canHover.matches && section.matches(":hover");
     const focused = section.querySelector(":focus-visible, .project :focus");
-    const stopped = toggle.hidden || paused || hovering || !visible || document.hidden ||
+    const stopped = toggle.hidden || paused || !visible || document.hidden ||
       touch || destination !== null || (focused && focused !== toggle) || document.querySelector("dialog[open]");
     if (stopped) return;
 
@@ -149,8 +147,6 @@ function setupProjectCarousel(items, onOpen) {
     touch = null;
     updatePlayback();
   });
-  section.addEventListener("pointerenter", updatePlayback);
-  section.addEventListener("pointerleave", updatePlayback);
   section.addEventListener("focusin", updatePlayback);
   section.addEventListener("focusout", updatePlayback);
   document.addEventListener("visibilitychange", updatePlayback);

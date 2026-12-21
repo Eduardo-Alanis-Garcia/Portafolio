@@ -93,7 +93,6 @@ const projectView = (() => {
     const video = mediaURL(project.video, true);
     const enlarge = image && !image.startsWith("blob:");
     const url = unavailable ? (enlarge ? image : "") : externalURL(project.url);
-    const repository = externalURL(project.repository);
     const label = unavailable ? "Ampliar captura" : /\.pdf([?#]|$)/i.test(url) ? "Leer PDF" : "Visitar proyecto";
     const content = document.createElement("div");
     content.className = "project-content";
@@ -111,11 +110,10 @@ const projectView = (() => {
         ${tagList(technologies)}
         ${notice ? `<p class="availability">${escapeHTML(notice)}</p>` : ""}
         ${unavailable ? `<p class="availability">El documento original no está disponible en el portal.${enlarge ? " Puedes ampliar la captura." : ""}</p>` : ""}
-        ${url || repository ? `<div class="actions">
-          ${url ? `<a class="button primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
+        ${url ? `<div class="actions">
+          <a class="button primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
             ${label}<span class="arrow-disc">${icon("external")}</span>
-          </a>` : ""}
-          ${repository ? `<a class="button secondary" href="${escapeHTML(repository)}" target="_blank" rel="noopener noreferrer">${icon("github")} Código en GitHub</a>` : ""}
+          </a>
         </div>` : ""}
       </div>`;
 

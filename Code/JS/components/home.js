@@ -12,7 +12,6 @@
   setInterval(updateClock, 1000);
   window.addEventListener("hashchange", updateClock);
   document.addEventListener("visibilitychange", updateClock);
-  document.querySelector("#year").textContent = new Date().getFullYear();
 
   const hero = document.querySelector(".hero");
   const canvas = hero.querySelector(".hero-grid");

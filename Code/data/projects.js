@@ -192,8 +192,7 @@ const projects = [
     image: "assets/images/Accesibilidad-Carretera.png",
     alt: "Mapa de tiempos de acceso junto a una tabla de coordenadas y controles para descargar resultados.",
     url: "https://sigeh.hidalgo.gob.mx/accesibilidad_carretera/",
-    repository: "https://github.com/SIGEHgo/Accesibilidad_a_puntos",
-    notice: "Si el visor externo no carga, puedes consultar el código en GitHub."
+    repository: "https://github.com/SIGEHgo/Accesibilidad_a_puntos"
   },
   {
     id: "siniestralidad",
