@@ -13,8 +13,8 @@ const files = ["Code", "assets"].flatMap(dir =>
     .map(file => dir + "/" + file.split(path.sep).join("/"))
 );
 const data = ["Code/data/projects.js", "Code/data/profile.js", "Code/JS/shared.js"].map(read).join("\n");
-const { projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft } = vm.runInNewContext(
-  data + "\n({ projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft })"
+const { projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft, createWhatsAppLink } = vm.runInNewContext(
+  data + "\n({ projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft, createWhatsAppLink })"
 );
 
 function assertLocal(file) {
@@ -114,6 +114,21 @@ test("La trayectoria tiene periodos, instituciones y actividades complementarias
   for (const item of academicActivities) {
     assert.ok(item.title && item.period);
     assert.ok((item.institution && item.location) || item.description, item.title);
+  }
+});
+
+test("WhatsApp usa la hora local del remitente y conserva las dos líneas del mensaje", () => {
+  for (const [time, greeting] of [
+    ["00:00", "buenas noches"], ["05:59", "buenas noches"],
+    ["06:00", "buenos días"], ["11:59", "buenos días"],
+    ["12:00", "buenas tardes"], ["17:59", "buenas tardes"],
+    ["18:00", "buenas noches"], ["23:59", "buenas noches"]
+  ]) {
+    const now = new Date(`2026-12-21T${time}:00`);
+    const url = new URL(createWhatsAppLink(contact, now));
+    assert.equal(url.origin, "https://wa.me");
+    assert.equal(url.pathname, "/" + contact.phone.replace(/\D/g, ""));
+    assert.equal(url.searchParams.get("text"), `Hola, ${greeting}.\nMe interesaría…`, time);
   }
 });
 

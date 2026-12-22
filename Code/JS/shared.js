@@ -25,6 +25,13 @@ function matchesProject(project, search) {
   return normalizeText([title, year, description, ...technologies, ...features].join(" ")).includes(query);
 }
 
+function createWhatsAppLink({ phone, whatsappMessage }, now = new Date()) {
+  const hour = now.getHours();
+  const greeting = hour < 6 || hour >= 18 ? "buenas noches" : hour < 12 ? "buenos días" : "buenas tardes";
+  const message = `Hola, ${greeting}.\n${whatsappMessage}`;
+  return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+}
+
 function createDraft(recipient, { name, email, message }) {
   const body = [message.trim(), "", name.trim(), email.trim()].join("\r\n");
   const subject = "Contacto desde el portafolio · " + name.trim();

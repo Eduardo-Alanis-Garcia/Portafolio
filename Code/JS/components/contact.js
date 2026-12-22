@@ -7,7 +7,7 @@
     {
       name: "Escribir por WhatsApp",
       symbol: "whatsapp",
-      url: `https://wa.me/${phone}?text=${encodeURIComponent(contact.whatsappMessage)}`,
+      url: () => createWhatsAppLink(contact),
       direct: true
     },
     { name: `Llamar al ${contact.phone}`, symbol: "phone", url: `tel:+${phone}`, direct: true },
@@ -21,7 +21,16 @@
     for (const { name, symbol, url, direct } of channels) {
       if (direct && !contactPage) continue;
       const link = document.createElement("a");
-      link.href = url;
+      if (typeof url === "function") {
+        // El saludo puede cambiar mientras la página sigue abierta.
+        const refresh = () => { link.href = url(); };
+        refresh();
+        link.addEventListener("click", refresh);
+        link.addEventListener("auxclick", refresh);
+        link.addEventListener("contextmenu", refresh);
+      } else {
+        link.href = url;
+      }
       if (direct) link.className = "button secondary";
       if (link.protocol === "https:") {
         link.target = "_blank";

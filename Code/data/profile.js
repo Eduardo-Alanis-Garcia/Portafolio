@@ -1,7 +1,7 @@
 const contact = {
   email: "eag.eleven1@gmail.com",
   phone: "+52 55 1181 6240",
-  whatsappMessage: "Hola, me gustaría obtener más información sobre sus servicios.",
+  whatsappMessage: "Me interesaría…",
   github: "https://github.com/Eduardo-Alanis-Garcia",
   linkedin: "https://www.linkedin.com/in/eduardo-alanis-garcia"
 };
