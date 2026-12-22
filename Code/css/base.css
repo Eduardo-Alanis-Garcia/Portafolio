@@ -27,19 +27,51 @@
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
+/* Azul tinta */
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fafafa;
-  --panel: #f2f2f3;
-  --surface: #e9e9eb;
-  --hover: #e2e2e4;
-  --line: #d9d9de;
-  --edge: #b2b2b7;
-  --text: #141416;
-  --muted: #505057;
-  --subtle: #63636b;
-  --accent: #027558;
-  --grid: #1313151a;
+  --bg: #f2f6fc;
+  --panel: #fff;
+  --surface: #edf2f9;
+  --hover: #e2eaf7;
+  --line: #d3dfef;
+  --edge: #a9bbd2;
+  --text: #0f2241;
+  --muted: #3f526c;
+  --subtle: #526582;
+  --accent: #2052bc;
+  --grid-ink: #385580;
+  --grid: color-mix(in srgb, var(--grid-ink) 12%, transparent);
+  --primary: #1b51bb;
+  --link: #1748a5;
+  --nav-active: #182f54;
+}
+
+:root[data-theme="light"] ::selection { background: #b6daff; color: var(--text); }
+:root[data-theme="light"] .hero-grid { color: var(--grid-ink); }
+:root[data-theme="light"] .profession { color: #345694; }
+:root[data-theme="light"] .sidebar-body a[aria-current] {
+  background-color: var(--nav-active);
+  border-color: var(--nav-active);
+  color: var(--panel);
+}
+:root[data-theme="light"] .sidebar-body a[aria-current] > svg { color: #b6daff; }
+:root[data-theme="light"] .sidebar [aria-current] kbd {
+  background-color: var(--panel);
+  border-color: var(--panel);
+  color: var(--nav-active);
+}
+:root[data-theme="light"] .switch { background-color: var(--subtle); }
+:root[data-theme="light"] .primary { background-color: var(--primary); color: var(--panel); }
+:root[data-theme="light"] .arrow-disc { background-color: var(--panel); color: var(--primary); }
+:root[data-theme="light"] .secondary,
+:root[data-theme="light"] .tags li { background-color: var(--panel); }
+:root[data-theme="light"] :is(.secondary svg, .more, .project-arrow) { color: var(--link); }
+:root[data-theme="light"] .project-type { background-color: #0d2345ef; color: var(--panel); }
+@media (hover: hover) {
+  :root[data-theme="light"] .more:hover { color: var(--text); }
+  :root[data-theme="light"] .secondary:hover { background-color: var(--hover); }
+  :root[data-theme="light"] .project:hover .project-arrow { background-color: var(--primary); color: var(--panel); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

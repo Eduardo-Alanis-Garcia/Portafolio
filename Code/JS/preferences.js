@@ -16,7 +16,7 @@ const preferences = {
   }
 };
 
-if (preferences.read("theme") === "light") document.documentElement.dataset.theme = "light";
+document.documentElement.dataset.theme = "dark";
 if (preferences.read("compact") === "true" || matchMedia("(max-width: 1050px)").matches) {
   document.documentElement.setAttribute("data-compact", "");
 }

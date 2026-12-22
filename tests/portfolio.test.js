@@ -31,6 +31,16 @@ test("El HTML enlaza recursos existentes y el JavaScript es válido", () => {
   for (const group of skillGroups) assert.ok(ids.includes(group.icon));
 });
 
+test("Cada carga comienza en modo oscuro aunque se haya guardado el modo claro", () => {
+  const documentElement = { dataset: {} };
+  vm.runInNewContext(read("Code/JS/preferences.js"), {
+    document: { documentElement },
+    localStorage: { getItem: key => key === "portfolio.theme" ? "light" : null },
+    matchMedia: () => ({ matches: false })
+  });
+  assert.equal(documentElement.dataset.theme, "dark");
+});
+
 test("Cada destino principal tiene su sección y encabezado", () => {
   const nav = html.match(/<nav id="navigation"[\s\S]*?<\/nav>/)[0];
   const destinations = [...nav.matchAll(/<a [^>]*href="#([^"]+)"/g)].map(match => match[1]);

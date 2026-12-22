@@ -85,7 +85,6 @@
   });
   theme.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    preferences.save("theme", root.dataset.theme);
     updateTheme();
   });
 
