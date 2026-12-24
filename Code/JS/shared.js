@@ -32,10 +32,14 @@ function createWhatsAppLink({ phone, whatsappMessage }, now = new Date()) {
   return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 }
 
+function createGmailLink(recipient) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}`;
+}
+
 function createDraft(recipient, { name, email, message }) {
   const body = [message.trim(), "", name.trim(), email.trim()].join("\r\n");
   const subject = "Contacto desde el portafolio · " + name.trim();
-  const href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const href = `${createGmailLink(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   return { body, href };
 }
 

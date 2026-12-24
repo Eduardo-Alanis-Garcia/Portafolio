@@ -13,8 +13,8 @@ const files = ["Code", "assets"].flatMap(dir =>
     .map(file => dir + "/" + file.split(path.sep).join("/"))
 );
 const data = ["Code/data/projects.js", "Code/data/profile.js", "Code/JS/shared.js"].map(read).join("\n");
-const { projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft, createWhatsAppLink } = vm.runInNewContext(
-  data + "\n({ projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft, createWhatsAppLink })"
+const { projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft, createWhatsAppLink, createGmailLink } = vm.runInNewContext(
+  data + "\n({ projects, milestones, academicActivities, skillGroups, matchesProject, contact, createDraft, createWhatsAppLink, createGmailLink })"
 );
 
 function assertLocal(file) {
@@ -103,6 +103,18 @@ test("Al compartir el enlace se usan el título de la pestaña y la foto del CV"
   }
 });
 
+test("Sobre mí incluye el retrato y el pie permite contactar y descargar el CV", () => {
+  const about = html.match(/<section [^>]*aria-labelledby="about-title"[\s\S]*?<\/section>/)[0];
+  assert.match(about, /<img [^>]*alt="[^"]*Eduardo Alanís García[^"]*"/);
+
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /href="#contacto"/);
+  assert.doesNotMatch(footer, /mailto:|data-email|@/);
+  const download = footer.match(/<a [^>]*\bdownload\b[^>]*>[\s\S]*?<\/a>/)[0];
+  assert.match(download, /href="assets\/[^"]+\.pdf"/);
+  assert.equal(download.replace(/<[^>]+>/g, "").trim(), "Descargar mi CV");
+});
+
 test("La trayectoria tiene periodos, instituciones y actividades complementarias", () => {
   assert.deepEqual(new Set(milestones.map(item => item.type)), new Set(["Experiencia", "Formación"]));
   for (const item of milestones) {
@@ -132,14 +144,26 @@ test("WhatsApp usa la hora local del remitente y conserva las dos líneas del me
   }
 });
 
-test("El borrador codifica signos y saltos de línea sin añadir destinatarios", () => {
+test("Gmail abre la redacción con un único destinatario y conserva los alias", () => {
+  for (const email of [contact.email, "hola+web@example.com"]) {
+    const url = new URL(createGmailLink(email));
+    assert.equal(url.origin, "https://mail.google.com");
+    assert.equal(url.pathname, "/mail/");
+    assert.equal(url.searchParams.get("view"), "cm");
+    assert.equal(url.searchParams.get("fs"), "1");
+    assert.deepEqual(url.searchParams.getAll("to"), [email]);
+  }
+});
+
+test("El formulario prepara el asunto y el mensaje en Gmail sin añadir destinatarios", () => {
   const data = { name: "Ángela & Sol", email: "hola+web@example.com", message: "¿Mapas?\n#1 &cc=prueba@example.com" };
   const draft = createDraft(contact.email, data);
   const url = new URL(draft.href);
-  assert.equal(url.protocol, "mailto:");
-  assert.equal(url.pathname, contact.email);
-  assert.deepEqual([...url.searchParams.keys()], ["subject", "body"]);
-  assert.ok(url.searchParams.get("subject").includes(data.name));
+  assert.equal(url.origin + url.pathname, "https://mail.google.com/mail/");
+  assert.equal(url.searchParams.get("view"), "cm");
+  assert.deepEqual(url.searchParams.getAll("to"), [contact.email]);
+  assert.equal(url.searchParams.has("cc"), false);
+  assert.equal(url.searchParams.get("su"), "Contacto desde el portafolio · " + data.name);
+  assert.equal(draft.body, [data.message, "", data.name, data.email].join("\r\n"));
   assert.equal(url.searchParams.get("body"), draft.body);
-  assert.ok(draft.body.includes(data.email) && draft.body.includes(data.message));
 });

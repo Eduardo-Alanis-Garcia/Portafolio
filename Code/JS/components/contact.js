@@ -3,23 +3,19 @@
   const recipient = document.querySelector("#recipient");
   const feedback = document.querySelector("#notice");
   const phone = contact.phone.replace(/\D/g, "");
-  const channels = [
-    {
-      name: "Escribir por WhatsApp",
-      symbol: "whatsapp",
-      url: () => createWhatsAppLink(contact),
-      direct: true
-    },
-    { name: `Llamar al ${contact.phone}`, symbol: "phone", url: `tel:+${phone}`, direct: true },
+  const profiles = [
     { name: "GitHub", symbol: "github", url: contact.github },
-    { name: "LinkedIn", symbol: "linkedin", url: contact.linkedin },
-    { name: "Correo", symbol: "mail", url: "mailto:" + contact.email }
+    { name: "LinkedIn", symbol: "linkedin", url: contact.linkedin }
   ];
+  const gmail = {
+    symbol: "mail",
+    url: createGmailLink(contact.email),
+    title: "Redactar en Gmail (se abre en una pestaña nueva)"
+  };
   let timeout;
 
-  function renderLinks(container, contactPage) {
-    for (const { name, symbol, url, direct } of channels) {
-      if (direct && !contactPage) continue;
+  function renderLinks(container, channels) {
+    for (const { name, symbol, url, title = name } of channels) {
       const link = document.createElement("a");
       if (typeof url === "function") {
         // El saludo puede cambiar mientras la página sigue abierta.
@@ -31,15 +27,13 @@
       } else {
         link.href = url;
       }
-      if (direct) link.className = "button secondary";
       if (link.protocol === "https:") {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
       }
-      const label = contactPage && symbol === "mail" ? contact.email : name;
-      link.setAttribute("aria-label", label);
-      link.title = name;
-      link.innerHTML = `${icon(symbol)}<span>${escapeHTML(label)}</span>${icon("external")}`;
+      link.setAttribute("aria-label", name);
+      link.title = title;
+      link.innerHTML = `${icon(symbol)}<span>${escapeHTML(name)}</span>${icon("external")}`;
       container.append(link);
     }
   }
@@ -64,8 +58,16 @@
     return createDraft(contact.email, Object.fromEntries(new FormData(form)));
   }
 
-  renderLinks(document.querySelector("#social-links"), false);
-  renderLinks(document.querySelector("#channels"), true);
+  renderLinks(document.querySelector("#social-links"), [
+    ...profiles,
+    { name: "Correo", ...gmail }
+  ]);
+  renderLinks(document.querySelector("#channels"), [
+    { name: "Escribir por WhatsApp", symbol: "whatsapp", url: () => createWhatsAppLink(contact) },
+    { name: `Llamar al ${contact.phone}`, symbol: "phone", url: `tel:+${phone}` },
+    ...profiles,
+    { name: contact.email, ...gmail }
+  ]);
   recipient.textContent = contact.email;
   recipient.href = "mailto:" + contact.email;
 
@@ -83,6 +85,6 @@
   form.addEventListener("submit", event => {
     event.preventDefault();
     document.querySelector("#draft-help").hidden = false;
-    window.location.href = readDraft().href;
+    window.open(readDraft().href, "_blank", "noopener,noreferrer");
   });
 })();

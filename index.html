@@ -64,6 +64,7 @@
     <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17m0-10v.1M11.5 17v-6.5m0 2.8c0-3.5 5-4 5 0V17" stroke-width="2.1"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5a2 2 0 0 0 2 2h1"/></symbol>
     <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15.2h8"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
@@ -155,12 +156,15 @@
         </div>
         <div id="featured-grid"><div class="carousel-track"></div></div>
       </section>
-      <section class="overview" aria-labelledby="about-title">
-        <h2 id="about-title">Sobre mí</h2>
-        <p>Soy Eduardo Alanís García, analista de datos con más de dos años de experiencia en el sector gubernamental. Me especializo en el componente geoespacial, modelado predictivo, visualización de datos y automatización de procesos.</p>
-        <div class="actions">
-          <a class="more" href="#experiencia">Experiencia y formación <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="more" href="#stack">Stack y habilidades <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <section class="overview about" aria-labelledby="about-title">
+        <img src="assets/foto-cv-preview.jpg" alt="Retrato de Eduardo Alanís García" width="600" height="607" loading="lazy">
+        <div>
+          <h2 id="about-title">Sobre mí</h2>
+          <p>Soy Eduardo Alanís García, analista de datos con más de dos años de experiencia en el sector gubernamental. Me especializo en el componente geoespacial, modelado predictivo, visualización de datos y automatización de procesos.</p>
+          <div class="actions">
+            <a class="more" href="#experiencia">Experiencia y formación <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="more" href="#stack">Stack y habilidades <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </section>
       <noscript>Activa JavaScript para explorar el catálogo y el resto de secciones. También puedes visitar <a href="https://github.com/Eduardo-Alanis-Garcia">mi perfil de GitHub</a> o escribirme a <a href="mailto:eag.eleven1@gmail.com">eag.eleven1@gmail.com</a>.</noscript>
@@ -224,20 +228,23 @@
           <label>Nombre<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*" title="Escribe tu nombre"></label>
           <label>Correo electrónico<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
           <label>Mensaje<textarea name="message" required rows="5" maxlength="1200"></textarea></label>
-          <p>Se abrirá tu aplicación de correo con el mensaje listo para revisar y enviar.</p>
+          <p>Gmail se abrirá en otra pestaña para que revises el mensaje antes de enviarlo.</p>
           <button type="submit" class="button primary">Preparar correo <span class="arrow-disc"><svg aria-hidden="true"><use href="#external"/></svg></span></button>
           <div id="draft-help" hidden>
-            <p>Si no se abrió tu correo, copia el mensaje y envíalo a <a id="recipient"></a>.</p>
+            <p>Si Gmail no muestra el borrador, copia el mensaje y envíalo a <a id="recipient"></a>.</p>
             <button type="button" class="more" id="copy-message">Copiar mensaje</button>
           </div>
         </form>
       </div>
     </section>
-
-    <footer>
-      <a href="#contacto" class="more">Contacto <svg aria-hidden="true"><use href="#external"/></svg></a>
-    </footer>
   </main>
+
+  <footer aria-label="Contacto">
+    <div class="footer-content">
+      <a class="more" href="#contacto"><svg aria-hidden="true"><use href="#mail"/></svg>Contáctame</a>
+      <a class="button secondary" href="assets/CV_Eduardo Alanis Garcia.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar mi CV</a>
+    </div>
+  </footer>
   <dialog id="project-detail" aria-labelledby="detail-title">
     <form method="dialog"><button type="submit" aria-label="Cerrar proyecto" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
     <div id="project-body"></div>
