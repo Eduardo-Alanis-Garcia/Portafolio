@@ -76,7 +76,7 @@
 }
 .timeline-meta span + span::before { content: "·"; margin-right: 8px; }
 .timeline-content strong, .timeline-period { text-wrap: balance; }
-.timeline-content strong, #skills h2 {
+.timeline-content strong {
   color: var(--text);
   font-weight: 600;
   font-size: clamp(1.12rem, 1.6vw, 1.32rem);
@@ -108,35 +108,6 @@
   .timeline-meta { flex-direction: column; }
   .timeline-meta span + span::before { content: none; }
   .timeline-description { margin-inline-start: 0; }
-}
-
-#stack { container-type: inline-size; }
-#skills {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
-  margin-bottom: var(--block-space);
-}
-#skills section {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  padding: clamp(20px, 2.3vw, 32px);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-#skills h2 {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-#skills svg { color: var(--accent); width: 23px; height: 23px; }
-#skills p { font-size: .95rem; }
-#skills .tags { margin-top: auto; padding-top: 6px; }
-
-@container (max-width: 39rem) {
-  #skills { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {

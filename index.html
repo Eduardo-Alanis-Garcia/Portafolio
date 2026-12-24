@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="Code/css/sidebar.css">
   <link rel="stylesheet" href="Code/css/pages.css">
   <link rel="stylesheet" href="Code/css/profile.css">
+  <link rel="stylesheet" href="Code/css/stack.css">
   <link rel="stylesheet" href="Code/css/projects.css">
   <script src="Code/JS/preferences.js"></script>
   <script src="Code/data/profile.js" defer></script>
@@ -41,6 +42,7 @@
   <script src="Code/JS/components/projects.js" defer></script>
   <script src="Code/JS/components/contact.js" defer></script>
   <script src="Code/JS/components/profile.js" defer></script>
+  <script src="Code/JS/components/stack.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -79,6 +81,7 @@
     <symbol id="school" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></symbol>
     <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21"/></symbol>
     <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
     <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></symbol>
     <symbol id="tools" viewBox="0 0 24 24"><path d="M13 5a6 6 0 0 0-1.4 6.2l-8.2 7.1a2 2 0 0 0 2.9 2.9l7.1-8.2a6 6 0 0 0 7.8-7.5L17.5 9 15 6.5 18.5 3A6 6 0 0 0 13 5Z"/></symbol>
   </svg>
@@ -113,7 +116,7 @@
           <a href="#inicio" aria-current="page" aria-keyshortcuts="1"><svg aria-hidden="true"><use href="#home"/></svg><span>Inicio</span><kbd aria-hidden="true">1</kbd></a>
           <a href="#proyectos" aria-keyshortcuts="2"><svg aria-hidden="true"><use href="#folder"/></svg><span>Proyectos</span><kbd aria-hidden="true">2</kbd></a>
           <a href="#experiencia" aria-keyshortcuts="3"><svg aria-hidden="true"><use href="#briefcase"/></svg><span>Experiencia</span><kbd aria-hidden="true">3</kbd></a>
-          <a href="#stack" aria-keyshortcuts="4"><svg aria-hidden="true"><use href="#layers"/></svg><span>Stack y habilidades</span><kbd aria-hidden="true">4</kbd></a>
+          <a href="#stack" aria-keyshortcuts="4"><svg aria-hidden="true"><use href="#layers"/></svg><span>Mi stack</span><kbd aria-hidden="true">4</kbd></a>
           <a href="#contacto" aria-keyshortcuts="5"><svg aria-hidden="true"><use href="#mail"/></svg><span>Contacto</span><kbd aria-hidden="true">5</kbd></a>
         </nav>
         <section class="connections" aria-labelledby="connect-title">
@@ -163,7 +166,7 @@
           <p>Soy Eduardo Alanís García, analista de datos con más de dos años de experiencia en el sector gubernamental. Me especializo en el componente geoespacial, modelado predictivo, visualización de datos y automatización de procesos.</p>
           <div class="actions">
             <a class="more" href="#experiencia">Experiencia y formación <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="more" href="#stack">Stack y habilidades <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="more" href="#stack">Mi stack <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </section>
@@ -205,12 +208,13 @@
     </section>
 
     <section id="stack" class="page" aria-labelledby="stack-title" hidden>
-      <header class="page-header">
-        <h1 id="stack-title">Stack <span>y habilidades</span><span class="period">.</span></h1>
-        <p>Visión general completa de tecnologías, frameworks y herramientas que he dominado a lo largo de mi trayectoria.</p>
+      <header class="page-header stack-header">
+        <h1 id="stack-title">Mi stack<span class="period">.</span></h1>
+        <p>Las herramientas que uso para analizar datos, crear mapas y publicar aplicaciones web.</p>
       </header>
+      <div id="stack-filters" class="filters" role="group" aria-label="Filtrar herramientas por área"></div>
       <div id="skills"></div>
-      <a class="button primary" href="#proyectos">Ver proyectos <span class="arrow-disc"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a id="stack-projects" class="button primary" href="#proyectos">Ver todos los proyectos <span class="arrow-disc"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
     </section>
 
     <section id="contacto" class="page" aria-labelledby="contact-title" hidden>
@@ -245,6 +249,13 @@
       <a class="button secondary" href="assets/CV_Eduardo Alanis Garcia.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar mi CV</a>
     </div>
   </footer>
+  <dialog id="tool-detail" aria-labelledby="tool-title">
+    <form method="dialog">
+      <div class="tool-heading"></div>
+      <button type="submit" aria-label="Cerrar herramienta" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div id="tool-body"></div>
+  </dialog>
   <dialog id="project-detail" aria-labelledby="detail-title">
     <form method="dialog"><button type="submit" aria-label="Cerrar proyecto" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
     <div id="project-body"></div>

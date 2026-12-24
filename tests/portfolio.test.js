@@ -90,6 +90,50 @@ test("El perfil, las redes y los datos estructurados son coherentes", () => {
   assert.ok(schema.sameAs.includes(contact.github) && schema.sameAs.includes(contact.linkedin));
 });
 
+test("Mi stack organiza las herramientas sin duplicados y enlaza ejemplos del catálogo", () => {
+  const expected = [
+    "R", "dplyr", "tidyr", "sf", "raster", "stringr", "Python", "pandas", "GeoPandas", "SQL",
+    "Plotly", "Dash", "Dash Leaflet", "Shiny", "Leaflet", "Chart.js", "Git", "Docker",
+    "JavaScript", "HTML", "CSS", "LaTeX", "Microsoft Office", "PostgreSQL", "AWS"
+  ];
+  const names = Array.from(skillGroups).flatMap(group => group.tools.map(tool => tool.name));
+  assert.deepEqual(names.sort(), expected.sort());
+  assert.equal(new Set(skillGroups.map(group => group.label)).size, skillGroups.length);
+  for (const group of skillGroups) {
+    assert.ok(group.label && group.title && group.tools.length);
+    for (const tool of group.tools) {
+      assert.ok(tool.role.trim() && tool.description.trim(), tool.name);
+      const connections = group.featured ? tool.libraries : tool.related;
+      assert.ok(connections.length, tool.name);
+      for (const name of connections) assert.ok(name !== tool.name && names.includes(name), name);
+      const tag = tool.projectTag || tool.name;
+      const tagged = projects.filter(item => item.technologies.includes(tag));
+      for (const id of tool.examples || []) assert.ok(tagged.some(item => item.id === id), id);
+      if (group.featured) {
+        assert.equal(new Set(tool.examples).size, 3);
+      }
+      if (group.featured || tagged.length > 3) {
+        assert.deepEqual(projects.filter(item => matchesProject(item, tag)), tagged);
+      }
+    }
+  }
+  const r = skillGroups.find(group => group.featured).tools.find(tool => tool.name === "R");
+  assert.deepEqual([...r.libraries].sort(), ["dplyr", "tidyr", "stringr", "sf", "raster", "Shiny", "Leaflet"].sort());
+});
+
+test("Cada herramienta tiene un gráfico local y los SVG son autónomos", () => {
+  for (const { name, logo } of skillGroups.flatMap(group => group.tools)) {
+    assert.match(logo, /^[a-z0-9-]+\.(svg|png)$/, name);
+    const file = `assets/stack/${logo}`;
+    assertLocal(file);
+    if (logo.endsWith(".svg")) {
+      const svg = read(file);
+      assert.match(svg, /<svg\b[^>]*\bviewBox=/, name);
+      assert.doesNotMatch(svg, /<(?:script|image|foreignObject)\b|\bhref=["'](?!#)|@import/i, name);
+    }
+  }
+});
+
 test("Al compartir el enlace se usan el título de la pestaña y la foto del CV", () => {
   const meta = Object.fromEntries(
     Array.from(html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)"/g), ([, key, value]) => [key, value])

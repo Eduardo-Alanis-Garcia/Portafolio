@@ -44,13 +44,26 @@
     filterProjects();
   });
   search.addEventListener("input", filterProjects);
-  function showAllProjects() {
-    search.value = "";
+  function searchProjects(query = "") {
+    search.value = query;
     resetCategory();
   }
-  document.querySelector("#all-projects").addEventListener("click", showAllProjects);
+  for (const link of document.querySelectorAll("#all-projects, #stack-projects")) {
+    link.addEventListener("click", () => searchProjects());
+  }
+  document.querySelector("#tool-detail").addEventListener("click", event => {
+    const technology = event.target.closest("a[data-technology]");
+    if (technology) {
+      searchProjects(technology.dataset.technology);
+      return;
+    }
+    const button = event.target.closest("button[data-project]");
+    if (!button) return;
+    const project = projects.find(item => item.id === button.dataset.project);
+    if (project) showDetails(project);
+  });
   reset.addEventListener("click", () => {
-    showAllProjects();
+    searchProjects();
     search.focus();
   });
 

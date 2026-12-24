@@ -42,12 +42,17 @@ const projectView = (() => {
     return art;
   }
 
+  function preview(project) {
+    const image = mediaURL(project.image);
+    const hasPreview = image.startsWith("assets/images/") && /^[a-z0-9-]+$/.test(project.id);
+    return mediaURL(project.cover) || (hasPreview ? `assets/previews/${project.id}.webp` : image);
+  }
+
   function card(project, isFeatured, onOpen) {
-    const { title, id, year, technologies, description } = project;
+    const { title, year, technologies, description } = project;
     const [symbol, type] = typeOf(project.category);
     const image = mediaURL(project.image);
-    const hasPreview = image.startsWith("assets/images/") && /^[a-z0-9-]+$/.test(id);
-    const cover = mediaURL(project.cover) || (hasPreview ? `assets/previews/${id}.webp` : image);
+    const cover = preview(project);
     const article = document.createElement("article");
     article.className = "project";
     const heading = isFeatured ? "h3" : "h2";
@@ -140,5 +145,5 @@ const projectView = (() => {
     return content;
   }
 
-  return { card, detail, categories: [...types.keys()] };
+  return { card, detail, preview, categories: [...types.keys()] };
 })();

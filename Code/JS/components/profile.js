@@ -1,7 +1,6 @@
 (() => {
   const timeline = document.querySelector("#timeline");
   const filters = document.querySelector("#timeline-filters");
-  const skills = document.querySelector("#skills");
 
   function timelineContent(item, period, label) {
     return `
@@ -54,16 +53,6 @@
     timeline.setAttribute("aria-label", `Trayectoria · ${filter}`);
   }
 
-  function skillCard(group) {
-    return `
-      <section>
-        <h2>${icon(group.icon)} ${group.title}</h2>
-        <p>${group.description}</p>
-        ${tagList(group.tools)}
-      </section>`;
-  }
-
   setupFilters(filters, ["Todos", "Experiencia", "Formación"], renderTimeline);
   renderTimeline("Todos");
-  skills.innerHTML = skillGroups.map(skillCard).join("");
 })();
