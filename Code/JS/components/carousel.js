@@ -3,12 +3,12 @@ function orderFeaturedProjects(items) {
   return [...items].sort((a, b) => priority(a) - priority(b));
 }
 
-function setupProjectCarousel(items, onOpen) {
+function setupProjectCarousel(items) {
   const section = document.querySelector(".featured");
   const viewport = section.querySelector("#featured-grid");
   const track = viewport.querySelector(".carousel-track");
   const projects = orderFeaturedProjects(items);
-  const cards = projects.map(project => projectView.card(project, true, onOpen));
+  const cards = projects.map(project => projectView.card(project, true));
   const total = cards.length;
   section.hidden = total === 0;
   track.replaceChildren(...cards);
@@ -18,7 +18,7 @@ function setupProjectCarousel(items, onOpen) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const pixelsPerSecond = 28;
   const wrap = index => (index % total + total) % total;
-  const buttons = cards.map(card => card.querySelector("button"));
+  const links = cards.map(card => card.querySelector(".project-title a"));
   let perView = 0;
   let step = 0;
   let offset = 0;
@@ -65,7 +65,7 @@ function setupProjectCarousel(items, onOpen) {
     if (index === current && track.firstElementChild === cards[first]) return;
 
     // Recicla la tarjeta que sale sin duplicar sus controles ni interrumpir el movimiento.
-    const focused = buttons.indexOf(document.activeElement);
+    const focused = links.indexOf(document.activeElement);
     if (track.lastElementChild === cards[first]) track.prepend(cards[first]);
     else if (track.firstElementChild.nextElementSibling === cards[first]) track.append(track.firstElementChild);
     else if (track.firstElementChild !== cards[first]) {
@@ -75,11 +75,11 @@ function setupProjectCarousel(items, onOpen) {
     const end = wrap(current + perView - 1);
 
     // Las tarjetas parcialmente visibles siguen respondiendo al clic.
-    buttons.forEach((button, i) => {
+    links.forEach((link, i) => {
       cards[i].inert = wrap(i - first) > perView;
-      button.tabIndex = i === current || i === end ? 0 : -1;
+      link.tabIndex = i === current || i === end ? 0 : -1;
     });
-    if (focused >= 0 && buttons[focused].tabIndex < 0) buttons[current].focus({ preventScroll: true });
+    if (focused >= 0 && links[focused].tabIndex < 0) links[current].focus({ preventScroll: true });
   }
 
   function move(direction) {
@@ -106,7 +106,7 @@ function setupProjectCarousel(items, onOpen) {
     const width = cards[0].getBoundingClientRect().width;
     step = width + parseFloat(getComputedStyle(track).columnGap);
     const size = Math.round(viewport.clientWidth / width);
-    const focused = buttons.indexOf(document.activeElement);
+    const focused = links.indexOf(document.activeElement);
     if (size !== perView && focused >= 0) offset = focused;
     perView = size;
     toggle.hidden = total <= perView;

@@ -202,13 +202,16 @@
 .related-tools .tags { margin-top: 14px; }
 .tool-projects-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tool-projects-heading a { flex: none; }
-.tool-projects-heading + button { margin-top: 4px; }
+.tool-projects-heading + .stack-example { margin-top: 4px; }
 .stack-example { width: 100%; padding: 8px 6px; border-radius: 8px; }
 .stack-example img { object-fit: cover; border-radius: 7px; flex: none; }
 .stack-example > svg { color: var(--accent); }
 
 @container (max-width: 880px) {
   .tool-card { flex-basis: 30%; }
+}
+@container (520px < width < 1110px) {
+  .tool-grid:has(> :nth-child(7)) .tool-card { flex-basis: 22%; }
 }
 @container (max-width: 685px) {
   #stack-filters { display: grid; grid-template-columns: 1fr 1.2fr .84fr; }

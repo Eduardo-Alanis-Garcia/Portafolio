@@ -3,6 +3,7 @@
   const sidebar = document.querySelector(".sidebar");
   const links = Array.from(document.querySelectorAll("#navigation a"));
   const pages = Array.from(document.querySelectorAll(".page"));
+  const projectPage = document.querySelector("#project-detail");
   const collapse = document.querySelector("#collapse");
   const menu = document.querySelector("#drawer");
   const openMenu = document.querySelector("#open-menu");
@@ -12,6 +13,9 @@
   const shortcuts = document.querySelector("#shortcuts");
   let useShortcuts = preferences.read("shortcuts") !== "false";
   const homeTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const homeDescription = description.content;
+  let originCard;
 
   function updateTheme() {
     const dark = root.dataset.theme !== "light";
@@ -45,17 +49,36 @@
 
   function navigate({ initial = false } = {}) {
     if (location.hash === "#contenido") return;
-    const current = links.find(link => link.hash === location.hash) || links[0];
-    const section = pages.find(page => page.id === current.hash.slice(1));
+    const route = projectView.resolve(location.hash, projects);
+    if (!route && location.hash.startsWith("#proyectos/")) {
+      history.replaceState(null, "", "#proyectos");
+    }
+    const destination = route ? "#proyectos" : location.hash;
+    const current = links.find(link => link.hash === destination) || links[0];
+    const section = route ? projectPage : pages.find(page => page.id === current.hash.slice(1));
 
     document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
     for (const link of links) {
-      if (link === current) link.setAttribute("aria-current", "page");
+      if (link === current) link.setAttribute("aria-current", route ? "location" : "page");
       else link.removeAttribute("aria-current");
     }
+    if (route) projectPage.replaceChildren(projectView.detail(route));
+    else projectPage.replaceChildren();
     pages.forEach(page => { page.hidden = page !== section; });
     const heading = section.querySelector("h1");
     document.title = section === pages[0] ? homeTitle : heading.textContent.replace(/\.$/, "") + " · " + homeTitle;
+    description.content = route?.project.description || homeDescription;
+
+    // Conserva la posición y el foco al volver al listado o al carrusel de origen.
+    if (!route && originCard) {
+      const { link, top } = originCard;
+      originCard = null;
+      if (section.contains(link)) {
+        link.focus({ preventScroll: true });
+        window.scrollTo({ top, behavior: "instant" });
+        return;
+      }
+    }
     if (!initial) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
@@ -97,6 +120,7 @@
   document.addEventListener("click", event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.closest(".project")) originCard = { link, top: window.scrollY };
     if (link.hash === "#contenido") {
       event.preventDefault();
       document.querySelector("#contenido").focus();

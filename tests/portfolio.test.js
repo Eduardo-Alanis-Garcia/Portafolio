@@ -94,7 +94,7 @@ test("Mi stack organiza las herramientas sin duplicados y enlaza ejemplos del ca
   const expected = [
     "R", "dplyr", "tidyr", "sf", "raster", "stringr", "Python", "pandas", "GeoPandas", "SQL",
     "Plotly", "Dash", "Dash Leaflet", "Shiny", "Leaflet", "Chart.js", "Git", "Docker",
-    "JavaScript", "HTML", "CSS", "LaTeX", "Microsoft Office", "PostgreSQL", "AWS", "Canva"
+    "JavaScript", "HTML", "CSS", "LaTeX", "Microsoft Office", "PostgreSQL", "AWS", "Canva", "Quarto"
   ];
   const names = Array.from(skillGroups).flatMap(group => group.tools.map(tool => tool.name));
   assert.deepEqual(names.sort(), expected.sort());

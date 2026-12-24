@@ -10,6 +10,22 @@ const projectView = (() => {
     return types.get(category) || ["layers", category || "Proyecto"];
   }
 
+  function href(project) {
+    return `#proyectos/${encodeURIComponent(project.id)}`;
+  }
+
+  function resolve(hash, items) {
+    if (!hash.startsWith("#proyectos/")) return null;
+    const index = items.findIndex(item => href(item) === hash);
+    if (index < 0) return null;
+    const total = items.length;
+    return {
+      project: items[index], index, total,
+      previous: total > 1 ? items[(index + total - 1) % total] : null,
+      next: total > 1 ? items[(index + 1) % total] : null
+    };
+  }
+
   function externalURL(value) {
     if (typeof value !== "string" || !/^https?:\/\//i.test(value)) return "";
     try {
@@ -48,11 +64,28 @@ const projectView = (() => {
     return mediaURL(project.cover) || (hasPreview ? `assets/previews/${project.id}.webp` : image);
   }
 
-  function card(project, isFeatured, onOpen) {
+  function previewImage(project) {
+    const [symbol] = typeOf(project.category);
+    const cover = preview(project);
+    if (!cover) return placeholder(symbol);
+    const image = mediaURL(project.image);
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 880;
+    img.height = 440;
+    img.alt = "";
+    img.addEventListener("error", () => {
+      if (image && img.getAttribute("src") !== image) img.src = image;
+      else img.replaceWith(placeholder(symbol));
+    });
+    img.src = cover;
+    return img;
+  }
+
+  function card(project, isFeatured) {
     const { title, year, technologies, description } = project;
     const [symbol, type] = typeOf(project.category);
-    const image = mediaURL(project.image);
-    const cover = preview(project);
     const article = document.createElement("article");
     article.className = "project";
     const heading = isFeatured ? "h3" : "h2";
@@ -62,71 +95,114 @@ const projectView = (() => {
       </div>
       <div class="project-copy">
         <div class="project-title">
-          <${heading}><button type="button" aria-haspopup="dialog">${escapeHTML(title)}</button></${heading}>
-          <span class="project-arrow">${icon("external")}</span>
+          <${heading}><a href="${escapeHTML(href(project))}">${escapeHTML(title)}</a></${heading}>
+          <span class="project-arrow">${icon("arrow")}</span>
         </div>
         <p>${escapeHTML(description)}</p>
         <div class="project-base">${tagList(technologies)}<time>${escapeHTML(year)}</time></div>
       </div>`;
 
-    const frame = article.querySelector(".cover");
-    if (cover) {
-      const img = document.createElement("img");
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.width = 880;
-      img.height = 440;
-      img.alt = "";
-      img.addEventListener("error", () => {
-        if (image && img.getAttribute("src") !== image) img.src = image;
-        else img.replaceWith(placeholder(symbol));
-      });
-      img.src = cover;
-      frame.prepend(img);
-    } else {
-      frame.prepend(placeholder(symbol));
-    }
-
-    article.querySelector("button").addEventListener("click", () => onOpen(project));
+    article.querySelector(".cover").prepend(previewImage(project));
     return article;
   }
 
-  function detail(project) {
+  function technologyList(technologies = []) {
+    if (!technologies.length) return "";
+    const tools = skillGroups.flatMap(group => group.tools);
+    const tags = technologies.map(name => {
+      const tool = tools.find(item => (item.projectTag || item.name) === name);
+      const logo = tool ? `<img src="assets/stack/${escapeHTML(tool.logo)}" alt="" width="18" height="18">` : "";
+      return `<li>${logo}${escapeHTML(name)}</li>`;
+    });
+    return `<section class="project-tools">
+      <h2>Tecnologías y herramientas</h2>
+      <ul class="tags">${tags.join("")}</ul>
+    </section>`;
+  }
+
+  const backLink = `<a class="more project-back" href="#proyectos">${icon("arrow")} Todos los proyectos</a>`;
+
+  function projectNavigation({ previous, next, index, total }) {
+    const number = value => String(value).padStart(2, "0");
+    return `<nav class="project-nav" aria-label="Navegación de proyectos">
+      ${backLink}
+      ${next ? `
+        <span class="project-index">${number(index + 1)} <span>/ ${number(total)}</span></span>
+        <a class="project-step" href="${escapeHTML(href(previous))}" rel="prev" aria-label="Proyecto anterior" title="${escapeHTML(previous.title)}">${icon("chevron")}</a>
+        <a class="project-step" href="${escapeHTML(href(next))}" rel="next" aria-label="Siguiente proyecto" title="${escapeHTML(next.title)}">${icon("chevron")}</a>` : ""}
+    </nav>`;
+  }
+
+  function nextProject(next) {
+    return `<a class="next-project" href="${escapeHTML(href(next))}" rel="next">
+      <div class="next-copy">
+        <span class="eyebrow">Siguiente proyecto</span>
+        <h2>${escapeHTML(next.title)}</h2>
+        <span class="project-arrow">${icon("arrow")}</span>
+      </div>
+      <div class="cover"></div>
+    </a>`;
+  }
+
+  function detail(route) {
+    const { project, next } = route;
     const { title, year, alt, description, features = [], technologies, collaboration, notice, unavailable } = project;
     const [symbol, type] = typeOf(project.category);
-    const image = mediaURL(project.image) || mediaURL(project.cover);
+    const cover = mediaURL(project.cover);
+    const image = mediaURL(project.image) || cover;
     const video = mediaURL(project.video, true);
     const enlarge = image && !image.startsWith("blob:");
     const url = unavailable ? (enlarge ? image : "") : externalURL(project.url);
     const label = unavailable ? "Ampliar captura" : /\.pdf([?#]|$)/i.test(url) ? "Leer PDF" : "Visitar proyecto";
-    const content = document.createElement("div");
+    const host = url && !unavailable ? new URL(url).hostname : "Vista previa";
+    const content = document.createElement("article");
     content.className = "project-content";
 
     content.innerHTML = `
-      ${image ? `<a class="project-image" ${enlarge ? `href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura en otra pestaña"` : ""}>
-        <img alt="${escapeHTML(alt || title)}">
-      </a>` : ""}
-      ${video ? `<video controls playsinline preload="metadata" aria-label="Video de ${escapeHTML(title)}"></video>` : ""}
-      <div class="project-info">
-        <span class="eyebrow">${escapeHTML(type)} · ${escapeHTML(year)}${collaboration ? " · Colaboración" : ""}</span>
-        <h2>${escapeHTML(title)}</h2>
-        <p>${escapeHTML(description)}</p>
-        ${features.length ? `<ul class="features">${features.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>` : ""}
-        ${tagList(technologies)}
-        ${notice ? `<p class="availability">${escapeHTML(notice)}</p>` : ""}
-        ${unavailable ? `<p class="availability">El documento original no está disponible en el portal.${enlarge ? " Puedes ampliar la captura." : ""}</p>` : ""}
-        ${url ? `<div class="actions">
-          <a class="button primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
-            ${label}<span class="arrow-disc">${icon("external")}</span>
+      ${projectNavigation(route)}
+      <header class="detail-header">
+        <div>
+          <div class="project-meta eyebrow">
+            <span>${icon(symbol)} ${escapeHTML(type)}</span>
+            <time>${escapeHTML(year)}</time>
+            ${collaboration ? "<span>Colaboración</span>" : ""}
+          </div>
+          <h1 id="detail-title">${escapeHTML(title)}<span class="period">.</span></h1>
+        </div>
+        ${url ? `<a class="button primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
+          ${label}<span class="arrow-disc">${icon("external")}</span>
+        </a>` : ""}
+      </header>
+      ${notice ? `<p class="availability">${escapeHTML(notice)}</p>` : ""}
+      ${unavailable ? `<p class="availability">El documento original no está disponible en el portal.</p>` : ""}
+      <div class="project-media">
+        ${image ? `<figure class="project-stage">
+          ${cover && cover !== image ? `<img class="stage-cover" alt="" src="${escapeHTML(cover)}">` : ""}
+          <a class="project-image" ${enlarge ? `href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura en otra pestaña. ${escapeHTML(alt || title)}"` : ""}>
+            <span class="image-bar" aria-hidden="true"><i></i><span>${escapeHTML(host)}</span>${enlarge ? icon("expand") : ""}</span>
+            <img alt="${escapeHTML(alt || title)}" fetchpriority="high">
           </a>
-        </div>` : ""}
-      </div>`;
+        </figure>` : ""}
+        ${video ? `<video controls playsinline preload="metadata" aria-label="Video de ${escapeHTML(title)}"></video>` : ""}
+      </div>
+      <div class="project-info">
+        <section>
+          <h2>Sobre el proyecto</h2>
+          <p>${escapeHTML(description)}</p>
+          ${features.length ? `<ul class="features">${features.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>` : ""}
+        </section>
+        ${technologyList(technologies)}
+      </div>
+      ${next ? nextProject(next) : ""}
+      ${backLink}`;
 
+    const media = content.querySelector(".project-media");
     if (image) {
-      const img = content.querySelector("img");
+      const img = media.querySelector(".project-image img");
       img.addEventListener("error", () => {
-        if (video) img.parentElement.remove();
-        else img.parentElement.replaceWith(placeholder(symbol));
+        const stage = media.querySelector(".project-stage");
+        if (video) stage.remove();
+        else stage.replaceWith(placeholder(symbol));
         if (unavailable) content.querySelector(".primary")?.remove();
       }, { once: true });
       img.src = image;
@@ -141,9 +217,10 @@ const projectView = (() => {
       }, { once: true });
       player.src = video;
     }
-    if (!image && !video) content.prepend(placeholder(symbol));
+    if (!image && !video) media.append(placeholder(symbol));
+    if (next) content.querySelector(".next-project .cover").append(previewImage(next));
     return content;
   }
 
-  return { card, detail, preview, categories: [...types.keys()] };
+  return { card, detail, href, resolve, preview, categories: [...types.keys()] };
 })();

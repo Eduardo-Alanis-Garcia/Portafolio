@@ -43,14 +43,14 @@
   function projectRow(project) {
     const preview = projectView.preview(project);
     return `
-      <button class="stack-example" type="button" data-project="${escapeHTML(project.id)}" aria-haspopup="dialog">
+      <a class="stack-example" href="${escapeHTML(projectView.href(project))}">
         ${preview ? `<img src="${escapeHTML(preview)}" alt="" width="64" height="44" loading="lazy">` : ""}
         <span class="tool-label">
           <strong>${escapeHTML(project.title)}</strong>
           ${escapeHTML(project.technologies.join(" · "))}
         </span>
-        ${icon("external")}
-      </button>`;
+        ${icon("arrow")}
+      </a>`;
   }
 
   function examples(tool) {

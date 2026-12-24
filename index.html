@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="Code/css/profile.css">
   <link rel="stylesheet" href="Code/css/stack.css">
   <link rel="stylesheet" href="Code/css/projects.css">
+  <link rel="stylesheet" href="Code/css/project-detail.css">
   <script src="Code/JS/preferences.js"></script>
   <script src="Code/data/profile.js" defer></script>
   <script src="Code/data/projects.js" defer></script>
@@ -65,6 +66,7 @@
     <symbol id="github" viewBox="0 0 24 24"><path d="M9 21.5v-3.2c-4 1.4-4-2-5.5-2.5m11.5 5.7V18a3.2 3.2 0 0 0-.9-2.5c3.2-.36 6.5-1.6 6.5-7a5.35 5.35 0 0 0-1.4-3.7 5 5 0 0 0-.15-3.4s-1.2-.38-4 1.4a13.4 13.4 0 0 0-6.1 0C6.2 1 5 1.4 5 1.4a5 5 0 0 0-.16 3.4 5.35 5.35 0 0 0-1.4 3.7c0 5.4 3.3 6.64 6.5 7A3.2 3.2 0 0 0 9 18v.3"/></symbol>
     <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17m0-10v.1M11.5 17v-6.5m0 2.8c0-3.5 5-4 5 0V17" stroke-width="2.1"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5a2 2 0 0 0 2 2h1"/></symbol>
@@ -198,6 +200,8 @@
       </section>
     </section>
 
+    <section id="project-detail" class="page" aria-labelledby="detail-title" hidden></section>
+
     <section id="experiencia" class="page" aria-labelledby="experience-title" hidden>
       <header class="page-header">
         <h1 id="experience-title">Experiencia <span>y formación</span><span class="period">.</span></h1>
@@ -255,10 +259,6 @@
       <button type="submit" aria-label="Cerrar herramienta" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </form>
     <div id="tool-body"></div>
-  </dialog>
-  <dialog id="project-detail" aria-labelledby="detail-title">
-    <form method="dialog"><button type="submit" aria-label="Cerrar proyecto" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
-    <div id="project-body"></div>
   </dialog>
   <div id="notice" role="status"></div>
 </body>

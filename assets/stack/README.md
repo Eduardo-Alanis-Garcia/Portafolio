@@ -22,6 +22,7 @@ Los archivos se sirven desde el portafolio. Las marcas pertenecen a sus titulare
 | `git.svg` | [Git, por Jason Long](https://git-scm.com/community/logos). [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). |
 | `docker.svg` | [Docker](https://www.docker.com/company/newsroom/media-resources/). Símbolos Ether y Zero del paquete de marca. |
 | `aws.svg` | [Amazon Web Services](https://aws.amazon.com/). SVG de la cabecera. |
+| `quarto.svg` | [Icono oficial de Quarto](https://github.com/quarto-dev/quarto-web/blob/main/assets/images/quarto-icon.svg). |
 | `latex.svg` | [Marca tipográfica de LaTeX](https://www.latex-project.org/about/logos/). [Versión vectorial en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LaTeX_logo.svg). |
 | `office.svg` | [Microsoft Office](https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/assets/brand-icons/product/svg/office_48x1.svg). |
 | `canva.svg` | [Canva](https://www.canva.dev/docs/apps/rest-apis/brand-guidelines/). `Canva Icon logo.svg` del [paquete oficial](https://www.canva.dev/assets/connect/Canva-logos.zip). |

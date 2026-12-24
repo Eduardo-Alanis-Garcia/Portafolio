@@ -233,6 +233,11 @@ const skillGroups = [
         description: "Con Amazon Web Services (AWS) puedo almacenar datos y alojar aplicaciones web en la nube."
       },
       {
+        name: "Quarto", logo: "quarto.svg", role: "Informes e infografías", related: ["R", "dplyr", "Microsoft Office"],
+        description: "Combino código de R, gráficas y texto en Quarto para generar las infografías municipales y regionales de «Hidalgo en números».",
+        examples: ["infografias"]
+      },
+      {
         name: "LaTeX", logo: "latex.svg", role: "Documentación técnica", related: ["R", "Python"],
         description: "Documento fórmulas, supuestos y definiciones en informes técnicos para que otras personas puedan verificar el cálculo de cada indicador."
       },
