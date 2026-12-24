@@ -64,7 +64,7 @@
   ]);
   renderLinks(document.querySelector("#channels"), [
     { name: "Escribir por WhatsApp", symbol: "whatsapp", url: () => createWhatsAppLink(contact) },
-    { name: `Llamar al ${contact.phone}`, symbol: "phone", url: `tel:+${phone}` },
+    { name: `Llamar`, symbol: "phone", url: `tel:+${phone}` },
     ...profiles,
     { name: contact.email, ...gmail }
   ]);
