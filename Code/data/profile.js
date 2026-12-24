@@ -240,6 +240,10 @@ const skillGroups = [
         name: "Microsoft Office", logo: "office.svg", role: "Informes y hojas de cálculo", related: ["SQL", "R", "Python"],
         description: "Preparo tablas en Excel e informes editables que los equipos pueden revisar y compartir junto con los resultados del análisis.",
         projectTag: "Excel"
+      },
+      {
+        name: "Canva", logo: "canva.svg", role: "Diseño gráfico", related: ["Microsoft Office", "Plotly"],
+        description: "Diseño infografías y presentaciones para explicar los resultados de mis análisis con mapas, gráficas y textos breves."
       }
     ]
   }

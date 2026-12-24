@@ -24,5 +24,6 @@ Los archivos se sirven desde el portafolio. Las marcas pertenecen a sus titulare
 | `aws.svg` | [Amazon Web Services](https://aws.amazon.com/). SVG de la cabecera. |
 | `latex.svg` | [Marca tipográfica de LaTeX](https://www.latex-project.org/about/logos/). [Versión vectorial en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LaTeX_logo.svg). |
 | `office.svg` | [Microsoft Office](https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/assets/brand-icons/product/svg/office_48x1.svg). |
+| `canva.svg` | [Canva](https://www.canva.dev/docs/apps/rest-apis/brand-guidelines/). `Canva Icon logo.svg` del [paquete oficial](https://www.canva.dev/assets/connect/Canva-logos.zip). |
 
 Para [SQL](https://www.iso.org/standard/76583.html) y el [paquete raster de R](https://github.com/rspatial/raster) se usan dos pictogramas propios, una base de datos y una cuadrícula de celdas. No se encontró una marca oficial específica en las fuentes consultadas.
