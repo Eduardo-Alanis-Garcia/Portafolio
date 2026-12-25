@@ -142,6 +142,9 @@ test("Las búsquedas ignoran mayúsculas y tildes y reconocen la tecnología R",
   const results = text => projects.filter(project => matchesProject(project, text));
   assert.ok(results("INDIGENAS").some(item => item.id === "comunidades"));
   assert.ok(results("   LeafLet  ").some(item => item.id === "biodiversidad"));
+  const ownProjects = projects.filter(item => item.category === "Proyectos propios");
+  assert.ok(ownProjects.length > 0);
+  assert.deepEqual(results("PROPIOS"), ownProjects);
   assert.ok(results("r").length > 0);
   assert.ok(results("r").every(project => project.technologies.includes("R")));
   assert.equal(results("").length, projects.length);

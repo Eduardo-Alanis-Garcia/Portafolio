@@ -3,6 +3,7 @@ const projectView = (() => {
     ["Mapas", ["map", "Mapa interactivo"]],
     ["Aplicaciones", ["globe", "Aplicación web"]],
     ["Tableros", ["chart", "Tablero"]],
+    ["Proyectos propios", ["code", "Proyecto propio"]],
     ["Publicaciones", ["layers", "Publicación"]]
   ]);
 
@@ -184,7 +185,8 @@ const projectView = (() => {
     const video = mediaURL(project.video, true);
     const enlarge = image && !image.startsWith("blob:");
     const url = unavailable ? "" : externalURL(project.url);
-    const label = /\.pdf([?#]|$)/i.test(url) ? "Leer PDF" : "Visitar proyecto";
+    const label = url === project.repository ? "Ver repositorio"
+      : /\.pdf([?#]|$)/i.test(url) ? "Leer PDF" : "Visitar proyecto";
     const isDocument = !!(image && imageSize && project.documentCrop);
     const content = document.createElement("article");
     content.className = "project-content";

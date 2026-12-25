@@ -2,7 +2,7 @@
 const projects = [
   {
     id: "biodiversidad",
-    orden: null,
+    orden: 1,
     cover: "assets/covers/biodiversidad.webp",
     title: "Sistema Estatal de Biodiversidad",
     year: "2026",
@@ -22,8 +22,28 @@ const projects = [
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/COESBIOH"
   },
   {
+    id: "riesgo-operacional",
+    orden: 2,
+    title: "Riesgo operacional en abonos SPEI",
+    year: "2026",
+    category: "Proyectos propios",
+    description: "Tablero que usa datos sintéticos de un banco ficticio para analizar las demoras en los abonos SPEI y el costo de atender cada incidente.",
+    features: [
+      "Comparación mensual de incidentes, abonos demorados y costos operativos.",
+      "Consulta por folio, mes y causa con exportación a CSV.",
+      "Semáforo de riesgo y simulación de tres escenarios de control."
+    ],
+    technologies: ["R", "Quarto", "JavaScript"],
+    image: "assets/images/Riesgo-Operacional.png",
+    imageSize: [1920, 970],
+    mobileCrop: [1108, 352, 555],
+    alt: "Resumen de abonos SPEI demorados con incidentes por mes, costos por causa y un semáforo de riesgo.",
+    url: "https://eduardo-alanis-garcia.github.io/proyecto-riesgo-operacional/web/",
+    repository: "https://github.com/Eduardo-Alanis-Garcia/proyecto-riesgo-operacional"
+  },
+  {
     id: "transporte",
-    orden: null,
+    orden: 3,
     cover: "assets/covers/transporte.webp",
     title: "Rutas de transporte de Pachuca",
     year: "2025",
@@ -41,28 +61,27 @@ const projects = [
     url: "https://sigeh.hidalgo.gob.mx/coberturaTC/"
   },
   {
-    id: "copriseh",
-    orden: null,
-    title: "Monitoreo sanitario de COPRISEH",
-    year: "2026",
+    id: "complejidad",
+    orden: 4,
+    title: "Complejidad económica",
+    year: "2025",
     category: "Tableros",
-    description: "Tablero para revisar los resultados microbiológicos y fisicoquímicos de las muestras que toma COPRISEH en Hidalgo.",
+    description: "Modelo histórico y tablero para comparar la complejidad económica de los municipios de Hidalgo y seguir su evolución.",
     features: [
-      "Agrupación de muestras por ubicación.",
-      "Filtros por parámetro, motivo de muestreo y resultados fuera de norma.",
-      "Descarga de los datos filtrados."
+      "Mapa municipal del índice de complejidad económica.",
+      "Series históricas por municipio y selección de la unidad de medida."
     ],
-    technologies: ["JavaScript", "Leaflet", "SheetJS", "jsPDF"],
-    image: "assets/images/COPRISEH.png",
-    imageSize: [1907, 1071],
-    mobileCrop: [500, 200, 1040],
-    alt: "Puntos de muestreo agrupados en el mapa estatal junto a los filtros sanitarios.",
-    url: "https://sigehgo.github.io/Productos_Publicos/COPRISEH/",
-    repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/COPRISEH"
+    technologies: ["Python", "Dash", "Plotly", "R"],
+    image: "assets/images/Tablero-Complejidad.png",
+    imageSize: [1862, 875],
+    mobileCrop: [900, 58, 540],
+    alt: "Mapa municipal y serie histórica del índice de complejidad económica de Pachuca de Soto.",
+    url: "https://sigeh.hidalgo.gob.mx/ice/",
+    repository: "https://github.com/SIGEHgo/Complejidad_Economica"
   },
   {
     id: "cjmh",
-    orden: null,
+    orden: 5,
     title: "Atención a la violencia de género",
     year: "2026",
     category: "Tableros",
@@ -82,7 +101,7 @@ const projects = [
   },
   {
     id: "salud",
-    orden: null,
+    orden: 6,
     title: "Acceso a servicios de salud",
     year: "2026",
     category: "Mapas",
@@ -101,7 +120,7 @@ const projects = [
   },
   {
     id: "comunidades",
-    orden: null,
+    orden: 7,
     title: "Transporte en comunidades indígenas",
     year: "2026",
     category: "Mapas",
@@ -117,6 +136,104 @@ const projects = [
     alt: "Mapa de localidades indígenas con una ficha de distancia y tiempo de acceso al transporte.",
     url: "https://sigeh.hidalgo.gob.mx/pags/transporte_com_indig/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Cobertura_Transporte_Comunidades_Indigenas"
+  },
+  {
+    id: "siniestralidad",
+    orden: 8,
+    title: "Siniestralidad vial de 2019 a 2024",
+    year: "2025",
+    category: "Tableros",
+    description: "Tablero para identificar dónde y cuándo se concentran los siniestros viales registrados por el INEGI en Hidalgo.",
+    features: [
+      "Mapa de calor con selector de año.",
+      "Distribución de accidentes por mes, día de la semana y hora."
+    ],
+    technologies: ["JavaScript", "Leaflet", "Chart.js"],
+    image: "assets/images/Siniestralidad.png",
+    imageSize: [1906, 905],
+    mobileCrop: [88, 221, 600],
+    alt: "Mapa de concentración de siniestros y gráficas de su distribución en el tiempo.",
+    url: "https://sigeh.hidalgo.gob.mx/pags/accidentes_vehiculares/",
+    repository: "https://github.com/SIGEHgo/Accidentes_Mapa_publico"
+  },
+  {
+    id: "copriseh",
+    orden: 9,
+    title: "Monitoreo sanitario de COPRISEH",
+    year: "2026",
+    category: "Tableros",
+    description: "Tablero para revisar los resultados microbiológicos y fisicoquímicos de las muestras que toma COPRISEH en Hidalgo.",
+    features: [
+      "Agrupación de muestras por ubicación.",
+      "Filtros por parámetro, motivo de muestreo y resultados fuera de norma.",
+      "Descarga de los datos filtrados."
+    ],
+    technologies: ["JavaScript", "Leaflet", "SheetJS", "jsPDF"],
+    image: "assets/images/COPRISEH.png",
+    imageSize: [1907, 1071],
+    mobileCrop: [500, 200, 1040],
+    alt: "Puntos de muestreo agrupados en el mapa estatal junto a los filtros sanitarios.",
+    url: "https://sigehgo.github.io/Productos_Publicos/COPRISEH/",
+    repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/COPRISEH"
+  },
+  {
+    id: "el-chico",
+    orden: 10,
+    title: "Pérdida de cobertura forestal en El Chico",
+    year: "2026",
+    category: "Mapas",
+    description: "Mapa para comparar imágenes de 2020 y 2026 y localizar las zonas de deforestación en el Parque Nacional El Chico, Hidalgo.",
+    features: [
+      "Comparación de ambos años al deslizar el divisor sobre el mapa.",
+      "Capas de deforestación alta, media y baja con opacidad ajustable.",
+      "Ubicación de cultivos, cuerpos de agua y vías de comunicación."
+    ],
+    technologies: ["JavaScript", "Leaflet", "AWS"],
+    image: "assets/images/Deforestacion-El-Chico.png",
+    imageSize: [1920, 940],
+    mobileCrop: [650, 137, 970],
+    alt: "Imágenes del parque en 2020 y 2026 separadas por una línea vertical, con la pérdida de bosque en rojo, amarillo y verde.",
+    url: "https://main.d2vwemh2cif5yq.amplifyapp.com/"
+  },
+  {
+    id: "cuidado-animales",
+    orden: null,
+    title: "Cuidado de animales de compañía",
+    year: "2026",
+    category: "Mapas",
+    description: "Mapa de las veterinarias de Hidalgo y de las mordeduras de perro que atienden las unidades de salud.",
+    features: [
+      "Búsqueda por municipio o localidad.",
+      "Mapa de calor por número o porcentaje de mordeduras.",
+      "Ubicación de veterinarias agrupadas por cercanía."
+    ],
+    technologies: ["R", "Leaflet", "htmlwidgets", "JavaScript"],
+    image: "assets/images/Cuidado-Animales.png",
+    imageSize: [1920, 940],
+    mobileCrop: [540, 160, 835],
+    alt: "Mapa de calor de mordeduras de perro en Hidalgo con marcadores de huella para las veterinarias.",
+    url: "https://sigehgo.github.io/Productos_Publicos/Cuidado_Animales_Compa%C3%B1ia/",
+    repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Cuidado_Animales_Compa%C3%B1ia"
+  },
+  {
+    id: "mcdi-primer-semestre",
+    orden: null,
+    title: "Primer semestre de la MCDI",
+    year: "2026",
+    category: "Proyectos propios",
+    description: "Repositorio con mis prácticas, experimentos e informes de cuatro materias de la Maestría en Ciencia de Datos e Información de INFOTEC.",
+    features: [
+      "Experimentos de ordenamiento y búsqueda en Julia.",
+      "Prácticas de inferencia estadística y regresión en R.",
+      "Clasificación de textos en Python y ejercicios de optimización matemática."
+    ],
+    technologies: ["Python", "R", "Julia", "Quarto"],
+    image: "assets/images/MCDI-Primer-Semestre.png",
+    imageSize: [1950, 980],
+    mobileCrop: [218, 370, 450],
+    alt: "Repositorio de GitHub con carpetas de algoritmos, estadística, procesamiento de información y matemáticas.",
+    url: "https://github.com/Eduardo-Alanis-Garcia/MCDI_1er_Semestre",
+    repository: "https://github.com/Eduardo-Alanis-Garcia/MCDI_1er_Semestre"
   },
   {
     id: "riesgos",
@@ -178,25 +295,6 @@ const projects = [
     repository: "https://github.com/SIGEHgo/Habitos_movilidad"
   },
   {
-    id: "complejidad",
-    orden: null,
-    title: "Complejidad económica",
-    year: "2025",
-    category: "Tableros",
-    description: "Modelo histórico y tablero para comparar la complejidad económica de los municipios de Hidalgo y seguir su evolución.",
-    features: [
-      "Mapa municipal del índice de complejidad económica.",
-      "Series históricas por municipio y selección de la unidad de medida."
-    ],
-    technologies: ["Python", "Dash", "Plotly", "R"],
-    image: "assets/images/Tablero-Complejidad.png",
-    imageSize: [1862, 875],
-    mobileCrop: [900, 58, 540],
-    alt: "Mapa municipal y serie histórica del índice de complejidad económica de Pachuca de Soto.",
-    url: "https://sigeh.hidalgo.gob.mx/ice/",
-    repository: "https://github.com/SIGEHgo/Complejidad_Economica"
-  },
-  {
     id: "carreteras",
     orden: null,
     title: "Accesibilidad carretera",
@@ -215,25 +313,6 @@ const projects = [
     alt: "Mapa de tiempos de acceso junto a una tabla de coordenadas y controles para descargar resultados.",
     url: "https://sigeh.hidalgo.gob.mx/accesibilidad_carretera/",
     repository: "https://github.com/SIGEHgo/Accesibilidad_a_puntos"
-  },
-  {
-    id: "siniestralidad",
-    orden: null,
-    title: "Siniestralidad vial de 2019 a 2024",
-    year: "2025",
-    category: "Tableros",
-    description: "Tablero para identificar dónde y cuándo se concentran los siniestros viales registrados por el INEGI en Hidalgo.",
-    features: [
-      "Mapa de calor con selector de año.",
-      "Distribución de accidentes por mes, día de la semana y hora."
-    ],
-    technologies: ["JavaScript", "Leaflet", "Chart.js"],
-    image: "assets/images/Siniestralidad.png",
-    imageSize: [1906, 905],
-    mobileCrop: [88, 221, 600],
-    alt: "Mapa de concentración de siniestros y gráficas de su distribución en el tiempo.",
-    url: "https://sigeh.hidalgo.gob.mx/pags/accidentes_vehiculares/",
-    repository: "https://github.com/SIGEHgo/Accidentes_Mapa_publico"
   },
   {
     id: "actividades",
@@ -332,6 +411,45 @@ const projects = [
     collaboration: true
   },
   {
+    id: "ciudades-seguras",
+    orden: null,
+    title: "Ciudades más seguras en Hidalgo",
+    year: "2026",
+    category: "Publicaciones",
+    description: "Guía técnica que compara las llamadas al 911 con los registros de delitos para identificar dónde concentrar las acciones de prevención en Hidalgo.",
+    features: [
+      "Mapas de calor por tipo de delito en las cinco macrorregiones y los 84 municipios.",
+      "Identificación de las colonias con más reportes en los municipios prioritarios.",
+      "Estrategias de prevención e indicadores de seguimiento."
+    ],
+    technologies: ["Mapas de calor", "Análisis espacial", "Estadística descriptiva"],
+    image: "assets/images/Ciudades-Seguras.png",
+    imageSize: [2128, 1064],
+    documentCrop: [554, 1020],
+    alt: "Portada de la guía técnica para promover ciudades más seguras en Hidalgo, de agosto de 2026.",
+    url: "https://labpoliticas.hidalgo.gob.mx/productos/guia-tecnica-para-promover-ciudades-mas-seguras-en-hidalgo-con-base-en-la-dinamica-del-delito/documento.pdf",
+    collaboration: true
+  },
+  {
+    id: "tula-tepeji",
+    orden: null,
+    title: "Inversión comercial en Tula-Tepeji",
+    year: "2026",
+    category: "Publicaciones",
+    description: "Nota de inversión sobre el comercio minorista en la región Tula-Tepeji. Examina el gasto de los hogares, la oferta comercial y la conectividad vial.",
+    features: [
+      "Comparación de la especialización y la complejidad económica de los municipios.",
+      "Identificación de predios con infraestructura y uso de suelo compatibles con el comercio."
+    ],
+    technologies: ["Índice de Balassa", "Complejidad económica", "Análisis espacial"],
+    image: "assets/images/Inversion-Tula-Tepeji.png",
+    imageSize: [2128, 1064],
+    documentCrop: [554, 1020],
+    alt: "Portada de la nota de inversión sobre la región Tula-Tepeji como destino comercial, de abril de 2026.",
+    url: "https://labpoliticas.hidalgo.gob.mx/productos/nota-de-inversion-region-tula-tepeji/documento.pdf",
+    collaboration: true
+  },
+  {
     id: "estudio-vial",
     orden: null,
     title: "Vialidades más transitadas de Hidalgo",
@@ -366,6 +484,44 @@ const projects = [
     documentCrop: [539, 816],
     alt: "Portada del análisis prospectivo del desarrollo económico de Hidalgo de junio de 2025.",
     url: "https://labpoliticas.hidalgo.gob.mx/data/products/documents/5ea42a943ecc6f36c70d21f86c5bd6083023d402661e9c801cf0f05d7f6b934d.pdf"
+  },
+  {
+    id: "mujer-de-maiz",
+    orden: null,
+    title: "Mujer de Maíz",
+    year: "2025",
+    category: "Publicaciones",
+    description: "Diagnóstico del programa Mujer de Maíz, que entrega molinos a mujeres indígenas de Hidalgo. Analiza a quiénes llega el apoyo y cómo se distribuye.",
+    features: [
+      "Perfil socioeconómico de las beneficiarias a partir del padrón y de datos del INEGI.",
+      "Mapa de las 269 localidades donde se entregaron 601 molinos en 2024."
+    ],
+    technologies: ["Estadística descriptiva", "Cartografía"],
+    image: "assets/images/Mujer-de-Maiz.png",
+    imageSize: [2128, 1064],
+    documentCrop: [554, 1020],
+    alt: "Portada del diagnóstico de Mujer de Maíz, de junio de 2025, con una fotografía de la molienda de maíz.",
+    url: "https://labpoliticas.hidalgo.gob.mx/productos/mujer-de-maiz/documento.pdf",
+    collaboration: true
+  },
+  {
+    id: "unidades-paisajisticas",
+    orden: null,
+    title: "Selección de unidades paisajísticas",
+    year: "2025",
+    category: "Publicaciones",
+    description: "Estudio que identifica zonas de Hidalgo donde el pago por servicios ambientales puede contribuir a conservar y restaurar el paisaje.",
+    features: [
+      "Agrupación de áreas con características similares de relieve, suelo y vegetación.",
+      "Selección de zonas según su extensión, continuidad y régimen de propiedad."
+    ],
+    technologies: ["Análisis espacial", "Mezclas gaussianas", "Ráster"],
+    image: "assets/images/Unidades-Paisajisticas.png",
+    imageSize: [2128, 1064],
+    documentCrop: [554, 1020],
+    alt: "Portada del estudio sobre la selección de unidades paisajísticas para su protección, de abril de 2025.",
+    url: "https://labpoliticas.hidalgo.gob.mx/productos/seleccion-de-unidades-paisajisticas-para-implementar-esquemas-de-proteccion-a-traves-de-certificados-ambientales/documento.pdf",
+    collaboration: true
   },
   {
     id: "rastro-tif",

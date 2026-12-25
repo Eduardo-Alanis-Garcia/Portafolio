@@ -254,8 +254,8 @@
     height: auto;
     translate: var(--crop-offset);
   }
-  .project-image.is-document { align-content: center; padding-top: 0; }
-  .project-image .document-page { width: 100%; height: auto; border-radius: 0; }
+  .project-image.is-document { padding-top: 0; }
+  .project-image .document-page { border-radius: 0; }
 
   .detail-heading { display: flex; flex-direction: column-reverse; gap: 12px; margin-top: 30px; }
   #detail-title { margin-top: 0; font-size: 2rem; font-weight: 560; line-height: 1.1; letter-spacing: -.045em; }

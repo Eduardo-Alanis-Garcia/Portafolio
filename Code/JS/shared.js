@@ -19,10 +19,10 @@ function normalizeText(text) {
 function matchesProject(project, search) {
   const query = normalizeText(search.trim());
   if (!query) return true;
-  const { title, year, description, technologies, features } = project;
+  const { title, year, category, description, technologies, features } = project;
   // Una búsqueda del lenguaje R no debe coincidir con cualquier palabra que contenga la letra.
   if (query === "r") return technologies.includes("R");
-  return normalizeText([title, year, description, ...technologies, ...features].join(" ")).includes(query);
+  return normalizeText([title, year, category, description, ...technologies, ...features].join(" ")).includes(query);
 }
 
 function createWhatsAppLink({ phone, whatsappMessage }, now = new Date()) {
