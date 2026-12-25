@@ -36,7 +36,7 @@
     return `
       <section class="stack-area" aria-labelledby="stack-${group.icon}">
         <h2 id="stack-${group.icon}">${icon(group.icon)} ${escapeHTML(group.title)}</h2>
-        <div class="tool-grid${group.featured ? " languages" : ""}">${group.tools.map(card).join("")}</div>
+        <div class="tool-grid${group.featured ? " languages" : ""}" data-sc-in data-sc-stagger="${group.featured ? 80 : 45}">${group.tools.map(card).join("")}</div>
       </section>`;
   }
 
@@ -106,6 +106,7 @@
   }
 
   skills.innerHTML = skillGroups.map(area).join("");
+  motion.refresh();
   setupFilters(filters, labels, label => {
     skillGroups.forEach((group, index) => {
       skills.children[index].hidden = label !== all && group.label !== label;

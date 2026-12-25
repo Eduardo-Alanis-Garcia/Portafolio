@@ -14,14 +14,17 @@ const projectCatalog = (() => {
     }
   });
 
-  function appendBatch(minimum = 0) {
+  function appendBatch(minimum = 0, animate = true) {
     const start = catalog.childElementCount;
     if (page.hidden || start >= results.length) return;
     const columns = catalog.clientWidth > 635 ? 2 : 1;
     const batch = start ? columns : columns * 2;
     const end = Math.max(start + batch, minimum);
     observer.disconnect();
-    catalog.append(...results.slice(start, end).map(project => projectView.card(project, false)));
+    const cards = results.slice(start, end).map(project => projectView.card(project, false));
+    if (animate) cards.forEach(card => card.setAttribute("data-sc-in", ""));
+    catalog.append(...cards);
+    if (animate) motion.refresh();
     if (catalog.childElementCount < results.length) observer.observe(catalog.lastElementChild);
   }
 
@@ -37,7 +40,7 @@ const projectCatalog = (() => {
     };
   }
 
-  function filterProjects() {
+  function filterProjects(animate) {
     observer.disconnect();
     catalog.replaceChildren();
     results = projects.filter(project =>
@@ -47,22 +50,23 @@ const projectCatalog = (() => {
       : results.length ? `${results.length} de ${projects.length} proyectos`
       : "No hay proyectos que coincidan. Prueba otra búsqueda o cambia el filtro.";
     reset.hidden = !projects.length || results.length > 0;
-    appendBatch();
+    appendBatch(0, animate);
     // Adelante debe recuperar el filtro actual aunque no se haya abierto otra ficha.
     if (!page.hidden && location.hash === "#proyectos") history.replaceState(snapshot(), "");
   }
 
   const selectCategory = setupFilters(document.querySelector("#categories"), [all, ...categories], label => {
     category = label;
-    filterProjects();
+    filterProjects(true);
   });
-  search.addEventListener("input", filterProjects);
+  // Al escribir, los resultados cambian en cada tecla y animarlos distraería.
+  search.addEventListener("input", () => filterProjects(false));
 
   function searchProjects(query = "", filter = all) {
     search.value = query;
     selectCategory(filter);
   }
-  for (const link of document.querySelectorAll("#all-projects, #stack-projects")) {
+  for (const link of document.querySelectorAll("#all-projects, #featured-end, #stack-projects")) {
     link.addEventListener("click", () => searchProjects());
   }
   document.querySelector("#tool-detail").addEventListener("click", event => {
@@ -74,7 +78,7 @@ const projectCatalog = (() => {
     search.focus();
   });
 
-  filterProjects();
+  filterProjects(false);
   return {
     snapshot,
     restore(state) {
@@ -84,7 +88,8 @@ const projectCatalog = (() => {
       return results;
     },
     show(state) {
-      if (catalog.childElementCount < (state?.count || 1)) appendBatch(state?.count);
+      // Al volver de una ficha, las tarjetas ya deben estar en su sitio.
+      if (catalog.childElementCount < (state?.count || 1)) appendBatch(state?.count, !state);
     }
   };
 })();

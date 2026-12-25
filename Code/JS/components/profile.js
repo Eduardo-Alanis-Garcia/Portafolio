@@ -16,20 +16,20 @@
       </span>`;
   }
 
-  function milestoneItem(item) {
+  function milestoneItem(item, index) {
     const work = item.type === "Experiencia";
     const period = `${item.start} – ${item.end || "Actualidad"}`;
     return `
-      <li class="timeline-entry${item.end ? "" : " current"}">
+      <li class="timeline-entry${item.end ? "" : " current"}" data-sc-in style="--i: ${index}">
         <span class="timeline-marker">${icon(work ? "briefcase" : "school")}</span>
         ${timelineContent(item, period, work ? "Experiencia profesional" : "Formación académica")}
       </li>`;
   }
 
-  function complementaryTraining() {
+  function complementaryTraining(index) {
     const count = academicActivities.length;
     return `
-      <li>
+      <li data-sc-in style="--i: ${index}">
         <details>
           <summary class="timeline-entry">
             <span class="timeline-marker">${icon("layers")}</span>
@@ -49,8 +49,9 @@
   function renderTimeline(filter) {
     const visible = milestones.filter(item => filter === "Todos" || item.type === filter);
     const showActivities = filter !== "Experiencia" && academicActivities.length > 0;
-    timeline.innerHTML = visible.map(milestoneItem).join("") + (showActivities ? complementaryTraining() : "");
+    timeline.innerHTML = visible.map(milestoneItem).join("") + (showActivities ? complementaryTraining(visible.length) : "");
     timeline.setAttribute("aria-label", `Trayectoria · ${filter}`);
+    motion.refresh();
   }
 
   setupFilters(filters, ["Todos", "Experiencia", "Formación"], renderTimeline);
