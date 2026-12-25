@@ -1,18 +1,4 @@
 (() => {
-  const clock = document.querySelector("#local-time");
-  const zone = "America/Mexico_City";
-  const formatter = new Intl.DateTimeFormat("es-MX", {
-    timeZone: zone, hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit"
-  });
-  function updateClock() {
-    if (document.hidden || clock.closest(".page").hidden) return;
-    clock.textContent = formatter.format(new Date());
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
-  window.addEventListener("hashchange", updateClock);
-  document.addEventListener("visibilitychange", updateClock);
-
   const hero = document.querySelector(".hero");
   const canvas = hero.querySelector(".hero-grid");
   const ctx = canvas.getContext("2d");
@@ -37,11 +23,11 @@
         ctx.beginPath();
         ctx.arc(col + dx * offset, row + dy * offset, 1.25 + 1.6 * weight, 0, 2 * Math.PI);
         ctx.fillStyle = ink;
-        ctx.globalAlpha = .12 + .28 * weight;
+        ctx.globalAlpha = .08;
         ctx.fill();
         if (weight) {
           ctx.fillStyle = accent;
-          ctx.globalAlpha = .6 * weight ** 2;
+          ctx.globalAlpha = .05 * weight ** 2;
           ctx.fill();
         }
       }

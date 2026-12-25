@@ -64,6 +64,39 @@ const projectView = (() => {
     return mediaURL(project.cover) || (hasPreview ? `assets/previews/${project.id}.webp` : image);
   }
 
+  // Las capturas del catálogo se publican en varios anchos. Los archivos subidos
+  // y los proyectos sin variantes conservan su dirección original.
+  function variants(project, customCover = false) {
+    const { id, imageSize } = project;
+    if (!imageSize || !/^[a-z0-9-]+$/.test(id) || !mediaURL(project.image).startsWith("assets/images/")) return null;
+    const folder = customCover ? "assets/covers" : "assets/previews";
+    const base = `${folder}/${id}.webp`;
+    if (customCover && project.cover !== base) return null;
+    const path = width => `${folder}/${width}/${id}.webp`;
+    const baseWidth = customCover ? 1200 : 880;
+    const widths = customCover ? [560, 880, 1200] : [560, 880, 1120, 1600];
+    return {
+      thumbnail: path(176),
+      srcset: widths.map(width => `${width === baseWidth ? base : path(width)} ${width}w`).join(", ")
+    };
+  }
+
+  function thumbnail(project) {
+    return variants(project, !!project.cover)?.thumbnail || preview(project);
+  }
+
+  function loadImage(img, src, sources, sizes, onError) {
+    img.addEventListener("error", () => {
+      if (img.srcset) img.removeAttribute("srcset");
+      else onError();
+    });
+    if (sources) {
+      img.sizes = sizes;
+      img.srcset = sources.srcset;
+    }
+    img.src = src;
+  }
+
   function previewImage(project) {
     const [symbol] = typeOf(project.category);
     const cover = preview(project);
@@ -75,11 +108,11 @@ const projectView = (() => {
     img.width = 880;
     img.height = 440;
     img.alt = "";
-    img.addEventListener("error", () => {
+    const sizes = "auto, (max-width: 705px) 90vw, min(44vw, 548px)";
+    loadImage(img, cover, variants(project, !!project.cover), sizes, () => {
       if (image && img.getAttribute("src") !== image) img.src = image;
       else img.replaceWith(placeholder(symbol));
     });
-    img.src = cover;
     return img;
   }
 
@@ -111,7 +144,7 @@ const projectView = (() => {
     const tools = skillGroups.flatMap(group => group.tools);
     const tags = technologies.map(name => {
       const tool = tools.find(item => (item.projectTag || item.name) === name);
-      const logo = tool ? `<img src="assets/stack/${escapeHTML(tool.logo)}" alt="" width="18" height="18">` : "";
+      const logo = tool ? `<img src="assets/stack/${escapeHTML(tool.logo)}" alt="" width="18" height="18" loading="lazy">` : "";
       return `<li>${logo}${escapeHTML(name)}</li>`;
     });
     return `<section class="project-tools">
@@ -120,7 +153,7 @@ const projectView = (() => {
     </section>`;
   }
 
-  const backLink = `<a class="more project-back" href="#proyectos">${icon("arrow")} Todos los proyectos</a>`;
+  const backLink = `<a class="more project-back" href="#proyectos">${icon("arrow")} Volver al catálogo</a>`;
 
   function projectNavigation({ previous, next, index, total }) {
     const number = value => String(value).padStart(2, "0");
@@ -170,14 +203,14 @@ const projectView = (() => {
           <h1 id="detail-title">${escapeHTML(title)}<span class="period">.</span></h1>
         </div>
         ${url ? `<a class="button primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
-          ${label}<span class="arrow-disc">${icon("external")}</span>
+          ${label}<span class="arrow-disc">${icon(unavailable ? "expand" : "external")}</span>
         </a>` : ""}
       </header>
       ${notice ? `<p class="availability">${escapeHTML(notice)}</p>` : ""}
       ${unavailable ? `<p class="availability">El documento original no está disponible en el portal.</p>` : ""}
       <div class="project-media">
         ${image ? `<figure class="project-stage">
-          ${cover && cover !== image ? `<img class="stage-cover" alt="" src="${escapeHTML(cover)}">` : ""}
+          ${cover && cover !== image ? '<img class="stage-cover" alt="" width="1200" height="600" fetchpriority="low">' : ""}
           <a class="project-image" ${enlarge ? `href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura en otra pestaña. ${escapeHTML(alt || title)}"` : ""}>
             <span class="image-bar" aria-hidden="true"><i></i><span>${escapeHTML(host)}</span>${enlarge ? icon("expand") : ""}</span>
             <img alt="${escapeHTML(alt || title)}" fetchpriority="high">
@@ -199,13 +232,16 @@ const projectView = (() => {
     const media = content.querySelector(".project-media");
     if (image) {
       const img = media.querySelector(".project-image img");
-      img.addEventListener("error", () => {
+      if (project.imageSize) [img.width, img.height] = project.imageSize;
+      const sizes = "(max-width: 666px) 85vw, min(79.2vw, 986px)";
+      loadImage(img, image, variants(project), sizes, () => {
         const stage = media.querySelector(".project-stage");
         if (video) stage.remove();
         else stage.replaceWith(placeholder(symbol));
         if (unavailable) content.querySelector(".primary")?.remove();
-      }, { once: true });
-      img.src = image;
+      });
+      const backdrop = media.querySelector(".stage-cover");
+      if (backdrop) loadImage(backdrop, cover, variants(project, true), "min(90vw, 1120px)", () => backdrop.remove());
     }
     if (video) {
       const player = content.querySelector("video");
@@ -222,5 +258,5 @@ const projectView = (() => {
     return content;
   }
 
-  return { card, detail, href, resolve, preview, categories: [...types.keys()] };
+  return { card, detail, href, resolve, preview, thumbnail, categories: [...types.keys()] };
 })();

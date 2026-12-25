@@ -68,7 +68,7 @@
   column-gap: 8px;
   font-size: .8rem;
   font-weight: 500;
-  color: var(--subtle);
+  color: var(--muted);
 }
 .timeline-period {
   font-family: var(--mono);
@@ -85,7 +85,7 @@
 }
 #timeline summary > svg {
   align-self: center;
-  color: var(--subtle);
+  color: var(--muted);
   transform: rotate(-90deg);
   transition: transform .25s var(--ease), color .2s;
 }

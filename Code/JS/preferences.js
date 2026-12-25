@@ -17,6 +17,5 @@ const preferences = {
 };
 
 document.documentElement.dataset.theme = "dark";
-if (preferences.read("compact") === "true" || matchMedia("(max-width: 1050px)").matches) {
-  document.documentElement.setAttribute("data-compact", "");
-}
+// No descargar ni mostrar la portada mientras se prepara un enlace directo.
+if (location.hash && location.hash !== "#inicio") document.documentElement.dataset.loading = "";

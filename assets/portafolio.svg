@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>Eduardo Alanís García | Portafolio</title>
   <style>
-    svg { --case: #15212a; fill: var(--case); color: #f9fcfc; }
+    svg { --case: #141A17; fill: var(--case); color: #F3F4F0; }
     @media (prefers-color-scheme: dark) {
-      svg { --case: #f0f5f4; color: #15212a; }
+      svg { --case: #EEF0EA; color: #0E1311; }
     }
   </style>
   <path d="M10 10V6q0-2 2-2h8q2 0 2 2v4" fill="none" stroke="var(--case)" stroke-width="3.2"/>

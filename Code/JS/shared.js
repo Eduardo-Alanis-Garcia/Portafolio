@@ -59,5 +59,5 @@ function setupFilters(element, labels, onChange) {
   }
 
   element.replaceChildren(...buttons);
-  return () => select(0);
+  return label => select(Math.max(0, labels.indexOf(label)));
 }

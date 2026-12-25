@@ -27,7 +27,7 @@
     return `
       <button class="tool-card" type="button" data-tool="${escapeHTML(tool.name)}" aria-haspopup="dialog">
         ${toolLabel(tool)}
-        ${icon("external")}
+        ${icon("plus")}
         ${tool.libraries ? `<span class="tool-count">${tool.libraries.length} librerías · ${count} proyectos</span>` : ""}
       </button>`;
   }
@@ -41,7 +41,7 @@
   }
 
   function projectRow(project) {
-    const preview = projectView.preview(project);
+    const preview = projectView.thumbnail(project);
     return `
       <a class="stack-example" href="${escapeHTML(projectView.href(project))}">
         ${preview ? `<img src="${escapeHTML(preview)}" alt="" width="64" height="44" loading="lazy">` : ""}
@@ -84,7 +84,7 @@
           ${tool.libraries.map(name => `
             <button type="button" data-tool="${escapeHTML(name)}">
               ${toolLabel(tools.get(name))}
-              ${icon("chevron")}
+              ${icon("plus")}
             </button>`).join("")}
         </div>
       </section>`;

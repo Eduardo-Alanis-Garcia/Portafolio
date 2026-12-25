@@ -20,7 +20,7 @@
 .stack-header p { max-width: none; text-wrap: pretty; }
 
 #stack-filters button { display: inline-flex; align-items: center; gap: 8px; }
-#stack-filters span { font: .78rem var(--mono); color: var(--subtle); }
+#stack-filters span { font: .78rem var(--mono); color: var(--muted); }
 #stack-filters [aria-pressed="true"] span { color: inherit; }
 
 .stack-area { padding-block: var(--stack-space); }
@@ -78,26 +78,15 @@
   margin-left: auto;
   width: 16px;
   height: 16px;
-  color: var(--subtle);
+  color: var(--muted);
 }
 .tool-card > svg {
   position: absolute;
   top: 14px;
   right: 14px;
-  transition: transform .25s var(--ease), color .2s, opacity .2s;
-}
-.tool-card:focus-visible > svg { color: var(--accent); }
-@media (hover: hover) {
-  .tool-grid:not(.languages) .tool-card:not(:hover, :focus-visible) > svg { opacity: .6; }
-  .tool-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
-    background-color: var(--surface);
-  }
-  .tool-card:hover > svg { color: var(--accent); }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tool-card:hover { transform: translateY(-3px); }
-  .tool-card:hover > svg { transform: translate(2px, -2px); }
+  color: var(--accent);
+  width: 18px;
+  height: 18px;
 }
 .languages {
   display: grid;
@@ -121,15 +110,14 @@
   height: 32px;
   padding: 7px;
   border-radius: 50%;
-  border: 1px solid var(--edge);
-  color: var(--accent);
+  border: 1px solid var(--line);
 }
 .languages .tool-label { gap: 5px; font-size: .93rem; }
 .languages .tool-label strong { font-size: 1.32rem; }
 .tool-count {
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  color: var(--subtle);
+  color: var(--muted);
   font-size: .8rem;
 }
 
@@ -140,7 +128,7 @@
   max-height: 92dvh;
   scroll-padding-top: 88px;
   border-radius: var(--radius);
-  animation: enter .25s var(--ease);
+  animation: enter 180ms ease-out;
 }
 #tool-detail form {
   display: flex;
@@ -164,7 +152,7 @@
 }
 #tool-detail form button:hover { background: var(--hover); }
 #tool-body { padding: 0 var(--inset) var(--inset); }
-.tool-heading { --logo-size: 42px; display: flex; align-items: center; gap: 14px; }
+.tool-heading { min-width: 0; --logo-size: 42px; display: flex; align-items: center; gap: 14px; }
 .tool-heading h2 { overflow-wrap: anywhere; outline: none; }
 #tool-body p { font-size: .97rem; text-wrap: pretty; }
 #tool-body section { margin-top: 20px; }
@@ -178,17 +166,14 @@
 .library-grid button {
   --logo-size: 26px;
   padding: 9px 13px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--bg);
+  border: 1px solid var(--edge);
   border-radius: 10px;
   gap: 10px;
 }
 .library-grid .tool-label, .stack-example .tool-label { gap: 2px; font-size: .79rem; }
 .library-grid strong, .stack-example strong { font-size: .91rem; }
-.library-grid svg { transform: rotate(180deg); }
-.library-grid button:is(:hover, :focus-visible), .stack-example:is(:hover, :focus-visible) {
-  background: var(--hover);
-}
+.library-grid svg { color: var(--accent); }
 .tool-back, .tool-projects-heading a {
   display: inline-flex;
   gap: 6px;

@@ -7,10 +7,9 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--panel);
-  transition: border-color .28s, transform .32s var(--ease);
 }
 .cover { position: relative; aspect-ratio: 2 / 1; background: var(--surface); overflow: hidden; }
-.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--ease); }
+.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
 .project, .project-content, #categories { overflow-wrap: anywhere; }
 .project-art {
   display: grid;
@@ -36,10 +35,9 @@
   letter-spacing: .004em;
   padding: 5px 11px;
   border-radius: 99px;
-  background: #0b0b0dcc;
-  color: #fafafa;
-  backdrop-filter: blur(12px);
-  border: 1px solid #ffffff2e;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
 }
 .project-type svg { width: 14px; height: 14px; }
 .project-copy { padding: clamp(17px,2.25cqw,28px); display: flex; flex-direction: column; flex: 1; gap: 12px; }
@@ -55,18 +53,23 @@
   height: 36px;
   flex: none;
   color: var(--text);
-  border: 1px solid var(--edge);
+  border: 1px solid var(--line);
   border-radius: 50%;
-  transition: color .2s, background-color .2s;
 }
 .project-arrow svg { width: 17px; height: 17px; }
 .project-copy p { font-size: .91rem; line-height: 1.6; }
 .project-base { display: flex; gap: 12px; margin-top: auto; padding-top: 9px; justify-content: space-between; align-items: end; }
-.project-base time { flex: none; margin-left: auto; font: .8rem/2 var(--mono); color: var(--subtle); }
+.project-base time { flex: none; margin-left: auto; font: .8rem/2 var(--mono); color: var(--muted); }
 @media (hover: hover) {
-  .project:hover { border-color: var(--edge); transform: translateY(-3px); }
-  .project:hover .cover img { transform: scale(1.048); }
-  .project:hover .project-arrow { background: var(--text); color: var(--bg); }
+  .project:hover .project-title a, .next-project:hover h2,
+  :is(.tool-card, .library-grid button, .stack-example):hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.project, .next-project):hover .cover img { transform: scale(1.015); }
 }
 
 #featured-grid {
@@ -76,15 +79,21 @@
   touch-action: pan-y pinch-zoom;
 }
 .carousel-track {
+  --copy-height: max(13.75rem, 31rem - 31cqw);
+  --cover-height: calc((100cqw - var(--gap)) / 4);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - var(--gap)) / 2);
   gap: var(--gap);
 }
+:root[data-theme] .carousel-track:empty { min-block-size: calc(var(--cover-height) + var(--copy-height) + 1px); }
 #featured-grid .project { outline: none; }
+/* Reserva la altura de los textos más largos al reciclar las tarjetas. */
+#featured-grid .project-copy { min-block-size: var(--copy-height); }
 #featured-grid .project-title a:focus-visible::after {
   border-radius: var(--radius);
-  box-shadow: inset 0 0 0 2px var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 #carousel-toggle {
   display: grid;
@@ -113,15 +122,19 @@
 .search svg { width: 17px; color: var(--muted); }
 .search input { width: 100%; font-size: .87rem; background: transparent; border: none; padding: 0; }
 .search input:focus-visible { outline: none; }
-.search:focus-within { border-color: var(--accent); }
-input::placeholder { color: var(--subtle); opacity: 1; }
-#result-count { margin: 21px 0 14px; color: var(--subtle); font-size: .84rem; }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#result-count { margin: 21px 0 14px; color: var(--muted); font-size: .84rem; }
 @container (max-width: 790px) {
   .search { width: 100%; }
   .search input { font-size: 1rem; }
 }
 @container (max-width: 635px) {
   .project-grid { grid-template-columns: 1fr; }
-  .carousel-track { grid-auto-columns: 100%; }
+  .carousel-track {
+    --copy-height: max(12.75rem, 31rem - 64cqw);
+    --cover-height: 50cqw;
+    grid-auto-columns: 100%;
+  }
   .project-type { top: 12px; left: 12px; }
 }

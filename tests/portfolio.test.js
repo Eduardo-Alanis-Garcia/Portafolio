@@ -35,6 +35,7 @@ test("Cada carga comienza en modo oscuro aunque se haya guardado el modo claro",
   const documentElement = { dataset: {} };
   vm.runInNewContext(read("Code/JS/preferences.js"), {
     document: { documentElement },
+    location: { hash: "" },
     localStorage: { getItem: key => key === "portfolio.theme" ? "light" : null },
     matchMedia: () => ({ matches: false })
   });
@@ -44,10 +45,41 @@ test("Cada carga comienza en modo oscuro aunque se haya guardado el modo claro",
 test("Cada destino principal tiene su sección y encabezado", () => {
   const nav = html.match(/<nav id="navigation"[\s\S]*?<\/nav>/)[0];
   const destinations = [...nav.matchAll(/<a [^>]*href="#([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(destinations, ["inicio", "proyectos", "experiencia", "stack", "contacto"]);
-  for (const id of destinations) {
+  assert.deepEqual(destinations, ["proyectos", "experiencia", "stack", "contacto"]);
+  assert.match(html, /<a class="identity" href="#inicio"/);
+  assert.doesNotMatch(html, /<kbd\b|id="keyboard"|class="sidebar"/);
+  assert.match(nav, />Herramientas<\/a>/);
+  assert.deepEqual([...html.matchAll(/aria-keyshortcuts="(\d)"/g)].map(match => match[1]), ["1", "2", "3", "4", "5"]);
+  for (const id of ["inicio", ...destinations]) {
     const section = html.match(new RegExp('<section id="' + id + '"[^>]*aria-labelledby="([^"]+)"'));
     assert.ok(section && html.includes('<h1 id="' + section[1] + '"'), id);
+  }
+});
+
+test("El contacto y la ubicación aparecen solo en sus destinos", () => {
+  assert.match(html, /<section id="contacto"[^]*?<p>Para colaborar o conversar sobre un proyecto, escríbeme directamente\.<\/p>/);
+  assert.match(html, /<footer\b[^]*?>Pachuca, Hidalgo<\/span>/);
+  assert.equal(html.match(/Pachuca, Hidalgo/g).length, 1);
+  assert.doesNotMatch(html, /local-time/);
+  assert.doesNotMatch(read("Code/JS/components/home.js"), /setInterval/);
+});
+
+test("Texto, texto secundario y acento superan el contraste AA en ambos temas", () => {
+  function luminance(hex) {
+    const [r, g, b] = hex.match(/../g).map(channel => {
+      const value = parseInt(channel, 16) / 255;
+      return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+    });
+    return .2126 * r + .7152 * g + .0722 * b;
+  }
+  const css = read("Code/css/base.css");
+  for (const selector of [":root", ':root[data-theme="light"]']) {
+    const block = css.split(selector + " {")[1].split("}")[0];
+    const tokens = Object.fromEntries([...block.matchAll(/--(\w+): #([\da-f]{6});/gi)].map(([, name, hex]) => [name, luminance(hex)]));
+    for (const key of ["text", "muted", "accent"]) {
+      const contrast = (Math.max(tokens.bg, tokens[key]) + .05) / (Math.min(tokens.bg, tokens[key]) + .05);
+      assert.ok(contrast >= 4.5, selector + " " + key + " " + contrast);
+    }
   }
 });
 
@@ -63,6 +95,21 @@ test("El catálogo tiene IDs únicos, fichas completas e imágenes locales", () 
     assertLocal(project.cover || `assets/previews/${project.id}.webp`);
     assert.equal(new URL(project.url).protocol, "https:");
     if (project.repository) assert.equal(new URL(project.repository).hostname, "github.com");
+  }
+});
+
+test("Las capturas adaptables tienen sus variantes WebP y reservan la proporción original", () => {
+  for (const { id, image, imageSize, cover } of projects) {
+    if (!imageSize) continue;
+    for (const prefix of ["560/", "", "1120/", "1600/"]) assertLocal(`assets/previews/${prefix}${id}.webp`);
+    if (cover) {
+      for (const width of [560, 880]) assertLocal(`assets/covers/${width}/${id}.webp`);
+    }
+    assertLocal(`assets/${cover ? "covers" : "previews"}/176/${id}.webp`);
+    if (image.endsWith(".png")) {
+      const png = fs.readFileSync(path.join(root, image));
+      assert.deepEqual([...imageSize], [png.readUInt32BE(16), png.readUInt32BE(20)], id);
+    }
   }
 });
 
@@ -90,7 +137,7 @@ test("El perfil, las redes y los datos estructurados son coherentes", () => {
   assert.ok(schema.sameAs.includes(contact.github) && schema.sameAs.includes(contact.linkedin));
 });
 
-test("Mi stack organiza las herramientas sin duplicados y enlaza ejemplos del catálogo", () => {
+test("Herramientas organiza el contenido sin duplicados y enlaza ejemplos del catálogo", () => {
   const expected = [
     "R", "dplyr", "tidyr", "sf", "raster", "stringr", "Python", "pandas", "GeoPandas", "SQL",
     "Plotly", "Dash", "Dash Leaflet", "Shiny", "Leaflet", "Chart.js", "Git", "Docker",

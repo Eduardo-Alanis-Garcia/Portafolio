@@ -1,4 +1,4 @@
-# Recursos de «Mi stack»
+# Recursos de «Herramientas»
 
 Los archivos se sirven desde el portafolio. Las marcas pertenecen a sus titulares y se usan para identificar las herramientas. Los SVG optimizados conservan las proporciones de los originales. Algunos combinan las versiones para fondo claro y oscuro mediante `prefers-color-scheme`.
 

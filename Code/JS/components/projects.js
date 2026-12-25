@@ -1,4 +1,5 @@
-(() => {
+const projectCatalog = (() => {
+  const page = document.querySelector("#proyectos");
   const catalog = document.querySelector("#catalog");
   const search = document.querySelector("#search-projects");
   const resultCount = document.querySelector("#result-count");
@@ -6,31 +7,60 @@
   const categories = [...new Set(projects.map(project => project.category))];
   const all = categories.includes("Todos") ? "Todos los proyectos" : "Todos";
   let category = all;
-
-  function filterProjects() {
-    const visible = projects.filter(project =>
-      (category === all || project.category === category) && matchesProject(project, search.value)
-    );
-
-    catalog.replaceChildren(...visible.map(project => projectView.card(project, false)));
-    if (!projects.length) {
-      resultCount.textContent = "Todavía no hay proyectos publicados.";
-      return;
+  let results = projects;
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting && entry.target === catalog.lastElementChild)) {
+      appendBatch();
     }
-    resultCount.textContent = visible.length
-      ? `${visible.length} de ${projects.length} proyectos`
-      : "No hay proyectos que coincidan. Prueba otra búsqueda o cambia el filtro.";
-    reset.hidden = visible.length > 0;
+  });
+
+  function appendBatch(minimum = 0) {
+    const start = catalog.childElementCount;
+    if (page.hidden || start >= results.length) return;
+    const columns = catalog.clientWidth > 635 ? 2 : 1;
+    const batch = start ? columns : columns * 2;
+    const end = Math.max(start + batch, minimum);
+    observer.disconnect();
+    catalog.append(...results.slice(start, end).map(project => projectView.card(project, false)));
+    if (catalog.childElementCount < results.length) observer.observe(catalog.lastElementChild);
   }
 
-  const resetCategory = setupFilters(document.querySelector("#categories"), [all, ...categories], label => {
+  // Al tabular, el siguiente enlace debe existir antes de salir de la última tarjeta.
+  catalog.addEventListener("focusin", event => {
+    if (catalog.lastElementChild?.contains(event.target)) appendBatch();
+  });
+
+  function snapshot(card = null) {
+    return {
+      section: "#proyectos", top: window.scrollY, card,
+      catalog: { category, query: search.value, count: catalog.childElementCount }
+    };
+  }
+
+  function filterProjects() {
+    observer.disconnect();
+    catalog.replaceChildren();
+    results = projects.filter(project =>
+      (category === all || project.category === category) && matchesProject(project, search.value)
+    );
+    resultCount.textContent = !projects.length ? "Todavía no hay proyectos publicados."
+      : results.length ? `${results.length} de ${projects.length} proyectos`
+      : "No hay proyectos que coincidan. Prueba otra búsqueda o cambia el filtro.";
+    reset.hidden = !projects.length || results.length > 0;
+    appendBatch();
+    // Adelante debe recuperar el filtro actual aunque no se haya abierto otra ficha.
+    if (!page.hidden && location.hash === "#proyectos") history.replaceState(snapshot(), "");
+  }
+
+  const selectCategory = setupFilters(document.querySelector("#categories"), [all, ...categories], label => {
     category = label;
     filterProjects();
   });
   search.addEventListener("input", filterProjects);
-  function searchProjects(query = "") {
+
+  function searchProjects(query = "", filter = all) {
     search.value = query;
-    resetCategory();
+    selectCategory(filter);
   }
   for (const link of document.querySelectorAll("#all-projects, #stack-projects")) {
     link.addEventListener("click", () => searchProjects());
@@ -44,6 +74,17 @@
     search.focus();
   });
 
-  setupProjectCarousel(projects);
   filterProjects();
+  return {
+    snapshot,
+    restore(state) {
+      if (state && (state.category !== category || state.query !== search.value)) {
+        searchProjects(state.query, state.category);
+      }
+      return results;
+    },
+    show(state) {
+      if (catalog.childElementCount < (state?.count || 1)) appendBatch(state?.count);
+    }
+  };
 })();

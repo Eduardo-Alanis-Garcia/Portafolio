@@ -21,12 +21,18 @@
   <title>Eduardo Alanís García | Portafolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Matemático Aplicado con más de dos años de experiencia como analista de datos en el sector gubernamental.">
-  <meta name="theme-color" content="#111112">
+  <meta name="theme-color" content="#0E1311">
   <meta name="author" content="Eduardo Alanís García">
   <link rel="icon" href="assets/portafolio.svg" type="image/svg+xml" sizes="any">
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if (location.protocol !== "file:") {
+      const font = document.createElement("link");
+      Object.assign(font, { rel: "preload", as: "font", href: "assets/fonts/inter-latin.woff2", crossOrigin: "anonymous" });
+      document.head.append(font);
+    }
+  </script>
   <link rel="stylesheet" href="Code/css/base.css">
-  <link rel="stylesheet" href="Code/css/sidebar.css">
+  <link rel="stylesheet" href="Code/css/header.css">
   <link rel="stylesheet" href="Code/css/pages.css">
   <link rel="stylesheet" href="Code/css/profile.css">
   <link rel="stylesheet" href="Code/css/stack.css">
@@ -37,10 +43,10 @@
   <script src="Code/data/projects.js" defer></script>
   <script src="Code/JS/shared.js" defer></script>
   <script src="Code/JS/project-view.js" defer></script>
-  <script src="Code/JS/components/navigation.js" defer></script>
   <script src="Code/JS/components/home.js" defer></script>
   <script src="Code/JS/components/carousel.js" defer></script>
   <script src="Code/JS/components/projects.js" defer></script>
+  <script src="Code/JS/components/navigation.js" defer></script>
   <script src="Code/JS/components/contact.js" defer></script>
   <script src="Code/JS/components/profile.js" defer></script>
   <script src="Code/JS/components/stack.js" defer></script>
@@ -56,8 +62,7 @@
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7.5 9 7.5v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/></symbol>
-    <symbol id="folder" viewBox="0 0 24 24"><path d="M4 4h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM2 10h20"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M7 7v14M17 7v14"/></symbol>
     <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -70,12 +75,10 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5a2 2 0 0 0 2 2h1"/></symbol>
-    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15.2h8"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3 9.25 9.25 0 1 0 20.8 14.2Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
@@ -89,58 +92,28 @@
   </svg>
 
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
-  <header class="mobile-header">
-    <a href="#inicio"><img src="assets/ea.svg" width="36" height="36" alt="">Eduardo Alanís</a>
-    <button id="open-menu" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
-      <svg aria-hidden="true"><use href="#menu"/></svg>Menú
+  <header class="site-header">
+    <a class="identity" href="#inicio" aria-label="Eduardo Alanís García, inicio" aria-current="page" aria-keyshortcuts="1">
+      <img src="assets/ea.svg" width="42" height="42" alt="">
+      <span>Eduardo Alanís<span class="role">Analista de datos</span></span>
+    </a>
+    <nav id="navigation" aria-label="Principal" aria-describedby="navigation-help">
+      <a href="#proyectos" aria-keyshortcuts="2">Proyectos</a>
+      <a href="#experiencia" aria-keyshortcuts="3">Experiencia</a>
+      <a href="#stack" aria-keyshortcuts="4">Herramientas</a>
+      <a href="#contacto" aria-keyshortcuts="5">Contacto</a>
+    </nav>
+    <span id="navigation-help" class="sr-only" role="status"></span>
+    <button type="button" id="theme" role="switch" aria-checked="true" aria-label="Modo oscuro">
+      <svg aria-hidden="true"><use href="#moon"/></svg>
     </button>
   </header>
-  <div id="sidebar-slot">
-    <aside class="sidebar" aria-label="Portafolio">
-      <div class="identity">
-        <a href="#inicio" aria-label="Eduardo Alanís García, inicio">
-          <img src="assets/ea.svg" width="44" height="44" alt="">
-          <span>Eduardo Alanís<span class="role">Analista de datos</span></span>
-        </a>
-        <button id="collapse" type="button" aria-label="Contraer barra lateral" aria-expanded="true" aria-controls="navigation">
-          <svg aria-hidden="true"><use href="#chevron"/></svg>
-        </button>
-        <button id="close-menu" type="button" aria-label="Cerrar menú"><svg aria-hidden="true"><use href="#close"/></svg></button>
-      </div>
-      <div class="sidebar-body">
-        <nav id="navigation" aria-label="Principal">
-          <div class="nav-heading">
-            <h2 class="eyebrow">Navegación</h2>
-            <button id="shortcuts" type="button" aria-label="Atajos de teclado del 1 al 5" aria-pressed="true">
-              <svg aria-hidden="true"><use href="#keyboard"/></svg>
-            </button>
-          </div>
-          <a href="#inicio" aria-current="page" aria-keyshortcuts="1"><svg aria-hidden="true"><use href="#home"/></svg><span>Inicio</span><kbd aria-hidden="true">1</kbd></a>
-          <a href="#proyectos" aria-keyshortcuts="2"><svg aria-hidden="true"><use href="#folder"/></svg><span>Proyectos</span><kbd aria-hidden="true">2</kbd></a>
-          <a href="#experiencia" aria-keyshortcuts="3"><svg aria-hidden="true"><use href="#briefcase"/></svg><span>Experiencia</span><kbd aria-hidden="true">3</kbd></a>
-          <a href="#stack" aria-keyshortcuts="4"><svg aria-hidden="true"><use href="#layers"/></svg><span>Mi stack</span><kbd aria-hidden="true">4</kbd></a>
-          <a href="#contacto" aria-keyshortcuts="5"><svg aria-hidden="true"><use href="#mail"/></svg><span>Contacto</span><kbd aria-hidden="true">5</kbd></a>
-        </nav>
-        <section class="connections" aria-labelledby="connect-title">
-          <h2 class="eyebrow" id="connect-title">Conectar</h2>
-          <div id="social-links"></div>
-        </section>
-      </div>
-      <div class="sidebar-base">
-        <button type="button" id="theme" role="switch" aria-checked="true" aria-label="Modo oscuro">
-          <svg aria-hidden="true"><use href="#moon"/></svg><span>Modo oscuro</span><span class="switch" aria-hidden="true"></span>
-        </button>
-      </div>
-    </aside>
-  </div>
-  <dialog id="drawer" aria-label="Menú de navegación"></dialog>
 
   <main id="contenido" tabindex="-1">
     <section id="inicio" class="page" aria-labelledby="home-title">
       <div class="hero">
         <canvas class="hero-grid" aria-hidden="true"></canvas>
         <div class="intro">
-          <div class="location"><span class="signal"></span>Hidalgo, México<time id="local-time" aria-label="Hora local"></time></div>
           <h1 id="home-title">Hola, soy Eduardo Alanís García<span class="period">.</span> <span class="profession">Matemático Aplicado</span></h1>
         </div>
         <div class="intro-details">
@@ -168,7 +141,7 @@
           <p>Soy Eduardo Alanís García, analista de datos con más de dos años de experiencia en el sector gubernamental. Me especializo en el componente geoespacial, modelado predictivo, visualización de datos y automatización de procesos.</p>
           <div class="actions">
             <a class="more" href="#experiencia">Experiencia y formación <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="more" href="#stack">Mi stack <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="more" href="#stack">Herramientas <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </section>
@@ -213,7 +186,7 @@
 
     <section id="stack" class="page" aria-labelledby="stack-title" hidden>
       <header class="page-header stack-header">
-        <h1 id="stack-title">Mi stack<span class="period">.</span></h1>
+        <h1 id="stack-title">Herramientas<span class="period">.</span></h1>
         <p>Las herramientas que uso para analizar datos, crear mapas y publicar aplicaciones web.</p>
       </header>
       <div id="stack-filters" class="filters" role="group" aria-label="Filtrar herramientas por área"></div>
@@ -223,8 +196,8 @@
 
     <section id="contacto" class="page" aria-labelledby="contact-title" hidden>
       <header class="page-header">
-        <h1 id="contact-title">Hablemos<span class="period">.</span></h1>
-        <p>¿Tienes un proyecto en mente o alguna pregunta sobre mi trabajo? Cuéntame qué necesitas.</p>
+        <h1 id="contact-title">Contacto<span class="period">.</span></h1>
+        <p>Para colaborar o conversar sobre un proyecto, escríbeme directamente.</p>
       </header>
       <div class="contact-layout">
         <section aria-label="Canales de contacto">
@@ -249,7 +222,9 @@
 
   <footer aria-label="Contacto">
     <div class="footer-content">
-      <a class="more" href="#contacto"><svg aria-hidden="true"><use href="#mail"/></svg>Contáctame</a>
+      <span class="location">Pachuca, Hidalgo</span>
+      <div id="social-links"></div>
+      <a class="more" href="#contacto">Contáctame</a>
       <a class="button secondary" href="assets/CV_Eduardo Alanis Garcia.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar mi CV</a>
     </div>
   </footer>

@@ -8,17 +8,17 @@ function setupProjectCarousel(items) {
   const viewport = section.querySelector("#featured-grid");
   const track = viewport.querySelector(".carousel-track");
   const projects = orderFeaturedProjects(items);
-  const cards = projects.map(project => projectView.card(project, true));
-  const total = cards.length;
+  const total = projects.length;
   section.hidden = total === 0;
-  track.replaceChildren(...cards);
+  if (!total) return;
+  const cards = new Map([[0, projectView.card(projects[0], true)]]);
+  track.replaceChildren(cards.get(0));
   if (total < 2) return;
 
   const toggle = section.querySelector("#carousel-toggle");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const pixelsPerSecond = 28;
   const wrap = index => (index % total + total) % total;
-  const links = cards.map(card => card.querySelector(".project-title a"));
   let perView = 0;
   let step = 0;
   let offset = 0;
@@ -26,6 +26,7 @@ function setupProjectCarousel(items) {
   let destination = null;
   let paused = reducedMotion.matches;
   let visible = false;
+  let hovered = false;
   let touch = null;
   let autoFrame;
   let manualFrame;
@@ -33,7 +34,7 @@ function setupProjectCarousel(items) {
   function updatePlayback() {
     cancelAnimationFrame(autoFrame);
     const focused = section.querySelector(":focus-visible, .project :focus");
-    const stopped = toggle.hidden || paused || !visible || document.hidden ||
+    const stopped = toggle.hidden || paused || hovered || !visible || document.hidden ||
       touch || destination !== null || (focused && focused !== toggle) || document.querySelector("dialog[open]");
     if (stopped) return;
 
@@ -62,24 +63,35 @@ function setupProjectCarousel(items) {
     const first = wrap(whole);
     const index = wrap(Math.round(offset));
     track.style.transform = `translate3d(${-(offset - whole) * step}px, 0, 0)`;
-    if (index === current && track.firstElementChild === cards[first]) return;
-
-    // Recicla la tarjeta que sale sin duplicar sus controles ni interrumpir el movimiento.
-    const focused = links.indexOf(document.activeElement);
-    if (track.lastElementChild === cards[first]) track.prepend(cards[first]);
-    else if (track.firstElementChild.nextElementSibling === cards[first]) track.append(track.firstElementChild);
-    else if (track.firstElementChild !== cards[first]) {
-      track.replaceChildren(...cards.slice(first), ...cards.slice(0, first));
-    }
+    if (index === current && track.firstElementChild === cards.get(first)) return;
     current = index;
-    const end = wrap(current + perView - 1);
+    const focused = track.contains(document.activeElement) ? document.activeElement : null;
 
-    // Las tarjetas parcialmente visibles siguen respondiendo al clic.
-    links.forEach((link, i) => {
-      cards[i].inert = wrap(i - first) > perView;
-      link.tabIndex = i === current || i === end ? 0 : -1;
-    });
-    if (focused >= 0 && links[focused].tabIndex < 0) links[current].focus({ preventScroll: true });
+    // Conserva las tarjetas visibles y solo una más para entrar por el borde.
+    const count = Math.min(total, perView + 1);
+    for (const [i, card] of cards) {
+      if (wrap(i - first) >= count) {
+        card.remove();
+        cards.delete(i);
+      }
+    }
+    for (let position = 0; position < count; position++) {
+      const i = wrap(first + position);
+      if (!cards.has(i)) cards.set(i, projectView.card(projects[i], true));
+      const card = cards.get(i);
+      const slot = track.children[position];
+      if (card !== slot) track.insertBefore(card, slot || null);
+      card.querySelector("a").tabIndex = wrap(i - current) < perView ? 0 : -1;
+    }
+    if (focused) {
+      const target = focused.isConnected && focused.tabIndex === 0 ? focused : cards.get(current).querySelector("a");
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function stopSlide() {
+    cancelAnimationFrame(manualFrame);
+    destination = null;
   }
 
   function move(direction) {
@@ -102,15 +114,22 @@ function setupProjectCarousel(items) {
   }
 
   new ResizeObserver(() => {
-    if (!viewport.clientWidth) return;
-    const width = cards[0].getBoundingClientRect().width;
+    if (!viewport.clientWidth) {
+      cancelAnimationFrame(autoFrame);
+      stopSlide();
+      return;
+    }
+    const width = track.firstElementChild.getBoundingClientRect().width;
     step = width + parseFloat(getComputedStyle(track).columnGap);
     const size = Math.round(viewport.clientWidth / width);
-    const focused = links.indexOf(document.activeElement);
-    if (size !== perView && focused >= 0) offset = focused;
+    if (size !== perView) {
+      current = -1;
+      for (const [i, card] of cards) {
+        if (card.contains(document.activeElement)) offset = i;
+      }
+    }
     perView = size;
     toggle.hidden = total <= perView;
-    current = -1;
     render(toggle.hidden ? 0 : offset);
     updatePlayback();
   }).observe(viewport);
@@ -118,11 +137,21 @@ function setupProjectCarousel(items) {
   viewport.addEventListener("wheel", event => {
     if (toggle.hidden || event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
     event.preventDefault();
-    cancelAnimationFrame(manualFrame);
-    destination = null;
+    stopSlide();
     render(offset + event.deltaX / step);
     updatePlayback();
   }, { passive: false });
+  viewport.addEventListener("pointerenter", event => {
+    hovered = event.pointerType === "mouse";
+    updatePlayback();
+  });
+  viewport.addEventListener("pointerleave", () => {
+    hovered = false;
+    updatePlayback();
+  });
+  viewport.addEventListener("click", event => {
+    if (event.target.closest("a")) stopSlide();
+  });
   toggle.addEventListener("click", () => setPaused(!paused));
   section.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;

@@ -25,6 +25,18 @@ test("Cada enlace abre su ficha y permite recorrer el catálogo en ambos sentido
   }
 });
 
+test("Anterior y siguiente recorren solo los resultados de categoría y búsqueda", () => {
+  const matches = vm.runInNewContext(source + "\nmatchesProject");
+  const results = projects.filter(item => item.category === "Mapas" && matches(item, "R"));
+  assert.ok(results.length > 1 && results.length < projects.length);
+  const first = projectView.resolve(projectView.href(results[0]), results);
+  const last = projectView.resolve(projectView.href(results.at(-1)), results);
+  assert.equal(first.previous, last.project);
+  assert.equal(first.next, results[1]);
+  assert.equal(last.next, first.project);
+  assert.equal(last.total, results.length);
+});
+
 test("Una ficha sin otros proyectos no enlaza consigo misma", () => {
   const project = projects[0];
   const route = projectView.resolve(projectView.href(project), [project]);

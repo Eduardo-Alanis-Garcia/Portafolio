@@ -1,146 +1,180 @@
 (() => {
   const root = document.documentElement;
-  const sidebar = document.querySelector(".sidebar");
-  const links = Array.from(document.querySelectorAll("#navigation a"));
-  const pages = Array.from(document.querySelectorAll(".page"));
-  const projectPage = document.querySelector("#project-detail");
-  const collapse = document.querySelector("#collapse");
-  const menu = document.querySelector("#drawer");
-  const openMenu = document.querySelector("#open-menu");
-  const phone = matchMedia("(max-width: 800px)");
-  const narrow = matchMedia("(max-width: 1050px)");
+  const links = [...document.querySelectorAll(".site-header a")];
+  const pages = [...document.querySelectorAll(".page")];
+  const home = document.querySelector("#inicio");
+  const catalog = document.querySelector("#proyectos");
+  const detail = document.querySelector("#project-detail");
   const theme = document.querySelector("#theme");
-  const shortcuts = document.querySelector("#shortcuts");
-  let useShortcuts = preferences.read("shortcuts") !== "false";
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const homeTitle = document.title;
   const description = document.querySelector('meta[name="description"]');
   const homeDescription = description.content;
-  let originCard;
+  let useShortcuts = preferences.read("shortcuts") !== "false";
+  let currentProject;
+  let transition;
+  let carouselReady = false;
+  history.scrollRestoration = "manual";
 
   function updateTheme() {
     const dark = root.dataset.theme !== "light";
     theme.setAttribute("aria-checked", String(dark));
-    theme.querySelector("use").setAttribute("href", dark ? "#moon" : "#sun");
+    theme.title = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+    theme.querySelector("use").setAttribute("href", dark ? "#sun" : "#moon");
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
   }
 
-  function setCompact(compact) {
-    root.toggleAttribute("data-compact", compact);
-    collapse.setAttribute("aria-expanded", String(!compact));
-    collapse.setAttribute("aria-label", compact ? "Expandir barra lateral" : "Contraer barra lateral");
-  }
-
   function updateShortcuts() {
-    shortcuts.setAttribute("aria-pressed", String(useShortcuts));
-    shortcuts.title = (useShortcuts ? "Desactivar" : "Activar") + " atajos de teclado (1–5)";
-    for (const link of links) {
-      if (useShortcuts && !phone.matches) link.setAttribute("aria-keyshortcuts", link.querySelector("kbd").textContent);
+    links.forEach((link, index) => {
+      if (useShortcuts) link.setAttribute("aria-keyshortcuts", String(index + 1));
       else link.removeAttribute("aria-keyshortcuts");
-    }
+    });
+    document.querySelector("#navigation-help").textContent =
+      `Atajos numéricos ${useShortcuts ? "activados" : "desactivados"}. Usa Control, Alt y K para cambiarlos.`;
   }
 
-  function adaptSidebar() {
-    if (menu.open) menu.close();
-    const holder = phone.matches ? menu : document.querySelector("#sidebar-slot");
-    holder.append(sidebar);
-    setCompact(narrow.matches || preferences.read("compact") === "true");
-    updateShortcuts();
+  function cardLink(section, hash) {
+    return [...section.querySelectorAll(".project-title a")].find(link => link.hash === hash);
   }
 
-  function navigate({ initial = false } = {}) {
-    if (location.hash === "#contenido") return;
-    const route = projectView.resolve(location.hash, projects);
-    if (!route && location.hash.startsWith("#proyectos/")) {
-      history.replaceState(null, "", "#proyectos");
+  function detailImage() {
+    return detail.querySelector(".stage-cover") ? detail.querySelector(".project-stage")
+      : detail.querySelector(".project-image img");
+  }
+
+  // Aprovecha la miniatura ya descargada durante la carga de la imagen grande.
+  function keepPreview(source) {
+    const image = detail.querySelector(".stage-cover") || detail.querySelector(".project-image img");
+    if (!source?.currentSrc || !image || image.complete) return;
+    image.style.backgroundImage = `url("${source.currentSrc}")`;
+    image.addEventListener("load", () => image.style.removeProperty("background-image"), { once: true });
+  }
+
+  function navigate(initial = false) {
+    if (transition) {
+      transition.skipTransition();
+      transition = null;
     }
+    const hash = location.hash;
+    const origin = history.state;
+    const results = projectCatalog.restore(origin?.catalog);
+    const route = projectView.resolve(hash, origin?.catalog ? results : projects);
+    if (!route && hash.startsWith("#proyectos/")) history.replaceState(null, "", "#proyectos");
+
     const destination = route ? "#proyectos" : location.hash;
     const current = links.find(link => link.hash === destination) || links[0];
-    const section = route ? projectPage : pages.find(page => page.id === current.hash.slice(1));
+    const section = route ? detail : document.getElementById(current.hash.slice(1));
+    const returning = !route && origin?.section === current.hash;
+    const previous = pages.find(page => !page.hidden);
+    const source = route && previous !== detail
+      ? cardLink(previous, hash)?.closest(".project").querySelector(".cover img") : null;
+    const reverse = returning && origin.card && currentProject === origin.card;
+    const outgoing = source || (reverse && detailImage());
 
-    document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
-    for (const link of links) {
-      if (link === current) link.setAttribute("aria-current", route ? "location" : "page");
-      else link.removeAttribute("aria-current");
-    }
-    if (route) projectPage.replaceChildren(projectView.detail(route));
-    else projectPage.replaceChildren();
-    pages.forEach(page => { page.hidden = page !== section; });
-    const heading = section.querySelector("h1");
-    document.title = section === pages[0] ? homeTitle : heading.textContent.replace(/\.$/, "") + " · " + homeTitle;
-    description.content = route?.project.description || homeDescription;
-
-    // Conserva la posición y el foco al volver al listado o al carrusel de origen.
-    if (!route && originCard) {
-      const { link, top } = originCard;
-      originCard = null;
-      if (section.contains(link)) {
-        link.focus({ preventScroll: true });
-        window.scrollTo({ top, behavior: "instant" });
-        return;
+    function render() {
+      delete root.dataset.loading;
+      document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+      for (const link of links) {
+        if (link === current) link.setAttribute("aria-current", route ? "location" : "page");
+        else link.removeAttribute("aria-current");
       }
+      currentProject = route ? hash : null;
+      if (route) {
+        detail.replaceChildren(projectView.detail(route));
+        keepPreview(source);
+      } else detail.replaceChildren();
+      for (const page of pages) page.hidden = page !== section;
+      if (section === home && !carouselReady) {
+        setupProjectCarousel(projects);
+        carouselReady = true;
+      }
+      if (section === catalog) projectCatalog.show(origin?.catalog);
+
+      const heading = section.querySelector("h1");
+      document.title = section === home ? homeTitle : heading.textContent.replace(/\.$/, "") + " · " + homeTitle;
+      description.content = route?.project.description || homeDescription;
+      const card = returning && cardLink(section, origin.card);
+      if (card) card.focus({ preventScroll: true });
+      else if (!initial) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      window.scrollTo({ top: returning ? origin.top : 0, behavior: "instant" });
+      return route ? detailImage() : card && card.closest(".project").querySelector(".cover img");
     }
-    if (!initial) {
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
+
+    const animate = !initial && !reducedMotion.matches;
+    previous.classList.remove("fade");
+    if (!animate || !outgoing || !document.startViewTransition) {
+      render();
+      if (animate) section.classList.add("fade");
+      return;
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
+
+    outgoing.style.viewTransitionName = "project-image";
+    let incoming;
+    const change = document.startViewTransition(() => {
+      if (transition !== change) return;
+      incoming = render();
+      if (incoming) incoming.style.viewTransitionName = "project-image";
+    });
+    transition = change;
+    // Una segunda navegación puede cancelar la captura antes de que esté lista.
+    change.ready.catch(error => {
+      if (error.name !== "AbortError") throw error;
+    });
+    change.finished.then(() => {
+      outgoing.style.removeProperty("view-transition-name");
+      if (incoming) incoming.style.removeProperty("view-transition-name");
+      if (transition === change) transition = null;
+    });
   }
 
-  openMenu.addEventListener("click", () => {
-    menu.showModal();
-    openMenu.setAttribute("aria-expanded", "true");
-    document.querySelector("#close-menu").focus();
-  });
-  menu.addEventListener("close", () => openMenu.setAttribute("aria-expanded", "false"));
-  document.querySelector("#close-menu").addEventListener("click", () => menu.close());
-  menu.addEventListener("click", event => {
-    if (event.target === menu) menu.close();
-  });
-  collapse.addEventListener("click", () => {
-    const compact = !root.hasAttribute("data-compact");
-    setCompact(compact);
-    preferences.save("compact", String(compact));
-  });
-  shortcuts.addEventListener("click", () => {
-    useShortcuts = !useShortcuts;
-    preferences.save("shortcuts", String(useShortcuts));
-    updateShortcuts();
-  });
   theme.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
     updateTheme();
   });
-
-  for (const link of links) {
-    const label = link.querySelector("span").textContent;
-    link.setAttribute("aria-label", label);
-    link.title = label;
-  }
-  theme.title = "Modo oscuro";
   document.addEventListener("click", event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (link.closest(".project")) originCard = { link, top: window.scrollY };
+    event.preventDefault();
     if (link.hash === "#contenido") {
-      event.preventDefault();
       document.querySelector("#contenido").focus();
       return;
     }
-    if (link.hash === location.hash) {
-      event.preventDefault();
-      navigate();
+
+    // Cada entrada conserva su listado, incluso al recorrer varias fichas y usar Atrás.
+    let state = null;
+    const card = link.closest(".project") ? link.hash : null;
+    if (card || !catalog.hidden) {
+      const origin = catalog.hidden
+        ? { section: "#inicio", top: window.scrollY, card }
+        : projectCatalog.snapshot(card);
+      history.replaceState(origin, "");
+      if (card) state = origin;
+    } else if (!detail.hidden && (link.rel === "prev" || link.rel === "next" || link.hash === history.state?.section)) {
+      state = history.state;
     }
-  });
-  document.addEventListener("keydown", event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.defaultPrevented) return;
-    if (event.target.matches("input, textarea, select, [contenteditable]") || document.querySelector("dialog[open]")) return;
-    links.find(link => link.getAttribute("aria-keyshortcuts") === event.key)?.click();
+    if (link.hash !== location.hash) history.pushState(state, "", link.hash);
+    else history.replaceState(state, "");
+    navigate();
   });
 
-  window.addEventListener("hashchange", () => navigate());
-  phone.addEventListener("change", adaptSidebar);
-  narrow.addEventListener("change", adaptSidebar);
-  adaptSidebar();
+  document.addEventListener("keydown", event => {
+    if (event.metaKey || event.shiftKey || event.repeat || event.defaultPrevented || event.isComposing) return;
+    if (event.target.matches("input, textarea, select, [contenteditable]") || document.querySelector("dialog[open]")) return;
+    if (event.ctrlKey && event.altKey && event.code === "KeyK") {
+      event.preventDefault();
+      useShortcuts = !useShortcuts;
+      preferences.save("shortcuts", String(useShortcuts));
+      updateShortcuts();
+    } else if (!event.altKey && !event.ctrlKey) {
+      links.find(link => link.getAttribute("aria-keyshortcuts") === event.key)?.click();
+    }
+  });
+
+  window.addEventListener("popstate", () => navigate());
   updateTheme();
-  navigate({ initial: true });
+  updateShortcuts();
+  navigate(true);
 })();
