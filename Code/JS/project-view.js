@@ -162,7 +162,7 @@ const projectView = (() => {
   function cropDocument(img, { documentCrop: [left, width], imageSize }) {
     const page = document.createElement("span");
     page.className = "document-page";
-    page.style.aspectRatio = `${width} / ${imageSize[1]}`;
+    page.style.setProperty("--ratio", width / imageSize[1]);
     img.style.width = `${100 * imageSize[0] / width}%`;
     img.style.marginLeft = `${-100 * left / width}%`;
     img.replaceWith(page);
@@ -176,9 +176,8 @@ const projectView = (() => {
     const image = mediaURL(project.image) || mediaURL(project.cover);
     const video = mediaURL(project.video, true);
     const enlarge = image && !image.startsWith("blob:");
-    const url = unavailable ? (enlarge ? image : "") : externalURL(project.url);
-    const label = unavailable ? "Ampliar captura" : /\.pdf([?#]|$)/i.test(url) ? "Leer PDF" : "Visitar proyecto";
-    const newTab = address => `href="${escapeHTML(address)}" target="_blank" rel="noopener noreferrer"`;
+    const url = unavailable ? "" : externalURL(project.url);
+    const label = /\.pdf([?#]|$)/i.test(url) ? "Leer PDF" : "Visitar proyecto";
     const isDocument = !!(image && imageSize && project.documentCrop);
     const content = document.createElement("article");
     content.className = "project-content";
@@ -193,9 +192,9 @@ const projectView = (() => {
           <h1 id="detail-title"${/\S{16}/.test(title) ? ' class="has-long-word"' : ""}>${escapeHTML(title)}<span class="period">.</span></h1>
         </header>
         <div class="project-media">
-          ${image ? `<a class="project-image${isDocument ? " is-document" : ""}" ${enlarge ? `${newTab(image)} aria-label="Ampliar captura en otra pestaña. ${escapeHTML(alt || title)}"` : ""}>
+          ${image ? `<button type="button" class="project-image${isDocument ? " is-document" : ""}" ${enlarge ? `aria-haspopup="dialog" aria-label="Ampliar captura. ${escapeHTML(alt || title)}"` : "disabled"}>
             <img alt="${escapeHTML(alt || title)}" fetchpriority="high">
-          </a>` : ""}
+          </button>` : ""}
           ${video ? `<video controls playsinline preload="metadata" aria-label="Video de ${escapeHTML(title)}"></video>` : ""}
         </div>
         <div class="detail-lead">
@@ -203,8 +202,9 @@ const projectView = (() => {
           ${notice ? `<p class="availability">${escapeHTML(notice)}</p>` : ""}
           ${unavailable ? `<p class="availability">El documento original no está disponible en el portal.</p>` : ""}
           <div class="actions">
-            ${url ? `<a class="button primary" ${newTab(url)}>${label}<span class="arrow-disc">${icon(unavailable ? "expand" : "external")}</span></a>` : ""}
-            ${enlarge && !unavailable ? `<a class="button secondary enlarge" ${newTab(image)}>${icon("expand")} <span>Ampliar</span></a>` : ""}
+            ${url ? `<a class="button primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${label}<span class="arrow-disc">${icon("external")}</span></a>` : ""}
+            ${enlarge && unavailable ? `<button type="button" class="button primary" aria-haspopup="dialog">Ampliar captura<span class="arrow-disc">${icon("expand")}</span></button>` : ""}
+            ${enlarge && !unavailable ? `<button type="button" class="button secondary enlarge" aria-haspopup="dialog">${icon("expand")} <span>Ampliar</span></button>` : ""}
           </div>
         </div>
         <div class="project-info">
@@ -233,8 +233,12 @@ const projectView = (() => {
     const media = content.querySelector(".project-media");
     if (image) {
       const img = media.querySelector("img");
-      if (imageSize) [img.width, img.height] = imageSize;
-      if (isDocument) cropDocument(img, project);
+      const captures = [img];
+      if (enlarge) captures.push(setupLightbox(content, img, "Captura ampliada"));
+      for (const capture of captures) {
+        if (imageSize) [capture.width, capture.height] = imageSize;
+        if (isDocument) cropDocument(capture, project);
+      }
       loadImage(img, image, variants(project), "(max-width: 999px) 90vw, 75vw", () => {
         const stage = media.querySelector(".project-image");
         if (video) stage.remove();

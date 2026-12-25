@@ -1,4 +1,7 @@
 (() => {
+  const about = document.querySelector(".about");
+  setupLightbox(about, about.querySelector(".portrait img"), "Retrato ampliado");
+
   const hero = document.querySelector(".hero");
   const canvas = hero.querySelector(".hero-grid");
   const ctx = canvas.getContext("2d");

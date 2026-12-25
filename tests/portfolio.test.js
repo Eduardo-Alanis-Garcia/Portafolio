@@ -24,7 +24,7 @@ function assertLocal(file) {
 test("El HTML enlaza recursos existentes y el JavaScript es válido", () => {
   assert.ok(scripts.length > 0);
   scripts.forEach(file => new vm.Script(read(file), { filename: file }));
-  for (const [, file] of html.matchAll(/(?:src|href)="((?:assets|Code)\/[^"]+)"/g)) assertLocal(file);
+  for (const [, file] of html.matchAll(/(?:src|href|data-full)="((?:assets|Code)\/[^"]+)"/g)) assertLocal(file);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);
@@ -200,9 +200,12 @@ test("Al compartir el enlace se usan el título de la pestaña y la foto del CV"
   }
 });
 
-test("Sobre mí incluye el retrato y el pie permite contactar y descargar el CV", () => {
+test("Sobre mí permite ampliar el retrato y el pie permite contactar y descargar el CV", () => {
   const about = html.match(/<section [^>]*aria-labelledby="about-title"[\s\S]*?<\/section>/)[0];
-  assert.match(about, /<img [^>]*alt="[^"]*Eduardo Alanís García[^"]*"/);
+  const portrait = about.match(/<button\b[^>]*aria-haspopup="dialog"[^>]*>\s*<img [^>]+>/)?.[0];
+  assert.ok(portrait);
+  assert.match(portrait, /alt="[^"]*Eduardo Alanís García[^"]*"/);
+  assert.match(portrait, /data-full="assets\/Foto_CV\.png"/);
 
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   assert.doesNotMatch(footer, /Pachuca,\s*Hidalgo/);

@@ -83,6 +83,8 @@ main, footer {
   margin-top: var(--section-space);
 }
 .portrait { overflow: hidden; border-radius: var(--radius); }
+.portrait button { display: block; width: 100%; cursor: zoom-in; }
+.portrait:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
 .portrait img { width: 100%; height: auto; }
 .portrait-contours, .about-mobile { display: none; }
 .about p {
@@ -229,6 +231,8 @@ footer { padding-top: clamp(28px, 3vw, 48px); }
     stroke-width: .9;
     mask-image: linear-gradient(transparent, #000 26%, #000 75%, transparent);
   }
+  .about .portrait:has(:focus-visible) { outline: none; }
+  .about .portrait button { width: auto; border-radius: 50%; }
   .about .portrait img {
     width: clamp(118px, 35vw, 148px);
     aspect-ratio: 1;

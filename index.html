@@ -45,6 +45,7 @@
   <script src="Code/vendor/scrollcraft/scrollcraft.js" defer></script>
   <script src="Code/JS/shared.js" defer></script>
   <script src="Code/JS/motion.js" defer></script>
+  <script src="Code/JS/components/lightbox.js" defer></script>
   <script src="Code/JS/project-view.js" defer></script>
   <script src="Code/JS/components/home.js" defer></script>
   <script src="Code/JS/components/carousel.js" defer></script>
@@ -139,9 +140,9 @@
       </section>
       <section class="about" aria-labelledby="about-title">
         <div class="portrait" data-sc-act="flow">
-          <div data-sc-reveal="up" data-sc-reveal-at=".06 .34">
-            <img src="assets/foto-cv-preview.jpg" alt="Retrato de Eduardo Alanís García" width="600" height="607" loading="lazy" data-sc-parallax="-.5">
-          </div>
+          <button type="button" aria-haspopup="dialog" aria-label="Ampliar retrato de Eduardo Alanís García" data-sc-reveal="up" data-sc-reveal-at=".06 .34">
+            <img src="assets/foto-cv-preview.jpg" data-full="assets/Foto_CV.png" alt="Retrato de Eduardo Alanís García" width="600" height="607" loading="lazy" data-sc-parallax="-.5">
+          </button>
           <svg class="portrait-contours" aria-hidden="true" viewBox="0 0 390 160" preserveAspectRatio="none">
             <defs>
               <path id="contour-left" d="M-34 126C4 137 33 126 43 101S38 54 75 50S136 39 143 -26"/>
