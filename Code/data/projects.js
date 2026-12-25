@@ -328,6 +328,7 @@ const projects = [
     technologies: ["Análisis espacial", "Estadística descriptiva"],
     image: "assets/images/Vialidades-Transitadas.png",
     imageSize: [1851, 861],
+    documentCrop: [409, 1019],
     alt: "Portada del estudio de vialidades, percepción y pertinencia de septiembre de 2025.",
     url: "https://labpoliticas.hidalgo.gob.mx/data/products/documents/5cfe9315023c97cd65c67b8c8b29ac371f0227556354901c6110997737573bbc.pdf"
   },
@@ -345,6 +346,7 @@ const projects = [
     technologies: ["Índice de Balassa", "SCIAN", "Análisis estadístico"],
     image: "assets/images/Análisis-Prospectivo-Desarrollo-Económico.png",
     imageSize: [1892, 852],
+    documentCrop: [539, 816],
     alt: "Portada del análisis prospectivo del desarrollo económico de Hidalgo de junio de 2025.",
     url: "https://labpoliticas.hidalgo.gob.mx/data/products/documents/5ea42a943ecc6f36c70d21f86c5bd6083023d402661e9c801cf0f05d7f6b934d.pdf"
   },
@@ -362,6 +364,7 @@ const projects = [
     technologies: ["Análisis multicriterio", "Ráster", "Jerarquías analíticas"],
     image: "assets/images/Rasters_TIFF.png",
     imageSize: [1882, 852],
+    documentCrop: [538, 816],
     alt: "Portada del estudio de aptitud territorial para un rastro TIF de abril de 2025.",
     url: "https://labpoliticas.hidalgo.gob.mx/data/products/documents/c9584655b1df26937219d95c31ec036d0fd809c3924d7026e913a058b229d781.pdf",
     unavailable: true

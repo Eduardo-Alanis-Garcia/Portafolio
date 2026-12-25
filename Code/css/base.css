@@ -80,13 +80,6 @@ h1 { font-size: clamp(2.6rem,5vw,4.75rem); font-weight: 660; letter-spacing: -.0
 h2 { font-size: clamp(1.5rem,2.2vw,2rem); font-weight: 620; letter-spacing: -.045em; }
 h3 { font-size: 1.17rem; font-weight: 600; letter-spacing: -.03em; }
 p { color: var(--muted); }
-.eyebrow {
-  color: var(--muted);
-  font-size: .67rem;
-  font-weight: 580;
-  text-transform: uppercase;
-  letter-spacing: .125em;
-}
 .period { color: var(--accent); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .button, .more {

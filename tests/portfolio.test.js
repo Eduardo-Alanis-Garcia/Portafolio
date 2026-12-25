@@ -113,6 +113,14 @@ test("Las capturas adaptables tienen sus variantes WebP y reservan la proporció
   }
 });
 
+test("El recorte de cada documento queda dentro de su captura", () => {
+  const documents = projects.filter(project => project.documentCrop);
+  assert.ok(documents.length);
+  for (const { id, imageSize, documentCrop: [left, width] } of documents) {
+    assert.ok(imageSize && left >= 0 && width > 0 && left + width <= imageSize[0], id);
+  }
+});
+
 test("El carrusel respeta las prioridades y los empates sin reordenar el catálogo", () => {
   const order = vm.runInNewContext(read("Code/JS/components/carousel.js") + "\norderFeaturedProjects");
   const items = [{ orden: null }, { id: "a", orden: 2 }, {}, { orden: 1 }, { id: "b", orden: 2 }];

@@ -38,13 +38,12 @@
   }
 
   function detailImage() {
-    return detail.querySelector(".stage-cover") ? detail.querySelector(".project-stage")
-      : detail.querySelector(".project-image img");
+    return detail.querySelector(".project-image");
   }
 
   // Aprovecha la miniatura ya descargada durante la carga de la imagen grande.
   function keepPreview(source) {
-    const image = detail.querySelector(".stage-cover") || detail.querySelector(".project-image img");
+    const image = detail.querySelector(".project-image img");
     if (!source?.currentSrc || !image || image.complete) return;
     image.style.backgroundImage = `url("${source.currentSrc}")`;
     image.addEventListener("load", () => image.style.removeProperty("background-image"), { once: true });
@@ -81,7 +80,7 @@
       currentProject = route ? hash : null;
       if (route) {
         detail.replaceChildren(projectView.detail(route));
-        keepPreview(source);
+        if (!route.project.cover) keepPreview(source);
       } else detail.replaceChildren();
       for (const page of pages) page.hidden = page !== section;
       if (section === home && !carouselReady) {

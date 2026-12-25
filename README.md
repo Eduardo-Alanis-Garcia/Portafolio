@@ -16,6 +16,15 @@ Para añadir un proyecto, copia una entrada de [Code/data/projects.js](Code/data
 
 La navegación anterior y siguiente sigue el orden del catálogo y respeta los filtros activos al abrir una ficha desde los resultados. El último proyecto enlaza al primero. El campo `orden` solo afecta al carrusel de Inicio.
 
+### Capturas de documentos
+
+Si la captura muestra un PDF dentro del visor, `documentCrop` deja solo el documento en la ficha. Indica el inicio y el ancho del documento, en píxeles de la captura original, y requiere `imageSize`. Es opcional.
+
+```js
+imageSize: [1892, 852],
+documentCrop: [539, 816],
+```
+
 ### Imágenes adaptables
 
 Para activar las variantes WebP, guarda las dimensiones originales de la captura en `imageSize`, por ejemplo `[1912, 911]`. Exporta cada versión conservando sus proporciones y el nombre `<id>.webp`.
