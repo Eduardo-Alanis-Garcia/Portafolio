@@ -53,6 +53,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "SheetJS", "jsPDF"],
     image: "assets/images/COPRISEH.png",
     imageSize: [1907, 1071],
+    mapFocus: "62% 60%",
     alt: "Puntos de muestreo agrupados en el mapa estatal junto a los filtros sanitarios.",
     url: "https://sigehgo.github.io/Productos_Publicos/COPRISEH/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/COPRISEH"
@@ -72,6 +73,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "Chart.js", "jsPDF"],
     image: "assets/images/CJMH.png",
     imageSize: [1911, 905],
+    mapFocus: "58% 60%",
     alt: "Colonias de la zona metropolitana de Pachuca coloreadas según el número de atenciones.",
     url: "https://sigehgo.github.io/Productos_Publicos/Centro_Justicia_Mujeres/Centro_Justicia_Mujeres_CEIEGH/index.html",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Centro_Justicia_Mujeres/Centro_Justicia_Mujeres_CEIEGH"
@@ -90,6 +92,7 @@ const projects = [
     technologies: ["R", "Shiny", "Leaflet"],
     image: "assets/images/Salud.png",
     imageSize: [1902, 907],
+    mapFocus: "55% 60%",
     alt: "Unidades de salud y zonas de Hidalgo clasificadas por tiempo de traslado en minutos.",
     url: "https://jaires-riss-salud-ceiegh.share.connect.posit.cloud/",
     collaboration: true
@@ -127,6 +130,7 @@ const projects = [
     technologies: ["R", "Shiny", "sf", "Leaflet"],
     image: "assets/images/Plataforma Mitigación Riesgos.png",
     imageSize: [1902, 900],
+    mapFocus: "70% 60%",
     alt: "Mapa de afectaciones registradas con selector de capas de emergencia e infraestructura.",
     url: "https://sigeh.hidalgo.gob.mx/pags/capas_emergencias/",
     repository: "https://github.com/SIGEHgo/Emergencias",
@@ -146,6 +150,7 @@ const projects = [
     technologies: ["Python", "Dash", "GeoPandas", "Leaflet"],
     image: "assets/images/CEAA.png",
     imageSize: [1911, 905],
+    mapFocus: "40% 60%",
     alt: "Municipios de Hidalgo clasificados por los niveles de cloro residual libre en el agua.",
     url: "https://sigeh.hidalgo.gob.mx/ceaa/",
     repository: "https://github.com/SIGEHgo/CEEA_Ambos_Mapas"
@@ -219,6 +224,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "Chart.js"],
     image: "assets/images/Siniestralidad.png",
     imageSize: [1906, 905],
+    mapFocus: "0% 50%",
     alt: "Mapa de concentración de siniestros y gráficas de su distribución en el tiempo.",
     url: "https://sigeh.hidalgo.gob.mx/pags/accidentes_vehiculares/",
     repository: "https://github.com/SIGEHgo/Accidentes_Mapa_publico"
@@ -237,6 +243,7 @@ const projects = [
     technologies: ["Python", "Dash", "Leaflet"],
     image: "assets/images/Actividades-Economicas.png",
     imageSize: [1907, 902],
+    mapFocus: "55% 60%",
     alt: "Mapa de establecimientos con selector de actividad económica y controles de fecha.",
     url: "https://sigeh.hidalgo.gob.mx/pags/actividades_economicas/"
   },
@@ -254,6 +261,7 @@ const projects = [
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Vialidades-Mayor-Transito.png",
     imageSize: [1910, 912],
+    mapFocus: "55% 50%",
     alt: "Distribución de viajes y valoraciones de la infraestructura vial en el mapa de Hidalgo.",
     url: "https://sigehgo.github.io/Nivel-de-uso-y-percepcion-de-vialidades/Mapa_web_Correlaciones.html",
     repository: "https://github.com/SIGEHgo/Nivel-de-uso-y-percepcion-de-vialidades"
@@ -291,6 +299,7 @@ const projects = [
     technologies: ["R", "sf", "Leaflet"],
     image: "assets/images/Incidentes-Fauna-Feral-Mapa-Web.png",
     imageSize: [1912, 897],
+    mapFocus: "50% 50%",
     alt: "Mapa de Hidalgo con los casos de mordeduras de perros por unidad de salud.",
     url: "https://sigeh.hidalgo.gob.mx/pags/mordeduras/",
     repository: "https://github.com/SIGEHgo/Mordeduras_perritos",
@@ -310,6 +319,7 @@ const projects = [
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Índice-Prioridad-Alimentaria-Mapa-Web.png",
     imageSize: [1911, 907],
+    mapFocus: "55% 60%",
     alt: "Mapa con niveles de prioridad alimentaria en colores y círculos de cobertura de comedores.",
     url: "https://sigeh.hidalgo.gob.mx/pags/alimentario/",
     collaboration: true
@@ -328,6 +338,7 @@ const projects = [
     technologies: ["Análisis espacial", "Estadística descriptiva"],
     image: "assets/images/Vialidades-Transitadas.png",
     imageSize: [1851, 861],
+    documentCrop: [409, 1019],
     alt: "Portada del estudio de vialidades, percepción y pertinencia de septiembre de 2025.",
     url: "https://labpoliticas.hidalgo.gob.mx/data/products/documents/5cfe9315023c97cd65c67b8c8b29ac371f0227556354901c6110997737573bbc.pdf"
   },
@@ -345,6 +356,7 @@ const projects = [
     technologies: ["Índice de Balassa", "SCIAN", "Análisis estadístico"],
     image: "assets/images/Análisis-Prospectivo-Desarrollo-Económico.png",
     imageSize: [1892, 852],
+    documentCrop: [539, 816],
     alt: "Portada del análisis prospectivo del desarrollo económico de Hidalgo de junio de 2025.",
     url: "https://labpoliticas.hidalgo.gob.mx/data/products/documents/5ea42a943ecc6f36c70d21f86c5bd6083023d402661e9c801cf0f05d7f6b934d.pdf"
   },
@@ -362,6 +374,7 @@ const projects = [
     technologies: ["Análisis multicriterio", "Ráster", "Jerarquías analíticas"],
     image: "assets/images/Rasters_TIFF.png",
     imageSize: [1882, 852],
+    documentCrop: [538, 816],
     alt: "Portada del estudio de aptitud territorial para un rastro TIF de abril de 2025.",
     url: "https://labpoliticas.hidalgo.gob.mx/data/products/documents/c9584655b1df26937219d95c31ec036d0fd809c3924d7026e913a058b229d781.pdf",
     unavailable: true

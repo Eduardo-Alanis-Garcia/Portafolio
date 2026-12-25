@@ -139,109 +139,158 @@ const projectView = (() => {
     return article;
   }
 
-  function technologyList(technologies = []) {
-    if (!technologies.length) return "";
+  function technologyList(technologies) {
     const tools = skillGroups.flatMap(group => group.tools);
-    const tags = technologies.map(name => {
+    const items = technologies.map(name => {
       const tool = tools.find(item => (item.projectTag || item.name) === name);
       const logo = tool ? `<img src="assets/stack/${escapeHTML(tool.logo)}" alt="" width="18" height="18" loading="lazy">` : "";
-      return `<li>${logo}${escapeHTML(name)}</li>`;
+      return `<li>${escapeHTML(name)}${logo}</li>`;
     });
-    return `<section class="project-tools">
-      <h2>Tecnologías y herramientas</h2>
-      <ul class="tags">${tags.join("")}</ul>
-    </section>`;
+    return `<ul>${items.join("")}</ul>`;
   }
 
-  const backLink = `<a class="more project-back" href="#proyectos">${icon("arrow")} Volver al catálogo</a>`;
-
   function projectNavigation({ previous, next, index, total }) {
-    const number = value => String(value).padStart(2, "0");
     return `<nav class="project-nav" aria-label="Navegación de proyectos">
-      ${backLink}
+      <a class="project-back" href="#proyectos">${icon("arrow")} Volver al catálogo</a>
       ${next ? `
-        <span class="project-index">${number(index + 1)} <span>/ ${number(total)}</span></span>
+        <span class="project-index">${index + 1} de ${total}</span>
         <a class="project-step" href="${escapeHTML(href(previous))}" rel="prev" aria-label="Proyecto anterior" title="${escapeHTML(previous.title)}">${icon("chevron")}</a>
         <a class="project-step" href="${escapeHTML(href(next))}" rel="next" aria-label="Siguiente proyecto" title="${escapeHTML(next.title)}">${icon("chevron")}</a>` : ""}
     </nav>`;
   }
 
+  // El fondo sale de la portada, del mapa en versión nocturna o de los colores de la captura.
+  function ambience(project) {
+    const cover = mediaURL(project.cover);
+    const source = cover || (project.mapFocus ? preview(project) : thumbnail(project));
+    if (!source) return "";
+    const img = document.createElement("img");
+    img.alt = "";
+    img.decoding = "async";
+    img.fetchPriority = "low";
+    img.className = "ambience " + (cover ? "is-cover" : project.mapFocus ? "is-map" : "is-blurred");
+    if (!cover && project.mapFocus) img.style.setProperty("--map-focus", project.mapFocus);
+    const sources = cover || project.mapFocus ? variants(project, !!cover) : null;
+    loadImage(img, source, sources, cover ? "max(100vw, 1200px)" : "max(150vw, 1600px)", () => img.remove());
+    return img;
+  }
+
+  // Deja fuera los márgenes del visor cuando la captura muestra un documento.
+  function cropDocument(img, { documentCrop, imageSize }) {
+    if (!documentCrop || !imageSize) return;
+    const [left, width] = documentCrop;
+    img.parentElement.style.aspectRatio = `${width} / ${imageSize[1]}`;
+    img.style.width = `${100 * imageSize[0] / width}%`;
+    img.style.marginLeft = `${-100 * left / width}%`;
+  }
+
   function nextProject(next) {
-    return `<a class="next-project" href="${escapeHTML(href(next))}" rel="next">
+    return `<a class="next-project${next.documentCrop ? " is-document" : ""}" href="${escapeHTML(href(next))}" rel="next">
       <div class="next-copy">
-        <span class="eyebrow">Siguiente proyecto</span>
+        <p>Siguiente proyecto</p>
         <h2>${escapeHTML(next.title)}</h2>
         <span class="project-arrow">${icon("arrow")}</span>
       </div>
-      <div class="cover"></div>
+      <div class="next-plate"></div>
     </a>`;
+  }
+
+  function nextPlate(next) {
+    const img = document.createElement("img");
+    const image = mediaURL(next.image) || preview(next);
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (next.imageSize) [img.width, img.height] = next.imageSize;
+    if (image) loadImage(img, image, variants(next), "(max-width: 745px) 100vw, max(820px, 56vw)", () => img.parentElement.remove());
+    return image ? img : "";
   }
 
   function detail(route) {
     const { project, next } = route;
-    const { title, year, alt, description, features = [], technologies, collaboration, notice, unavailable } = project;
+    const { title, year, alt, description, features = [], technologies = [], collaboration, notice, unavailable, documentCrop } = project;
     const [symbol, type] = typeOf(project.category);
-    const cover = mediaURL(project.cover);
-    const image = mediaURL(project.image) || cover;
+    const image = mediaURL(project.image) || mediaURL(project.cover);
     const video = mediaURL(project.video, true);
     const enlarge = image && !image.startsWith("blob:");
     const url = unavailable ? (enlarge ? image : "") : externalURL(project.url);
     const label = unavailable ? "Ampliar captura" : /\.pdf([?#]|$)/i.test(url) ? "Leer PDF" : "Visitar proyecto";
-    const host = url && !unavailable ? new URL(url).hostname : "Vista previa";
+    const newTab = address => `href="${escapeHTML(address)}" target="_blank" rel="noopener noreferrer"`;
+    const facts = [
+      technologies.length && ["Herramientas", technologyList(technologies)],
+      collaboration && ["Autoría", "Colaboración"],
+      url && !unavailable && ["Publicado en", `<a class="fact-link" ${newTab(url)}>
+        <span>${escapeHTML(new URL(url).hostname).replaceAll(".", ".<wbr>")}</span>${icon("external")}</a>`]
+    ].filter(Boolean);
     const content = document.createElement("article");
     content.className = "project-content";
+    content.classList.toggle("is-document", !!(image && documentCrop));
+    content.classList.toggle("has-long-word", /\S{16}/.test(title));
 
     content.innerHTML = `
-      ${projectNavigation(route)}
-      <header class="detail-header">
-        <div>
-          <div class="project-meta eyebrow">
-            <span>${icon(symbol)} ${escapeHTML(type)}</span>
-            <time>${escapeHTML(year)}</time>
-            ${collaboration ? "<span>Colaboración</span>" : ""}
-          </div>
-          <h1 id="detail-title">${escapeHTML(title)}<span class="period">.</span></h1>
+      <div class="detail-hero">
+        <div class="detail-inner">
+          ${projectNavigation(route)}
+          <header class="detail-header">
+            <div class="detail-heading">
+              <p>${escapeHTML([type, year].filter(Boolean).join(", "))}</p>
+              <h1 id="detail-title">${escapeHTML(title)}<span class="period">.</span></h1>
+            </div>
+            <div class="detail-lead">
+              <p>${escapeHTML(description)}</p>
+              ${notice ? `<p class="availability">${escapeHTML(notice)}</p>` : ""}
+              ${unavailable ? `<p class="availability">El documento original no está disponible en el portal.</p>` : ""}
+              ${url ? `<a class="button primary" ${newTab(url)}>
+                ${label}<span class="arrow-disc">${icon(unavailable ? "expand" : "external")}</span>
+              </a>` : ""}
+            </div>
+          </header>
         </div>
-        ${url ? `<a class="button primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
-          ${label}<span class="arrow-disc">${icon(unavailable ? "expand" : "external")}</span>
-        </a>` : ""}
-      </header>
-      ${notice ? `<p class="availability">${escapeHTML(notice)}</p>` : ""}
-      ${unavailable ? `<p class="availability">El documento original no está disponible en el portal.</p>` : ""}
+      </div>
       <div class="project-media">
         ${image ? `<figure class="project-stage">
-          ${cover && cover !== image ? '<img class="stage-cover" alt="" width="1200" height="600" fetchpriority="low">' : ""}
-          <a class="project-image" ${enlarge ? `href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura en otra pestaña. ${escapeHTML(alt || title)}"` : ""}>
-            <span class="image-bar" aria-hidden="true"><i></i><span>${escapeHTML(host)}</span>${enlarge ? icon("expand") : ""}</span>
+          <a class="project-image" ${enlarge ? `${newTab(image)} aria-label="Ampliar captura en otra pestaña. ${escapeHTML(alt || title)}"` : ""}>
             <img alt="${escapeHTML(alt || title)}" fetchpriority="high">
           </a>
+          ${enlarge ? `<figcaption aria-hidden="true">
+            <span class="caption">${escapeHTML(alt)}</span>
+            <span class="pan-hint">Desliza para recorrer</span>
+            ${unavailable ? "" : `<a ${newTab(image)} tabindex="-1">${icon("expand")} Ampliar</a>`}
+          </figcaption>` : ""}
         </figure>` : ""}
         ${video ? `<video controls playsinline preload="metadata" aria-label="Video de ${escapeHTML(title)}"></video>` : ""}
       </div>
       <div class="project-info">
-        <section>
-          <h2>Sobre el proyecto</h2>
-          <p>${escapeHTML(description)}</p>
-          ${features.length ? `<ul class="features">${features.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>` : ""}
-        </section>
-        ${technologyList(technologies)}
+        ${features.length ? `<section>
+          <h2>Qué incluye</h2>
+          <ul class="features">${features.map(item => `<li>${escapeHTML(item.replace(/\.$/, ""))}</li>`).join("")}</ul>
+        </section>` : ""}
+        ${facts.length ? `<section class="project-facts">
+          <h2>Ficha técnica</h2>
+          <dl>${facts.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join("")}</dl>
+        </section>` : ""}
       </div>
-      ${next ? nextProject(next) : ""}
-      ${backLink}`;
+      ${next ? nextProject(next) : ""}`;
 
+    content.querySelector(".detail-hero").prepend(ambience(project));
     const media = content.querySelector(".project-media");
     if (image) {
       const img = media.querySelector(".project-image img");
       if (project.imageSize) [img.width, img.height] = project.imageSize;
-      const sizes = "(max-width: 666px) 85vw, min(79.2vw, 986px)";
+      cropDocument(img, project);
+      // En el teléfono la captura es más ancha que la pantalla y el recorrido empieza en el centro.
+      if (!documentCrop) img.addEventListener("load", () => {
+        const view = img.parentElement;
+        view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+      }, { once: true });
+      const sizes = documentCrop ? "1100px" : "(max-width: 666px) 640px, min(90vw, 1120px)";
       loadImage(img, image, variants(project), sizes, () => {
         const stage = media.querySelector(".project-stage");
         if (video) stage.remove();
         else stage.replaceWith(placeholder(symbol));
+        content.classList.remove("is-document");
         if (unavailable) content.querySelector(".primary")?.remove();
       });
-      const backdrop = media.querySelector(".stage-cover");
-      if (backdrop) loadImage(backdrop, cover, variants(project, true), "min(90vw, 1120px)", () => backdrop.remove());
     }
     if (video) {
       const player = content.querySelector("video");
@@ -254,7 +303,14 @@ const projectView = (() => {
       player.src = video;
     }
     if (!image && !video) media.append(placeholder(symbol));
-    if (next) content.querySelector(".next-project .cover").append(previewImage(next));
+    if (next) {
+      const link = content.querySelector(".next-project");
+      const plate = link.querySelector(".next-plate");
+      link.prepend(ambience(next));
+      plate.append(nextPlate(next));
+      if (plate.firstChild?.nodeName === "IMG") cropDocument(plate.firstChild, next);
+      else plate.remove();
+    }
     return content;
   }
 

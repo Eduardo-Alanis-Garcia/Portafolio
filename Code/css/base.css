@@ -4,6 +4,13 @@
   font-weight: 100 900;
   font-display: swap;
 }
+/* Solo se descarga al abrir una ficha de proyecto. */
+@font-face {
+  font-family: Newsreader;
+  src: url("../../assets/fonts/newsreader-latin.woff2") format("woff2");
+  font-weight: 340;
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
@@ -23,6 +30,7 @@
   --content: min(1120px, 100% - 2 * var(--gutter));
   --block-space: clamp(36px, 4.2vw, 68px);
   --gap: clamp(16px, 2vw, 28px);
+  --serif: Newsreader, Georgia, serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
@@ -80,13 +88,6 @@ h1 { font-size: clamp(2.6rem,5vw,4.75rem); font-weight: 660; letter-spacing: -.0
 h2 { font-size: clamp(1.5rem,2.2vw,2rem); font-weight: 620; letter-spacing: -.045em; }
 h3 { font-size: 1.17rem; font-weight: 600; letter-spacing: -.03em; }
 p { color: var(--muted); }
-.eyebrow {
-  color: var(--muted);
-  font-size: .67rem;
-  font-weight: 580;
-  text-transform: uppercase;
-  letter-spacing: .125em;
-}
 .period { color: var(--accent); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .button, .more {

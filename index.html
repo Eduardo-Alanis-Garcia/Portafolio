@@ -26,9 +26,13 @@
   <link rel="icon" href="assets/portafolio.svg" type="image/svg+xml" sizes="any">
   <script>
     if (location.protocol !== "file:") {
-      const font = document.createElement("link");
-      Object.assign(font, { rel: "preload", as: "font", href: "assets/fonts/inter-latin.woff2", crossOrigin: "anonymous" });
-      document.head.append(font);
+      const fonts = ["inter-latin"];
+      if (location.hash.startsWith("#proyectos/")) fonts.push("newsreader-latin");
+      for (const name of fonts) {
+        const font = document.createElement("link");
+        Object.assign(font, { rel: "preload", as: "font", href: `assets/fonts/${name}.woff2`, crossOrigin: "anonymous" });
+        document.head.append(font);
+      }
     }
   </script>
   <link rel="stylesheet" href="Code/css/base.css">
