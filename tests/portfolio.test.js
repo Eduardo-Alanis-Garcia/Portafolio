@@ -266,3 +266,13 @@ test("El formulario prepara el asunto y el mensaje en Gmail sin añadir destinat
   assert.equal(draft.body, [data.message, "", data.name, data.email].join("\r\n"));
   assert.equal(url.searchParams.get("body"), draft.body);
 });
+
+test("El contenido solo se oculta para animarlo cuando el motor está activo", () => {
+  assert.ok(files.includes("Code/vendor/scrollcraft/LICENSE"));
+  assert.ok(scripts.indexOf("Code/vendor/scrollcraft/scrollcraft.js") < scripts.indexOf("Code/JS/motion.js"));
+  assert.ok(!/<html[^>]*data-motion/.test(html));
+  const css = read("Code/css/motion.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selector] of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+    assert.match(selector.trim(), /^:root(\[data-motion\]|$)/);
+  }
+});

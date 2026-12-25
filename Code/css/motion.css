@@ -1,0 +1,92 @@
+/* Estados que controla Scroll Craft (Code/vendor/scrollcraft). El motor solo escribe opacidad,
+   transformaciones y --sc-p, y todo depende de data-motion. Sin ese atributo la página queda completa y quieta. */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); }
+
+/* Entradas: un solo ascenso breve por elemento, una sola vez. */
+:root[data-motion] :is([data-sc-in]:not([data-sc-stagger]), [data-sc-stagger] > *) {
+  opacity: 0;
+  translate: 0 14px;
+  transition: opacity 620ms var(--ease-out), translate 620ms var(--ease-out);
+}
+:root[data-motion] :is([data-sc-in]:not([data-sc-stagger]), [data-sc-stagger] > *).sc-in {
+  opacity: 1;
+  translate: none;
+}
+:root[data-motion] #catalog > :nth-child(even)[data-sc-in] { transition-delay: 70ms; }
+
+/* Acto fijo: la escena se detiene bajo la cabecera mientras avanza el contenido. */
+:root[data-motion] .featured[data-sc-act] .featured-stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+}
+
+/* Destacados: el avance vertical recorre el riel de lado a lado. */
+:root[data-motion] .featured[data-sc-act] { padding-top: 0; }
+:root[data-motion] .featured[data-sc-act] .featured-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(20px, 4svh, 44px);
+}
+:root[data-motion] .featured[data-sc-act] .section-heading {
+  position: relative;
+  margin-bottom: clamp(16px, 2.6svh, 26px);
+  padding-bottom: clamp(12px, 2svh, 20px);
+  border-bottom: 1px solid var(--line);
+}
+:root[data-motion] .featured[data-sc-act] .section-heading::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(var(--sc-p, 0));
+  transform-origin: 0 50%;
+}
+:root[data-motion] .featured[data-sc-act] #featured-grid {
+  flex: 0 1 580px;
+  min-height: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+:root[data-motion] .featured[data-sc-act] .carousel-track {
+  height: 100%;
+  will-change: transform;
+}
+:root[data-motion] .featured[data-sc-act] .project { width: clamp(27rem, 40vw, 37rem); min-height: 0; }
+:root[data-motion] .featured[data-sc-act] .rail-end { width: clamp(16rem, 22vw, 20rem); }
+:root[data-motion] .featured[data-sc-act] .cover { flex: 1 1 0; min-height: 150px; aspect-ratio: auto; }
+:root[data-motion] .featured[data-sc-act] .project-copy { flex: none; }
+/* La portada se desplaza menos que su tarjeta y se percibe detrás del marco. */
+:root[data-motion] .featured[data-sc-act] .cover img {
+  width: 108%;
+  max-width: none;
+  translate: calc((var(--sc-p, 0) - 1) * 7.4%) 0;
+}
+
+/* La escena fija ya deja aire al soltarse. */
+:root[data-motion] .featured[data-sc-act] + .about { margin-top: clamp(24px, 4vw, 56px); }
+
+/* Sobre mí: el texto se ilumina al ritmo de la lectura. */
+:root[data-motion] .portrait [data-sc-reveal] { will-change: clip-path; }
+:root[data-motion] .portrait img { scale: 1.12; }
+:root[data-motion] .word {
+  opacity: clamp(.26, (var(--sc-p, 0) - .1) / .26 * (var(--words) + 7) / 7 - var(--i) / 7, 1);
+}
+
+/* Trayectoria: cada tramo se traza antes de que aparezca el siguiente hito. */
+:root[data-motion] #timeline > li[data-sc-in] { --delay: calc(min(var(--i), 4) * 110ms); opacity: 1; translate: none; transition: none; }
+:root[data-motion] #timeline > li[data-sc-in]::before {
+  scale: 1 0;
+  transform-origin: 50% 0;
+  transition: scale 700ms var(--ease-out) calc(var(--delay) + 140ms);
+}
+:root[data-motion] #timeline > li[data-sc-in] :is(.timeline-marker, .timeline-content, summary > svg) {
+  opacity: 0;
+  transition: opacity 560ms var(--ease-out) var(--delay), translate 560ms var(--ease-out) var(--delay), scale 560ms var(--ease-out) var(--delay);
+}
+:root[data-motion] #timeline > li[data-sc-in] .timeline-marker { scale: .86; }
+:root[data-motion] #timeline > li[data-sc-in] .timeline-content { translate: 0 12px; }
+:root[data-motion] #timeline > li.sc-in::before { scale: 1; }
+:root[data-motion] #timeline > li.sc-in :is(.timeline-marker, .timeline-content, summary > svg) { opacity: 1; scale: 1; translate: none; }

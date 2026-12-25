@@ -68,46 +68,55 @@
     text-underline-offset: .18em;
   }
 }
+@media (hover: hover) {
+  .project, .rail-end, .project-arrow { transition: border-color .18s, background-color .18s, color .18s; }
+  :is(.project, .rail-end):hover { border-color: var(--edge); }
+  :is(.project, .rail-end):hover .project-arrow { color: var(--bg); background-color: var(--accent); border-color: var(--accent); }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project:hover .cover img { transform: scale(1.015); }
+  .project-arrow svg { transition: translate .3s var(--ease); }
+  :is(.project, .rail-end):hover .project-arrow svg { translate: 2px 0; }
 }
 
+/* Lista que se desliza con el dedo. En pantallas amplias, motion.css la fija y la mueve con la página. */
 #featured-grid {
-  overflow: clip;
-  padding-block: 5px;
-  margin-block: -5px;
-  touch-action: pan-y pinch-zoom;
+  margin-inline: calc(50% - 50vw);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: calc(50vw - 50cqw);
+  overscroll-behavior-x: contain;
 }
 .carousel-track {
-  --copy-height: max(13.75rem, 31rem - 31cqw);
-  --cover-height: calc((100cqw - var(--gap)) / 4);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - var(--gap)) / 2);
+  display: flex;
   gap: var(--gap);
+  width: max-content;
+  padding-inline: calc(50vw - 50cqw);
 }
-:root[data-theme] .carousel-track:empty { min-block-size: calc(var(--cover-height) + var(--copy-height) + 1px); }
-#featured-grid .project { outline: none; }
-/* Reserva la altura de los textos más largos al reciclar las tarjetas. */
-#featured-grid .project-copy { min-block-size: var(--copy-height); }
-#featured-grid .project-title a:focus-visible::after {
+.carousel-track > * { flex: none; scroll-snap-align: start; }
+/* Hasta que llegan las tarjetas se reserva su espacio y no hay ningún punto de ajuste que seguir. */
+.carousel-track:not(:has(.project)) { display: none; }
+:root[data-theme] #featured-grid:not(:has(.project)) { min-height: 100svh; }
+.carousel-track .project { width: min(86cqw, 30rem); }
+.rail-end {
+  display: flex;
+  width: min(62cqw, 17rem);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 2.25cqw, 28px);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  background: radial-gradient(circle, var(--grid) 1px, transparent 1.2px) center / 18px 18px;
 }
-#carousel-toggle {
-  display: grid;
-  place-items: center;
-  flex: none;
-  margin-inline-end: auto;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: var(--muted);
+.rail-end strong {
+  max-width: 9ch;
+  font-size: clamp(1.6rem, 3.2cqw, 2.35rem);
+  font-weight: 640;
+  line-height: 1.08;
+  letter-spacing: -.05em;
 }
-#carousel-toggle:hover { background: var(--surface); color: var(--text); }
-#carousel-toggle:active { transform: scale(.95); }
-#carousel-toggle svg { width: 16px; pointer-events: none; }
 
 .catalog-tools {
   padding-top: 28px;
@@ -131,10 +140,5 @@ input::placeholder { color: var(--muted); opacity: 1; }
 }
 @container (max-width: 635px) {
   .project-grid { grid-template-columns: 1fr; }
-  .carousel-track {
-    --copy-height: max(12.75rem, 31rem - 64cqw);
-    --cover-height: 50cqw;
-    grid-auto-columns: 100%;
-  }
   .project-type { top: 12px; left: 12px; }
 }

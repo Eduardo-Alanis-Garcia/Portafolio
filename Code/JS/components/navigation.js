@@ -13,7 +13,7 @@
   let useShortcuts = preferences.read("shortcuts") !== "false";
   let currentProject;
   let transition;
-  let carouselReady = false;
+  let featuredReady = false;
   history.scrollRestoration = "manual";
 
   function updateTheme() {
@@ -83,11 +83,12 @@
         if (!route.project.cover) keepPreview(source);
       } else detail.replaceChildren();
       for (const page of pages) page.hidden = page !== section;
-      if (section === home && !carouselReady) {
-        setupProjectCarousel(projects);
-        carouselReady = true;
+      if (section === home && !featuredReady) {
+        setupFeaturedProjects(projects);
+        featuredReady = true;
       }
       if (section === catalog) projectCatalog.show(origin?.catalog);
+      motion.enter(section);
 
       const heading = section.querySelector("h1");
       document.title = section === home ? homeTitle : heading.textContent.replace(/\.$/, "") + " · " + homeTitle;
@@ -99,6 +100,7 @@
         heading.focus({ preventScroll: true });
       }
       window.scrollTo({ top: returning ? origin.top : 0, behavior: "instant" });
+      motion.sync();
       return route ? detailImage() : card && card.closest(".project").querySelector(".cover img");
     }
 

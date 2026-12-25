@@ -22,6 +22,7 @@
   --gutter: clamp(20px, 5vw, 72px);
   --content: min(1120px, 100% - 2 * var(--gutter));
   --block-space: clamp(36px, 4.2vw, 68px);
+  --section-space: clamp(64px, 9.5vw, 136px);
   --gap: clamp(16px, 2vw, 28px);
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -35,6 +36,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* El desborde lateral se recorta en body, sin convertirlo en un contenedor con desplazamiento. */
+:root { overflow-y: auto; }
+body { overflow-x: clip; }
 [hidden], .symbols { display: none !important; }
 body, h1, h2, h3, p, ol, ul, figure { margin: 0; }
 body {
@@ -118,6 +122,15 @@ p { color: var(--muted); }
   .more:hover { text-decoration: underline; text-underline-offset: .25em; }
   .secondary:hover { background: var(--hover); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color .18s, color .18s, border-color .18s, scale .14s var(--ease); }
+  .button:active { scale: .97; }
+  .more svg { transition: translate .3s var(--ease); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .more:hover svg:last-child { translate: 3px 0; }
+  .more[target="_blank"]:hover svg:last-child { translate: 2px -2px; }
+}
 
 .filters { display: flex; flex-wrap: wrap; gap: 7px; }
 .filters button {
@@ -147,7 +160,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }
-body:has(dialog[open]) { overflow: hidden; }
+:root:has(dialog[open]) { overflow: hidden; }
 
 @keyframes enter { from { opacity: 0; } }
 @media (max-width: 800px) {

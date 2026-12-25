@@ -14,7 +14,7 @@ Para añadir un proyecto, copia una entrada de [Code/data/projects.js](Code/data
 2. Actualiza `title`, `year`, `category`, `description`, `features` y `technologies`. En `url` indica la dirección del proyecto en funcionamiento o del PDF.
 3. Guarda la captura original en `assets/images/` y define `image` y `alt`. Usa una miniatura en `assets/previews/<id>.webp` o indica una portada personalizada en `cover`.
 
-La navegación anterior y siguiente sigue el orden del catálogo y respeta los filtros activos al abrir una ficha desde los resultados. El último proyecto enlaza al primero. El campo `orden` solo afecta al carrusel de Inicio.
+La navegación anterior y siguiente sigue el orden del catálogo y respeta los filtros activos al abrir una ficha desde los resultados. El último proyecto enlaza al primero. El campo `orden` decide qué cinco proyectos aparecen en los destacados de Inicio. Los que tienen número van primero y, si faltan, se completan con los primeros del catálogo.
 
 ### Capturas de documentos
 
@@ -35,5 +35,21 @@ Para activar las variantes WebP, guarda las dimensiones originales de la captura
 | Portada personalizada opcional | `assets/covers/` (1200 px) | `560/`, `880/` |
 
 Guarda también una miniatura de 176 px en el subdirectorio `176/` del recurso que se vea en la tarjeta. Se usa en los ejemplos de Herramientas. Si todavía no tienes las variantes, omite `imageSize` al copiar la entrada. El enlace para ampliar siempre abre el original.
+
+## Animaciones
+
+El movimiento usa el motor de [Scroll Craft](https://github.com/nateherkai/scroll-craft) (licencia MIT), copiado sin cambios en [Code/vendor/scrollcraft](Code/vendor/scrollcraft). [motion.js](Code/JS/motion.js) lo monta solo en la sección visible y [motion.css](Code/css/motion.css) define cómo se ve cada estado. Se controla con atributos en el HTML.
+
+| Atributo | Efecto |
+| --- | --- |
+| `data-sc-in` | El elemento aparece una sola vez al entrar en pantalla |
+| `data-sc-stagger="70"` | Junto con el anterior, sus hijos aparecen con 70 ms de diferencia |
+| `data-sc-act="pan"` | La sección se fija y el desplazamiento recorre el riel marcado con `data-sc-pan` |
+| `data-sc-when="(min-width: 1000px)"` | Limita ese acto a las pantallas que cumplen la condición |
+| `data-sc-act="flow" data-sc-words` | El párrafo se ilumina palabra por palabra al leerlo |
+
+Si el visitante pide movimiento reducido o el motor no carga, todo el contenido se muestra completo y sin animar.
+
+## Pruebas
 
 Ejecuta `node --test` para comprobar el catálogo, las rutas y los recursos locales.

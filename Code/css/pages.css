@@ -76,22 +76,32 @@ main, footer {
 .overview .actions { margin-top: 20px; gap: 0 28px; }
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(180px, 25%, 280px);
+  grid-template-columns: clamp(200px, 29cqw, 320px) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(28px, 6cqw, 80px);
+  gap: clamp(32px, 7cqw, 88px);
+  margin-top: var(--section-space);
 }
-.about img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+.portrait { overflow: hidden; border-radius: var(--radius); }
+.portrait img { width: 100%; height: auto; }
+.about p {
+  max-width: 40rem;
+  margin-top: 20px;
+  font-size: clamp(1.12rem, 2.25cqw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: -.024em;
+  color: var(--text);
+  text-wrap: pretty;
 }
-.about p { font-size: clamp(1rem, 1.8cqw, 1.125rem); text-wrap: pretty; }
-.about .more svg { color: var(--accent); }
-@container (width > 635px) {
-  .about img { order: 1; }
-  .about p { max-width: 70ch; }
+.about .actions { margin-top: 24px; gap: 0 28px; }
+
+.closing {
+  margin-top: var(--section-space);
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--line);
 }
+.closing h2 { font-size: clamp(2.1rem, 5.4cqw, 4rem); line-height: 1.04; font-weight: 660; letter-spacing: -.058em; }
+.closing p { margin-top: 18px; font-size: clamp(1rem, 1.8cqw, 1.125rem); }
+.closing .button { margin-top: 28px; }
 
 footer { padding-top: clamp(28px, 3vw, 48px); }
 .footer-content {
@@ -110,7 +120,8 @@ footer { padding-top: clamp(28px, 3vw, 48px); }
 #social-links a { display: grid; place-items: center; width: 40px; height: 44px; color: var(--muted); }
 #social-links a:hover { color: var(--accent); }
 #social-links svg { width: 18px; height: 18px; }
-#social-links :is(span, svg:last-child), body:has(#contacto:not([hidden])) footer [href="#contacto"] { display: none; }
+/* Donde ya hay una llamada a contactar, el pie no la repite. */
+#social-links :is(span, svg:last-child), body:has(:is(#inicio, #contacto):not([hidden])) footer [href="#contacto"] { display: none; }
 @container (max-width: 39rem) {
   .footer-content { justify-content: center; gap: 8px 12px; }
   .location { text-align: center; margin-right: 0; flex-basis: 100%; }
@@ -198,17 +209,12 @@ footer { padding-top: clamp(28px, 3vw, 48px); }
   .section-heading h2 { font-size: clamp(1.17rem, 5.9cqw, 1.6rem); }
   .section-heading .more { font-size: .8rem; gap: 5px; }
   .page-header h1 { font-size: clamp(2.1rem,10.4cqw,3rem); }
-  .about { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 24px; }
-  .about img { width: clamp(156px, 48%, 210px); justify-self: center; }
-  .about .actions { justify-content: center; }
-}
-@container (max-width: 420px) {
-  .about .actions { flex-direction: column; margin-top: 12px; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .portrait { width: clamp(160px, 52%, 240px); }
 }
 @container (max-width: 335px) {
   .hero .button { padding-inline: 13px; gap: 6px; }
   .hero .primary { padding-right: 6px; }
-  .section-heading h2 { max-width: min-content; }
   .hero .arrow-disc { width: 25px; height: 25px; }
 }
 @container (max-width: 280px) {
