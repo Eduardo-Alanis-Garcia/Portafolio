@@ -13,7 +13,7 @@
   let useShortcuts = preferences.read("shortcuts") !== "false";
   let currentProject;
   let transition;
-  let featuredReady = false;
+  let carouselReady = false;
   history.scrollRestoration = "manual";
 
   function updateTheme() {
@@ -83,9 +83,9 @@
         if (!route.project.cover) keepPreview(source);
       } else detail.replaceChildren();
       for (const page of pages) page.hidden = page !== section;
-      if (section === home && !featuredReady) {
-        setupFeaturedProjects(projects);
-        featuredReady = true;
+      if (section === home && !carouselReady) {
+        setupProjectCarousel(projects);
+        carouselReady = true;
       }
       if (section === catalog) projectCatalog.show(origin?.catalog);
       motion.enter(section);

@@ -56,10 +56,8 @@ test("Cada destino principal tiene su sección y encabezado", () => {
   }
 });
 
-test("El contacto y la ubicación aparecen solo en sus destinos", () => {
+test("Contacto invita a escribir y el inicio no incluye un reloj local", () => {
   assert.match(html, /<section id="contacto"[^]*?<p>Para colaborar o conversar sobre un proyecto, escríbeme directamente\.<\/p>/);
-  assert.match(html, /<footer\b[^]*?>Pachuca, Hidalgo<\/span>/);
-  assert.equal(html.match(/Pachuca, Hidalgo/g).length, 1);
   assert.doesNotMatch(html, /local-time/);
   assert.doesNotMatch(read("Code/JS/components/home.js"), /setInterval/);
 });
@@ -207,7 +205,9 @@ test("Sobre mí incluye el retrato y el pie permite contactar y descargar el CV"
   assert.match(about, /<img [^>]*alt="[^"]*Eduardo Alanís García[^"]*"/);
 
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
-  assert.match(footer, /href="#contacto"/);
+  assert.doesNotMatch(footer, /Pachuca,\s*Hidalgo/);
+  assert.equal(footer.match(/href="#contacto"/g)?.length, 1);
+  assert.match(footer, /<a\b[^>]*href="#contacto"[^>]*>\s*Contáctame\s*<\/a>[\s\S]*?id="social-links"[\s\S]*?\bdownload\b/);
   assert.doesNotMatch(footer, /mailto:|data-email|@/);
   const download = footer.match(/<a [^>]*\bdownload\b[^>]*>[\s\S]*?<\/a>/)[0];
   assert.match(download, /href="assets\/[^"]+\.pdf"/);

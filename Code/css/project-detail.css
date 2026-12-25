@@ -73,29 +73,77 @@
 .project-tools img { flex: none; object-fit: contain; }
 
 .next-project {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  position: relative;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  min-height: clamp(126px, 20svh, 180px);
+  border-radius: 16px;
+  background: #0e1311;
+  color: #eef0ea;
 }
-.next-project span { font-size: .88rem; color: var(--muted); }
-.next-project strong { grid-row: 2; font-weight: 560; line-height: 1.35; letter-spacing: -.025em; }
-.next-project svg { grid-area: 1 / 2 / 3; color: var(--accent); }
-
+.next-project > :is(img, .project-art) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.next-project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff26;
+  border-radius: inherit;
+}
+/* El degradado sigue al texto aunque el título ocupe varias líneas. */
+.next-caption {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 14px;
+  padding: 0 18px 14px;
+  background: linear-gradient(#07100fad, #07100ffa);
+}
+.next-caption::before {
+  content: "";
+  position: absolute;
+  inset: -80px 0 100%;
+  background: linear-gradient(transparent, #07100fad);
+}
+.next-caption > span:first-child { color: #d7e1a1; font-size: .83rem; font-weight: 525; line-height: 1.25; }
+.next-caption strong {
+  grid-row: 2;
+  font-size: 1.34rem;
+  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -.031em;
+  text-wrap: balance;
+}
+.next-caption .arrow-disc {
+  grid-area: 1 / 2 / 3;
+  align-self: end;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  background: #eef0ea;
+  color: #0e1311;
+}
+.next-project:focus-visible .arrow-disc { background: #b5bd7a; }
 @media (hover: hover) {
-  .next-project:hover strong { color: var(--accent); }
+  .next-project:hover .arrow-disc { background: #b5bd7a; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .next-project strong { transition: color .18s; }
-  .next-project svg { transition: translate .3s var(--ease); }
-  .next-project:hover svg { translate: 4px 0; }
+  .next-project > img { transition: transform 600ms var(--ease); }
+  .next-project:hover > img { transform: scale(1.035); }
+  .next-project .arrow-disc { transition: background-color .18s; }
+  .next-project .arrow-disc svg { transition: translate .3s var(--ease); }
+  .next-project:hover .arrow-disc svg { translate: 2px 0; }
 }
 
-/* En escritorio la ficha entera cabe en la ventana. El alto disponible limita la captura. */
+:root:has(.project-content) footer { display: none; }
 @media (min-width: 1000px) {
-  :root:has(.project-content) footer { display: none; }
   .project-content {
     --text-width: clamp(290px, 22.5vw, 440px);
     --column-gap: clamp(32px, 3.6vw, 64px);
@@ -103,13 +151,14 @@
     --image-height: calc(100svh - var(--header-height) - var(--chrome));
     padding-bottom: 0;
   }
-  /* La fila de la descripción es flexible para absorber el alto que sobra junto a la captura. */
+  /* La portada aprovecha el espacio libre bajo los botones sin desplazar la captura. */
   .detail-layout {
     grid-template:
       "nav nav" auto
       ". ." minmax(0, 1fr)
       "heading media" auto
-      "lead media" minmax(min-content, .01fr)
+      "lead media" auto
+      "next media" minmax(min-content, .01fr)
       "next info" auto
       ". ." minmax(24px, 1.4fr)
       / minmax(0, 1fr) min(100cqw - var(--text-width) - var(--column-gap), var(--image-height) * var(--ratio));
@@ -121,7 +170,7 @@
   .project-media { grid-area: media; }
   .detail-lead { grid-area: lead; margin-top: 18px; }
   .project-info { grid-area: info; margin-top: 22px; }
-  .next-project { grid-area: next; align-self: end; }
+  .next-project { grid-area: next; align-self: end; margin-top: 20px; }
   .project-media video { max-height: var(--image-height); }
 }
 @media (min-width: 1000px) and (max-width: 1180px), (min-width: 1000px) and (max-height: 760px) {
@@ -130,7 +179,8 @@
   .detail-lead { margin-top: 12px; }
   .detail-lead > p { font-size: .95rem; line-height: 1.5; }
   .detail-lead .actions { margin-top: 14px; }
-  .next-project { padding-top: 12px; }
+  .next-project { margin-top: 14px; }
+  .next-caption strong { font-size: 1.15rem; }
 }
 /* Con poca altura, la navegación comparte columna con el texto y la captura gana espacio. */
 @media (min-width: 1181px) and (max-height: 760px) {
@@ -140,7 +190,8 @@
       ". ." minmax(20px, 1fr)
       "nav media" auto
       "heading media" auto
-      "lead media" minmax(min-content, .01fr)
+      "lead media" auto
+      "next media" minmax(min-content, .01fr)
       "next info" auto
       ". ." minmax(20px, 1fr)
       / minmax(0, 1fr) min(100cqw - var(--text-width) - var(--column-gap), var(--image-height) * var(--ratio));
@@ -149,8 +200,81 @@
   .project-step { width: 40px; height: 40px; }
   .project-index { margin-right: 4px; }
 }
+@media (max-width: 999px) {
+  .project-content { padding-bottom: 16px; }
+  .detail-layout { gap: 12px; }
+  /* La captura puede ceder altura a las fichas con más texto. */
+  .detail-layout:has(.project-image:only-child) {
+    max-height: calc(100svh - var(--header-height) - 16px);
+    grid-template-rows: auto auto minmax(104px, 1fr) auto auto auto;
+  }
+  .project-media:has(.project-image:only-child) { display: flex; justify-content: center; min-height: 0; }
+  .project-image:only-child { height: 100%; max-width: 100%; }
+  .project-nav { padding-block: 10px; }
+  #detail-title { margin-top: 5px; font-size: clamp(1.75rem, 8cqi, 2.5rem); }
+  .detail-lead > p { font-size: .9rem; line-height: 1.4; }
+  .detail-lead .actions { margin-top: 10px; }
+  .project-info { gap: 12px 20px; }
+  .project-info h2 { margin-bottom: 5px; font-size: .9rem; }
+  .project-info ul { font-size: .84rem; line-height: 1.45; }
+  .features li + li { margin-top: 1px; }
+  .project-tools { gap: 6px 10px; }
+  .project-tools li { gap: 5px; }
+  .project-tools img { width: 16px; height: 16px; }
+  .next-project { min-height: clamp(100px, 14svh, 160px); }
+  .next-caption { padding: 0 16px 12px; }
+  .next-caption strong { font-size: 1.05rem; }
+  .next-caption .arrow-disc { width: 36px; height: 36px; margin-bottom: 0; }
+  .next-caption::before { top: -48px; }
+}
 @media (max-width: 560px) {
-  .project-info { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+  .project-info { grid-template-columns: minmax(0, 1fr); }
   .project-image { border-radius: 8px; }
-  .project-image.is-document { aspect-ratio: 3 / 2; }
+  .next-project { min-height: 100px; }
+}
+@media (max-width: 360px), (max-width: 680px) and (max-height: 560px) {
+  .project-nav { gap: 5px; }
+  .project-back { gap: 5px; font-size: .8rem; }
+  .project-index { margin-right: 0; font-size: .8rem; }
+}
+@media (max-width: 999px) and (max-height: 820px) {
+  .detail-layout { gap: 9px; }
+  .project-nav { padding-block: 6px; margin-bottom: -6px; }
+  .project-info { row-gap: 9px; }
+  .next-project { min-height: clamp(88px, 12svh, 100px); }
+}
+/* En pantallas bajas, título y captura comparten una fila. */
+@media (max-width: 999px) and (max-height: 790px), (max-width: 359px) {
+  .detail-layout:has(.project-image:only-child) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    max-height: none;
+    align-items: center;
+  }
+  .project-nav, .detail-lead, .project-info, .next-project { grid-column: 1 / -1; }
+  .project-image:only-child { width: 100%; height: auto; }
+  .project-meta { font-size: .8rem; }
+  #detail-title { font-size: clamp(1.25rem, 12cqi, 1.8rem); }
+  #detail-title.has-long-word { font-size: clamp(1.05rem, 9.4cqi, 1.8rem); }
+}
+/* Si la altura es mínima, dejar el enlace al alcance antes de la lista de detalles. */
+@media (max-width: 999px) and (max-height: 660px), (max-width: 359px) {
+  .detail-layout:has(.project-image:only-child) .next-project { grid-row: 4; }
+}
+@media (min-width: 561px) and (max-width: 999px) and (max-height: 560px) {
+  .detail-layout:has(.project-image:only-child) {
+    --preview-height: min(30svh, 156px);
+    grid-template-columns: minmax(280px, 1.2fr) minmax(0, 1fr);
+    padding-top: 8px;
+  }
+  .detail-layout:has(.project-image:only-child) :is(.project-nav, .detail-lead) { grid-column: 1; }
+  .detail-layout:has(.project-image:only-child) :is(.project-media, .next-project) { grid-area: 1 / 2 / 4; align-self: start; }
+  .project-image:only-child { width: auto; height: var(--preview-height); }
+  .next-project { margin-top: calc(var(--preview-height) + 12px); }
+  .next-caption { padding: 0 12px 10px; column-gap: 8px; }
+  .next-caption strong { font-size: .95rem; }
+}
+@media (min-width: 1000px) and (max-height: 640px) {
+  #detail-title { font-size: min(8.5cqi, 2.25rem); }
+  .next-project { min-height: 100px; }
 }

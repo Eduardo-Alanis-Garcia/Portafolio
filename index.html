@@ -79,6 +79,8 @@
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5a2 2 0 0 0 2 2h1"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3 9.25 9.25 0 1 0 20.8 14.2Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
@@ -125,21 +127,15 @@
           </div>
         </div>
       </div>
-      <section class="featured" aria-labelledby="featured-title" data-sc-act="pan" data-sc-when="(min-width: 1000px) and (min-height: 600px)">
-        <div class="featured-stage" data-sc-stage>
-          <div class="section-heading">
-            <h2 id="featured-title">Proyectos destacados</h2>
-            <a href="#proyectos" class="more" id="all-projects">Ver todos <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <div id="featured-grid">
-            <div class="carousel-track" data-sc-pan="0">
-              <a href="#proyectos" class="rail-end" id="featured-end">
-                <strong>Ver todos los proyectos</strong>
-                <span class="project-arrow"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
-              </a>
-            </div>
-          </div>
+      <section class="featured" aria-labelledby="featured-title" aria-roledescription="carrusel">
+        <div class="section-heading">
+          <h2 id="featured-title">Proyectos destacados</h2>
+          <button type="button" id="carousel-toggle" aria-controls="featured-grid" hidden>
+            <svg aria-hidden="true"><use href="#pause"/></svg>
+          </button>
+          <a href="#proyectos" class="more" id="all-projects">Ver todos <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
+        <div id="featured-grid"><div class="carousel-track"></div></div>
       </section>
       <section class="about" aria-labelledby="about-title">
         <div class="portrait" data-sc-act="flow">
@@ -155,11 +151,6 @@
             <a class="more" href="#stack">Herramientas <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-      </section>
-      <section class="closing" aria-labelledby="closing-title" data-sc-in data-sc-stagger="80">
-        <h2 id="closing-title">¿Tienes un proyecto en mente<span class="period">?</span></h2>
-        <p>Escríbeme y lo conversamos.</p>
-        <a class="button primary" href="#contacto">Contáctame <span class="arrow-disc"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
       </section>
       <noscript>Activa JavaScript para explorar el catálogo y el resto de secciones. También puedes visitar <a href="https://github.com/Eduardo-Alanis-Garcia">mi perfil de GitHub</a> o escribirme a <a href="mailto:eag.eleven1@gmail.com">eag.eleven1@gmail.com</a>.</noscript>
     </section>
@@ -238,9 +229,8 @@
 
   <footer aria-label="Contacto">
     <div class="footer-content">
-      <span class="location">Pachuca, Hidalgo</span>
-      <div id="social-links"></div>
       <a class="more" href="#contacto">Contáctame</a>
+      <div id="social-links"></div>
       <a class="button secondary" href="assets/CV_Eduardo Alanis Garcia.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar mi CV</a>
     </div>
   </footer>

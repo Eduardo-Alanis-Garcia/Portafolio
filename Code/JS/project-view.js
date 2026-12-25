@@ -97,7 +97,7 @@ const projectView = (() => {
     img.src = src;
   }
 
-  function previewImage(project) {
+  function previewImage(project, sizes = "auto, (max-width: 705px) 90vw, min(44vw, 548px)") {
     const [symbol] = typeOf(project.category);
     const cover = preview(project);
     if (!cover) return placeholder(symbol);
@@ -108,7 +108,6 @@ const projectView = (() => {
     img.width = 880;
     img.height = 440;
     img.alt = "";
-    const sizes = "auto, (max-width: 705px) 90vw, min(44vw, 548px)";
     loadImage(img, cover, variants(project, !!project.cover), sizes, () => {
       if (image && img.getAttribute("src") !== image) img.src = image;
       else img.replaceWith(placeholder(symbol));
@@ -219,11 +218,17 @@ const projectView = (() => {
           </section>` : ""}
         </div>
         ${next ? `<a class="next-project" href="${escapeHTML(href(next))}" rel="next">
-          <span>Siguiente proyecto</span>
-          <strong>${escapeHTML(next.title)}</strong>
-          ${icon("arrow")}
+          <span class="next-caption">
+            <span>Siguiente proyecto</span>
+            <strong>${escapeHTML(next.title)}</strong>
+            <span class="arrow-disc">${icon("arrow")}</span>
+          </span>
         </a>` : ""}
       </div>`;
+
+    if (next) {
+      content.querySelector(".next-project").prepend(previewImage(next, "auto, (max-width: 999px) 90vw, 25vw"));
+    }
 
     const media = content.querySelector(".project-media");
     if (image) {

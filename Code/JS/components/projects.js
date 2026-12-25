@@ -66,7 +66,7 @@ const projectCatalog = (() => {
     search.value = query;
     selectCategory(filter);
   }
-  for (const link of document.querySelectorAll("#all-projects, #featured-end, #stack-projects")) {
+  for (const link of document.querySelectorAll("#all-projects, #stack-projects")) {
     link.addEventListener("click", () => searchProjects());
   }
   document.querySelector("#tool-detail").addEventListener("click", event => {

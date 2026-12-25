@@ -45,6 +45,23 @@ const motion = (() => {
     stop();
     prepareActs();
     if (section.querySelector("[data-sc-act], [data-sc-in]")) scene = ScrollCraft.mount(section);
+    fitAbout();
+  }
+
+  // Al final de Inicio, limita la entrada de «Sobre mí» al recorrido disponible hasta el pie.
+  function fitAbout() {
+    if (!scene || section.id !== "inicio") return;
+    const bottom = root.scrollHeight - 1;
+    for (const { el, top, height, reveals } of scene.acts) {
+      if (!el.closest(".about")) continue;
+      const end = (bottom - top) / (innerHeight + height);
+      if (el.hasAttribute("data-sc-words")) el.style.setProperty("--words-end", end);
+      for (const reveal of reveals) {
+        reveal.originalTo ??= reveal.to;
+        reveal.to = Math.min(reveal.originalTo, end);
+      }
+    }
+    scene.read();
   }
 
   function enter(next) {
@@ -104,6 +121,13 @@ const motion = (() => {
 
   if (available) {
     document.querySelectorAll("[data-sc-words]").forEach(splitWords);
+    const resizeHome = () => {
+      if (section?.id !== "inicio") return;
+      scene?.layout();
+      fitAbout();
+    };
+    new ResizeObserver(resizeHome).observe(document.querySelector("#inicio"));
+    window.addEventListener("resize", resizeHome);
     const finish = event => {
       const group = event.target.closest?.("[data-sc-in].sc-in");
       if (!group || group.getAnimations({ subtree: true }).length) return;

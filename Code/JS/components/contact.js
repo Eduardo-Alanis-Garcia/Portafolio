@@ -33,7 +33,7 @@
       }
       link.setAttribute("aria-label", name);
       link.title = title;
-      link.innerHTML = `${icon(symbol)}<span>${escapeHTML(name)}</span>${link.target === "_blank" ? icon("external") : ""}`;
+      link.innerHTML = `${icon(symbol)}<span>${escapeHTML(name)}</span>${icon("external")}`;
       container.append(link);
     }
   }

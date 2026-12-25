@@ -72,6 +72,7 @@ main, footer {
 .featured { padding-top: clamp(28px, 3vw, 48px); }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 20px; }
 .section-heading .more { flex: none; font-size: .88rem; }
+#all-projects svg { transition: none; translate: none; }
 .overview { margin-top: var(--block-space); padding-top: var(--block-space); }
 .overview .actions { margin-top: 20px; gap: 0 28px; }
 .about {
@@ -94,41 +95,29 @@ main, footer {
 }
 .about .actions { margin-top: 24px; gap: 0 28px; }
 
-.closing {
-  margin-top: var(--section-space);
-  padding-block: var(--section-space);
-  border-top: 1px solid var(--line);
-}
-.closing h2 { font-size: clamp(2.1rem, 5.4cqw, 4rem); line-height: 1.04; font-weight: 660; letter-spacing: -.058em; }
-.closing p { margin-top: 18px; font-size: clamp(1rem, 1.8cqw, 1.125rem); }
-.closing .button { margin-top: 28px; }
-
 footer { padding-top: clamp(28px, 3vw, 48px); }
 .footer-content {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: 16px;
   padding-block: clamp(12px, 1.6cqw, 20px);
   border-top: 1px solid var(--line);
 }
 .footer-content a { font-size: .85rem; }
-.footer-content .button { padding-inline: 15px; }
+.footer-content .more { justify-self: start; }
+.footer-content .button { justify-self: end; padding-inline: 15px; }
 .footer-content svg { width: 16px; height: 16px; }
-.location { margin-right: auto; color: var(--muted); font-size: .82rem; }
-#social-links { display: flex; gap: 2px; }
+#social-links { display: flex; gap: 8px; }
 #social-links a { display: grid; place-items: center; width: 40px; height: 44px; color: var(--muted); }
 #social-links a:hover { color: var(--accent); }
 #social-links svg { width: 18px; height: 18px; }
-/* Donde ya hay una llamada a contactar, el pie no la repite. */
-#social-links :is(span, svg:last-child), body:has(:is(#inicio, #contacto):not([hidden])) footer [href="#contacto"] { display: none; }
+#social-links :is(span, svg:last-child) { display: none; }
 @container (max-width: 39rem) {
-  .footer-content { justify-content: center; gap: 8px 12px; }
-  .location { text-align: center; margin-right: 0; flex-basis: 100%; }
   .footer-content .button { padding-inline: 12px; }
 }
-@container (max-width: 28rem) {
-  #social-links { flex-basis: 100%; justify-content: center; }
+@container (max-width: 32rem) {
+  .footer-content { display: flex; flex-direction: column; gap: 8px; }
 }
 
 .contact-layout { display: grid; grid-template-columns: minmax(255px, 4fr) 6fr; gap: var(--block-space); }
@@ -215,6 +204,7 @@ footer { padding-top: clamp(28px, 3vw, 48px); }
 @container (max-width: 335px) {
   .hero .button { padding-inline: 13px; gap: 6px; }
   .hero .primary { padding-right: 6px; }
+  .section-heading h2 { max-width: min-content; }
   .hero .arrow-disc { width: 25px; height: 25px; }
 }
 @container (max-width: 280px) {
