@@ -48,20 +48,14 @@ const motion = (() => {
     fitAbout();
   }
 
-  // Al final de Inicio, limita la entrada de «Sobre mí» al recorrido disponible hasta el pie.
+  // «Sobre mí» cierra Inicio. Cada bloque completa su entrada al asomar
+  // su borde inferior, sin esperar a que atraviese toda la pantalla.
   function fitAbout() {
     if (!scene || section.id !== "inicio") return;
-    const bottom = root.scrollHeight - 1;
-    for (const { el, top, height, reveals } of scene.acts) {
-      if (!el.closest(".about")) continue;
-      const end = (bottom - top) / (innerHeight + height);
-      if (el.hasAttribute("data-sc-words")) el.style.setProperty("--words-end", end);
-      for (const reveal of reveals) {
-        reveal.originalTo ??= reveal.to;
-        reveal.to = Math.min(reveal.originalTo, end);
-      }
+    for (const { el, height } of scene.acts) {
+      if (!height || !el.closest(".about")) continue;
+      el.style.setProperty("--about-range", (innerHeight + height) / height);
     }
-    scene.read();
   }
 
   function enter(next) {
@@ -99,28 +93,7 @@ const motion = (() => {
     revealVisible();
   }
 
-  // El texto se ilumina palabra por palabra. El marcado interno y los espacios se conservan.
-  function splitWords(element) {
-    let index = 0;
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    const texts = [];
-    while (walker.nextNode()) texts.push(walker.currentNode);
-    for (const text of texts) {
-      const parts = text.data.split(/(\s+)/).filter(Boolean).map(part => {
-        if (!part.trim()) return part;
-        const word = document.createElement("span");
-        word.className = "word";
-        word.textContent = part;
-        word.style.setProperty("--i", index++);
-        return word;
-      });
-      text.replaceWith(...parts);
-    }
-    element.style.setProperty("--words", index);
-  }
-
   if (available) {
-    document.querySelectorAll("[data-sc-words]").forEach(splitWords);
     const resizeHome = () => {
       if (section?.id !== "inicio") return;
       scene?.layout();

@@ -14,17 +14,36 @@
 }
 :root[data-motion] #catalog > :nth-child(even)[data-sc-in] { transition-delay: 70ms; }
 
-/* Sobre mí: el texto se ilumina al ritmo de la lectura. */
-:root[data-motion] .portrait [data-sc-reveal] { will-change: clip-path; }
-:root[data-motion] .portrait img { scale: 1.12; }
-@container (max-width: 635px) {
-  /* Scroll Craft escribe estos estilos en línea. El retrato circular y su aro se mantienen fijos. */
-  :root[data-motion] .about [data-sc-reveal] { clip-path: none !important; will-change: auto; }
-  :root[data-motion] .about .portrait img { transform: none !important; scale: none; }
+/* Sobre mí: entradas reversibles según el tramo visible de cada bloque. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion] .about > [data-sc-act] {
+    --progress: clamp(0, var(--sc-p, 1) * var(--about-range, 1), 1);
+  }
+  :root[data-motion] .about > [data-sc-act]:has(:focus-visible) { --progress: 1; }
+  :root[data-motion] .about .portrait button { opacity: min(1, var(--progress) * 2.2); }
+  :root[data-motion] .about .portrait img {
+    scale: calc(1.12 + .09 * (1 - var(--progress)) * (1 - var(--progress)));
+  }
+
+  :root[data-motion] .about :where(h2, p, .actions) {
+    --start: 0;
+    --remaining: clamp(0, 1 - (var(--progress) - var(--start)) / .38, 1);
+    --offset: calc(var(--remaining) * var(--remaining));
+    opacity: calc(1 - var(--offset));
+    translate: 0 calc(16px * var(--offset));
+  }
+  :root[data-motion] .about p { --start: .15; }
+  :root[data-motion] .about .actions { --start: .6; }
+
+  @container (max-width: 635px) {
+    :root[data-motion] .about .portrait button { scale: calc(.94 + .06 * var(--progress)); }
+    :root[data-motion] .about .portrait img { scale: none; transform: none !important; }
+    :root[data-motion] .about-mobile p + p { --start: .35; }
+  }
 }
-:root[data-motion] .word {
-  --span: clamp(.01, var(--words-end, 1) - .1, .26);
-  opacity: clamp(.26, (var(--sc-p, 0) - .1) / var(--span) * (var(--words) + 7) / 7 - var(--i) / 7, 1);
+@media (prefers-reduced-motion: reduce) {
+  /* ScrollCraft puede seguir aplicando el paralaje en línea si cambia la preferencia. */
+  :root[data-motion] .about .portrait img { transform: none !important; }
 }
 
 /* Trayectoria: cada tramo se traza antes de que aparezca el siguiente hito. */

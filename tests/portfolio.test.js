@@ -119,6 +119,16 @@ test("El recorte de cada documento queda dentro de su captura", () => {
   }
 });
 
+test("El encuadre móvil de cada captura queda dentro de la imagen", () => {
+  const cropped = projects.filter(project => project.mobileCrop);
+  assert.ok(cropped.length);
+  for (const { id, imageSize, documentCrop, mobileCrop: [left, top, width] } of cropped) {
+    // La ficha móvil muestra las capturas en proporción 5:4.
+    assert.ok(imageSize && !documentCrop && left >= 0 && top >= 0 && width > 0, id);
+    assert.ok(left + width <= imageSize[0] && top + width * 4 / 5 <= imageSize[1], id);
+  }
+});
+
 test("El carrusel respeta las prioridades y los empates sin reordenar el catálogo", () => {
   const order = vm.runInNewContext(read("Code/JS/components/carousel.js") + "\norderFeaturedProjects");
   const items = [{ orden: null }, { id: "a", orden: 2 }, {}, { orden: 1 }, { id: "b", orden: 2 }];

@@ -16,6 +16,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "Chart.js", "Papa Parse"],
     image: "assets/images/Sistema Estatal de Biodiversidad.png",
     imageSize: [1912, 911],
+    mobileCrop: [525, 150, 880],
     alt: "Mapa de Hidalgo con las mayores concentraciones de avistamientos en amarillo y rojo.",
     url: "https://sigeh.hidalgo.gob.mx/pags/sistema_estatal_biodiversidad/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/COESBIOH"
@@ -35,6 +36,7 @@ const projects = [
     technologies: ["R", "Shiny", "Leaflet", "shinyMobile"],
     image: "assets/images/Rutas-ZMP.png",
     imageSize: [1910, 907],
+    mobileCrop: [650, 95, 860],
     alt: "Red de rutas en azul sobre las calles de Pachuca y dos puntos seleccionados.",
     url: "https://sigeh.hidalgo.gob.mx/coberturaTC/"
   },
@@ -53,6 +55,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "SheetJS", "jsPDF"],
     image: "assets/images/COPRISEH.png",
     imageSize: [1907, 1071],
+    mobileCrop: [500, 200, 1040],
     alt: "Puntos de muestreo agrupados en el mapa estatal junto a los filtros sanitarios.",
     url: "https://sigehgo.github.io/Productos_Publicos/COPRISEH/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/COPRISEH"
@@ -72,6 +75,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "Chart.js", "jsPDF"],
     image: "assets/images/CJMH.png",
     imageSize: [1911, 905],
+    mobileCrop: [560, 130, 890],
     alt: "Colonias de la zona metropolitana de Pachuca coloreadas según el número de atenciones.",
     url: "https://sigehgo.github.io/Productos_Publicos/Centro_Justicia_Mujeres/Centro_Justicia_Mujeres_CEIEGH/index.html",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Centro_Justicia_Mujeres/Centro_Justicia_Mujeres_CEIEGH"
@@ -90,6 +94,7 @@ const projects = [
     technologies: ["R", "Shiny", "Leaflet"],
     image: "assets/images/Salud.png",
     imageSize: [1902, 907],
+    mobileCrop: [620, 176, 840],
     alt: "Unidades de salud y zonas de Hidalgo clasificadas por tiempo de traslado en minutos.",
     url: "https://jaires-riss-salud-ceiegh.share.connect.posit.cloud/",
     collaboration: true
@@ -108,6 +113,7 @@ const projects = [
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Localidades-indigenas.png",
     imageSize: [1912, 907],
+    mobileCrop: [430, 372, 660],
     alt: "Mapa de localidades indígenas con una ficha de distancia y tiempo de acceso al transporte.",
     url: "https://sigeh.hidalgo.gob.mx/pags/transporte_com_indig/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Cobertura_Transporte_Comunidades_Indigenas"
@@ -127,6 +133,7 @@ const projects = [
     technologies: ["R", "Shiny", "sf", "Leaflet"],
     image: "assets/images/Plataforma Mitigación Riesgos.png",
     imageSize: [1902, 900],
+    mobileCrop: [820, 170, 620],
     alt: "Mapa de afectaciones registradas con selector de capas de emergencia e infraestructura.",
     url: "https://sigeh.hidalgo.gob.mx/pags/capas_emergencias/",
     repository: "https://github.com/SIGEHgo/Emergencias",
@@ -146,6 +153,7 @@ const projects = [
     technologies: ["Python", "Dash", "GeoPandas", "Leaflet"],
     image: "assets/images/CEAA.png",
     imageSize: [1911, 905],
+    mobileCrop: [545, 118, 900],
     alt: "Municipios de Hidalgo clasificados por los niveles de cloro residual libre en el agua.",
     url: "https://sigeh.hidalgo.gob.mx/ceaa/",
     repository: "https://github.com/SIGEHgo/CEEA_Ambos_Mapas"
@@ -164,6 +172,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "Chart.js"],
     image: "assets/images/Habitos-Movilidad.png",
     imageSize: [1907, 902],
+    mobileCrop: [185, 85, 1010],
     alt: "Mapa y gráficas con el perfil de las personas encuestadas sobre sus hábitos de movilidad.",
     url: "https://sigehgo.github.io/Habitos_movilidad/index.html",
     repository: "https://github.com/SIGEHgo/Habitos_movilidad"
@@ -182,6 +191,7 @@ const projects = [
     technologies: ["Python", "Dash", "Plotly", "R"],
     image: "assets/images/Tablero-Complejidad.png",
     imageSize: [1862, 875],
+    mobileCrop: [900, 58, 540],
     alt: "Mapa municipal y serie histórica del índice de complejidad económica de Pachuca de Soto.",
     url: "https://sigeh.hidalgo.gob.mx/ice/",
     repository: "https://github.com/SIGEHgo/Complejidad_Economica"
@@ -201,6 +211,7 @@ const projects = [
     technologies: ["R", "Shiny", "sf", "Leaflet"],
     image: "assets/images/Accesibilidad-Carretera.png",
     imageSize: [1893, 901],
+    mobileCrop: [0, 30, 950],
     alt: "Mapa de tiempos de acceso junto a una tabla de coordenadas y controles para descargar resultados.",
     url: "https://sigeh.hidalgo.gob.mx/accesibilidad_carretera/",
     repository: "https://github.com/SIGEHgo/Accesibilidad_a_puntos"
@@ -219,6 +230,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "Chart.js"],
     image: "assets/images/Siniestralidad.png",
     imageSize: [1906, 905],
+    mobileCrop: [88, 221, 600],
     alt: "Mapa de concentración de siniestros y gráficas de su distribución en el tiempo.",
     url: "https://sigeh.hidalgo.gob.mx/pags/accidentes_vehiculares/",
     repository: "https://github.com/SIGEHgo/Accidentes_Mapa_publico"
@@ -237,6 +249,7 @@ const projects = [
     technologies: ["Python", "Dash", "Leaflet"],
     image: "assets/images/Actividades-Economicas.png",
     imageSize: [1907, 902],
+    mobileCrop: [616, 228, 700],
     alt: "Mapa de establecimientos con selector de actividad económica y controles de fecha.",
     url: "https://sigeh.hidalgo.gob.mx/pags/actividades_economicas/"
   },
@@ -254,6 +267,7 @@ const projects = [
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Vialidades-Mayor-Transito.png",
     imageSize: [1910, 912],
+    mobileCrop: [540, 60, 900],
     alt: "Distribución de viajes y valoraciones de la infraestructura vial en el mapa de Hidalgo.",
     url: "https://sigehgo.github.io/Nivel-de-uso-y-percepcion-de-vialidades/Mapa_web_Correlaciones.html",
     repository: "https://github.com/SIGEHgo/Nivel-de-uso-y-percepcion-de-vialidades"
@@ -272,6 +286,7 @@ const projects = [
     technologies: ["JavaScript", "Leaflet", "Chart.js"],
     image: "assets/images/Tablero-Indicadores-Contexto-Nacional.png",
     imageSize: [1877, 897],
+    mobileCrop: [407, 61, 1045],
     alt: "Pantalla de bienvenida al tablero con buscador y selección de indicadores por tema.",
     url: "https://labpoliticas.hidalgo.gob.mx/tablero",
     repository: "https://github.com/JairEsc/Tablero_Indicadores",
@@ -291,6 +306,7 @@ const projects = [
     technologies: ["R", "sf", "Leaflet"],
     image: "assets/images/Incidentes-Fauna-Feral-Mapa-Web.png",
     imageSize: [1912, 897],
+    mobileCrop: [540, 60, 900],
     alt: "Mapa de Hidalgo con los casos de mordeduras de perros por unidad de salud.",
     url: "https://sigeh.hidalgo.gob.mx/pags/mordeduras/",
     repository: "https://github.com/SIGEHgo/Mordeduras_perritos",
@@ -310,6 +326,7 @@ const projects = [
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Índice-Prioridad-Alimentaria-Mapa-Web.png",
     imageSize: [1911, 907],
+    mobileCrop: [480, 180, 890],
     alt: "Mapa con niveles de prioridad alimentaria en colores y círculos de cobertura de comedores.",
     url: "https://sigeh.hidalgo.gob.mx/pags/alimentario/",
     collaboration: true
@@ -383,6 +400,7 @@ const projects = [
     technologies: ["R", "Quarto", "dplyr", "Excel"],
     image: "assets/images/Infografias.png",
     imageSize: [1897, 877],
+    mobileCrop: [430, 80, 990],
     alt: "Catálogo de infografías estatales, municipales, regionales y metropolitanas de Hidalgo.",
     url: "https://sigeh.hidalgo.gob.mx/pags/h_numeros.php",
     repository: "https://github.com/SIGEHgo/Infografias"

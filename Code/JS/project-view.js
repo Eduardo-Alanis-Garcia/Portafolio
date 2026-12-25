@@ -169,6 +169,13 @@ const projectView = (() => {
     page.append(img);
   }
 
+  // En el móvil la captura se acerca a su contenido y deja fuera menús y logotipos.
+  function cropCapture(img, { mobileCrop: [left, top, width], imageSize }) {
+    img.classList.add("is-cropped");
+    img.style.setProperty("--crop-width", `${100 * imageSize[0] / width}%`);
+    img.style.setProperty("--crop-offset", `${-100 * left / imageSize[0]}% ${-100 * top / imageSize[1]}%`);
+  }
+
   function detail(route) {
     const { project, next } = route;
     const { title, year, alt, description, features = [], technologies = [], collaboration, notice, unavailable, imageSize } = project;
@@ -239,7 +246,10 @@ const projectView = (() => {
         if (imageSize) [capture.width, capture.height] = imageSize;
         if (isDocument) cropDocument(capture, project);
       }
-      loadImage(img, image, variants(project), "(max-width: 999px) 90vw, 75vw", () => {
+      if (imageSize && project.mobileCrop) cropCapture(img, project);
+      const visibleWidth = project.mobileCrop?.[2] || project.documentCrop?.[1];
+      const mobileWidth = imageSize && visibleWidth ? Math.round(100 * imageSize[0] / visibleWidth) : 100;
+      loadImage(img, image, variants(project), `(max-width: 560px) ${mobileWidth}vw, (max-width: 999px) 90vw, 75vw`, () => {
         const stage = media.querySelector(".project-image");
         if (video) stage.remove();
         else stage.replaceWith(placeholder(symbol));
