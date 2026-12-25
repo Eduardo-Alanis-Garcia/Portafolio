@@ -17,6 +17,11 @@
 /* Sobre mí: el texto se ilumina al ritmo de la lectura. */
 :root[data-motion] .portrait [data-sc-reveal] { will-change: clip-path; }
 :root[data-motion] .portrait img { scale: 1.12; }
+@container (max-width: 635px) {
+  /* Scroll Craft escribe estos estilos en línea. El retrato circular y su aro se mantienen fijos. */
+  :root[data-motion] .about [data-sc-reveal] { clip-path: none !important; will-change: auto; }
+  :root[data-motion] .about .portrait img { transform: none !important; scale: none; }
+}
 :root[data-motion] .word {
   --span: clamp(.01, var(--words-end, 1) - .1, .26);
   opacity: clamp(.26, (var(--sc-p, 0) - .1) / var(--span) * (var(--words) + 7) / 7 - var(--i) / 7, 1);
