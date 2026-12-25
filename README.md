@@ -16,16 +16,14 @@ Para añadir un proyecto, copia una entrada de [Code/data/projects.js](Code/data
 
 La navegación anterior y siguiente sigue el orden del catálogo y respeta los filtros activos al abrir una ficha desde los resultados. El último proyecto enlaza al primero. El campo `orden` solo afecta al carrusel de Inicio.
 
-### Fondo y documento
+### Capturas de documentos
 
-El fondo de la ficha se genera a partir de sus propias imágenes. No hace falta indicar nada, pero dos campos opcionales permiten afinarlo.
+Si la captura muestra un PDF dentro del visor, `documentCrop` deja solo el documento en la ficha. Indica el inicio y el ancho del documento, en píxeles de la captura original, y requiere `imageSize`. Es opcional.
 
-| Campo | Cuándo usarlo | Ejemplo |
-| --- | --- | --- |
-| `mapFocus` | La captura muestra sobre todo un mapa. Se usa ampliado y en versión nocturna, centrado en ese punto horizontal y vertical. Elige una zona sin paneles ni leyendas. | `"62% 60%"` |
-| `documentCrop` | La captura muestra un PDF dentro del visor. Indica el inicio y el ancho del documento, en píxeles de la captura original. Requiere `imageSize`. | `[539, 816]` |
-
-Si el proyecto tiene `cover`, la portada ocupa el fondo. Conviene que mida al menos 1200 px de ancho. Sin ninguno de estos campos, el fondo toma los colores de la captura.
+```js
+imageSize: [1892, 852],
+documentCrop: [539, 816],
+```
 
 ### Imágenes adaptables
 

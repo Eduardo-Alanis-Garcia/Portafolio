@@ -41,20 +41,9 @@
     return detail.querySelector(".project-image");
   }
 
-  // El avance del siguiente proyecto se convierte en la captura de su ficha.
-  function nextPlate(hash) {
-    const link = detail.querySelector(".next-project");
-    const plate = link?.hash === hash && link.querySelector(".next-plate");
-    return plate && plate.getBoundingClientRect().top < window.innerHeight ? plate : null;
-  }
-
-  function updateScrolled() {
-    root.toggleAttribute("data-scrolled", window.scrollY > 12);
-  }
-
   // Aprovecha la miniatura ya descargada durante la carga de la imagen grande.
   function keepPreview(source) {
-    const image = detail.querySelector(".ambience.is-cover") || detail.querySelector(".project-image img");
+    const image = detail.querySelector(".project-image img");
     if (!source?.currentSrc || !image || image.complete) return;
     image.style.backgroundImage = `url("${source.currentSrc}")`;
     image.addEventListener("load", () => image.style.removeProperty("background-image"), { once: true });
@@ -76,8 +65,8 @@
     const section = route ? detail : document.getElementById(current.hash.slice(1));
     const returning = !route && origin?.section === current.hash;
     const previous = pages.find(page => !page.hidden);
-    const source = !route ? null : previous === detail ? nextPlate(hash)
-      : cardLink(previous, hash)?.closest(".project").querySelector(".cover img");
+    const source = route && previous !== detail
+      ? cardLink(previous, hash)?.closest(".project").querySelector(".cover img") : null;
     const reverse = returning && origin.card && currentProject === origin.card;
     const outgoing = source || (reverse && detailImage());
 
@@ -91,7 +80,7 @@
       currentProject = route ? hash : null;
       if (route) {
         detail.replaceChildren(projectView.detail(route));
-        if (previous !== detail) keepPreview(source);
+        if (!route.project.cover) keepPreview(source);
       } else detail.replaceChildren();
       for (const page of pages) page.hidden = page !== section;
       if (section === home && !carouselReady) {
@@ -110,7 +99,6 @@
         heading.focus({ preventScroll: true });
       }
       window.scrollTo({ top: returning ? origin.top : 0, behavior: "instant" });
-      updateScrolled();
       return route ? detailImage() : card && card.closest(".project").querySelector(".cover img");
     }
 
@@ -185,7 +173,6 @@
   });
 
   window.addEventListener("popstate", () => navigate());
-  window.addEventListener("scroll", updateScrolled, { passive: true });
   updateTheme();
   updateShortcuts();
   navigate(true);

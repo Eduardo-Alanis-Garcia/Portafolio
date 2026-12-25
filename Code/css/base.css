@@ -4,13 +4,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-/* Solo se descarga al abrir una ficha de proyecto. */
-@font-face {
-  font-family: Newsreader;
-  src: url("../../assets/fonts/newsreader-latin.woff2") format("woff2");
-  font-weight: 340;
-  font-display: swap;
-}
 
 :root {
   color-scheme: dark;
@@ -30,7 +23,6 @@
   --content: min(1120px, 100% - 2 * var(--gutter));
   --block-space: clamp(36px, 4.2vw, 68px);
   --gap: clamp(16px, 2vw, 28px);
-  --serif: Newsreader, Georgia, serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 

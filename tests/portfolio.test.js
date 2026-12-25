@@ -113,25 +113,12 @@ test("Las capturas adaptables tienen sus variantes WebP y reservan la proporció
   }
 });
 
-test("El encuadre del mapa y el recorte del documento corresponden a su captura", () => {
-  for (const { id, cover, imageSize, mapFocus, documentCrop } of projects) {
-    if (mapFocus !== undefined) {
-      assert.match(mapFocus, /^\d{1,3}% \d{1,3}%$/, id);
-      assert.ok(!cover && !documentCrop, id + " combina mapFocus con otro fondo");
-    }
-    if (documentCrop !== undefined) {
-      const [left, width] = documentCrop;
-      assert.ok(imageSize && left >= 0 && width > 0 && left + width <= imageSize[0], id);
-    }
+test("El recorte de cada documento queda dentro de su captura", () => {
+  const documents = projects.filter(project => project.documentCrop);
+  assert.ok(documents.length);
+  for (const { id, imageSize, documentCrop: [left, width] } of documents) {
+    assert.ok(imageSize && left >= 0 && width > 0 && left + width <= imageSize[0], id);
   }
-});
-
-test("Las tipografías de las hojas de estilo están publicadas con su licencia", () => {
-  const fonts = [...read("Code/css/base.css").matchAll(/url\("..\/..\/(assets\/fonts\/[^"]+)"\)/g)].map(match => match[1]);
-  assert.equal(fonts.length, 2);
-  fonts.forEach(assertLocal);
-  for (const license of ["OFL.txt", "OFL-Newsreader.txt"]) assertLocal("assets/fonts/" + license);
-  for (const [, name] of html.matchAll(/"([a-z]+-latin)"/g)) assert.ok(fonts.includes(`assets/fonts/${name}.woff2`), name);
 });
 
 test("El carrusel respeta las prioridades y los empates sin reordenar el catálogo", () => {
