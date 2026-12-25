@@ -96,6 +96,13 @@ test("El catálogo tiene IDs únicos, fichas completas e imágenes locales", () 
   }
 });
 
+test("Cada ficha incluye R una sola vez y no repite herramientas", () => {
+  for (const { id, technologies } of projects) {
+    assert.ok(technologies.includes("R"), id);
+    assert.equal(new Set(technologies).size, technologies.length, id);
+  }
+});
+
 test("Las capturas adaptables tienen sus variantes WebP y reservan la proporción original", () => {
   for (const { id, image, imageSize, cover } of projects) {
     if (!imageSize) continue;

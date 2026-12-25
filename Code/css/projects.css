@@ -1,5 +1,6 @@
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .project {
+  --card-inset: clamp(17px, 2.25cqw, 28px);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -40,7 +41,15 @@
   border: 1px solid var(--line);
 }
 .project-type svg { width: 14px; height: 14px; }
-.project-copy { padding: clamp(17px,2.25cqw,28px); display: flex; flex-direction: column; flex: 1; gap: 12px; }
+.project-copy { padding: var(--card-inset); display: flex; flex-direction: column; flex: 1; gap: 12px; }
+/* La etiqueta de las capturas deja libres los títulos y las leyendas de las gráficas. */
+.cover.is-capture { overflow: visible; }
+.cover.is-capture .project-type {
+  top: calc(100% - 5px);
+  left: var(--card-inset);
+  pointer-events: none;
+}
+.cover.is-capture + .project-copy { padding-top: 2.375rem; }
 .project-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .project-title :is(h2,h3) { font-size: clamp(1.1rem,2.12cqw,1.45rem); font-weight: 610; letter-spacing: -.038em; line-height: 1.25; text-wrap: pretty; }
 .project-title a::after { content: ""; position: absolute; inset: 0; }
@@ -86,7 +95,8 @@
   touch-action: pan-y pinch-zoom;
 }
 .carousel-track {
-  --copy-height: max(13.75rem, 31rem - 31cqw);
+  /* Reserva también la fila adicional de etiquetas en anchos intermedios. */
+  --copy-height: max(13.75rem, 21.5rem - 11.5cqw, 31rem - 31cqw);
   --cover-height: calc((100cqw - var(--gap)) / 4);
   display: grid;
   grid-auto-flow: column;
@@ -139,7 +149,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 @container (max-width: 635px) {
   .project-grid { grid-template-columns: 1fr; }
   .carousel-track {
-    --copy-height: max(12.75rem, 31rem - 64cqw);
+    --copy-height: max(12.75rem, 23rem - 30cqw, 31rem - 64cqw);
     --cover-height: 50cqw;
     grid-auto-columns: 100%;
   }

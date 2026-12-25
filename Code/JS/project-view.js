@@ -123,7 +123,7 @@ const projectView = (() => {
     article.className = "project";
     const heading = isFeatured ? "h3" : "h2";
     article.innerHTML = `
-      <div class="cover">
+      <div class="cover${project.category === "Publicaciones" ? "" : " is-capture"}">
         <span class="project-type">${icon(symbol)} ${escapeHTML(type)}</span>
       </div>
       <div class="project-copy">

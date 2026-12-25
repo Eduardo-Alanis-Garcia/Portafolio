@@ -242,7 +242,8 @@
 
   .project-media { margin-inline: calc(-1 * var(--gutter)); }
   .project-media > * { border-radius: 0; }
-  .project-image { aspect-ratio: 5 / 4; }
+  /* Las gráficas sin recorte conservan los ejes y la leyenda completos. */
+  .project-image:is(.is-document, :has(.is-cropped)) { aspect-ratio: 5 / 4; }
   .project-image::after { border-width: 1px 0; }
   .project-image img { object-fit: cover; }
   .project-image .is-cropped {

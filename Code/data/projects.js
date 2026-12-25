@@ -7,13 +7,13 @@ const projects = [
     title: "Sistema Estatal de Biodiversidad",
     year: "2026",
     category: "Mapas",
-    description: "Mapa interactivo de más de 80 mil avistamientos de especies en Hidalgo. Permite explorar su distribución e identificar especies en riesgo.",
+    description: "El mapa reúne más de 82 mil avistamientos en Hidalgo para explorar dónde se concentran las especies y cuáles están en riesgo.",
     features: [
-      "Búsqueda por nombre común o científico.",
-      "Filtros por familia, endemismo y categoría de riesgo.",
-      "Mapa de calor con la concentración de avistamientos."
+      "Búsqueda por nombre común o científico y filtros por familia y endemismo.",
+      "Consulta de especies por categoría de riesgo de la NOM-059-SEMARNAT-2010.",
+      "Mapa de calor y conteo de observaciones en el área seleccionada."
     ],
-    technologies: ["JavaScript", "Leaflet", "Chart.js", "Papa Parse"],
+    technologies: ["JavaScript", "Leaflet", "Chart.js", "Papa Parse", "R"],
     image: "assets/images/Sistema Estatal de Biodiversidad.png",
     imageSize: [1912, 911],
     mobileCrop: [525, 150, 880],
@@ -27,17 +27,17 @@ const projects = [
     title: "Riesgo operacional en abonos SPEI",
     year: "2026",
     category: "Proyectos propios",
-    description: "Tablero que usa datos sintéticos de un banco ficticio para analizar las demoras en los abonos SPEI y el costo de atender cada incidente.",
+    description: "Con datos bancarios sintéticos, el tablero estima el costo de las demoras en abonos SPEI y compara tres escenarios de riesgo operacional.",
     features: [
-      "Comparación mensual de incidentes, abonos demorados y costos operativos.",
-      "Consulta por folio, mes y causa con exportación a CSV.",
-      "Semáforo de riesgo y simulación de tres escenarios de control."
+      "Evolución mensual de los incidentes, los abonos demorados y el tiempo de resolución.",
+      "Desglose del costo por causa y consulta de incidentes por folio.",
+      "20,000 simulaciones por escenario para estimar el costo anual y sus percentiles 95 y 99."
     ],
     technologies: ["R", "Quarto", "JavaScript"],
     image: "assets/images/Riesgo-Operacional.png",
-    imageSize: [1920, 970],
-    mobileCrop: [1108, 352, 555],
-    alt: "Resumen de abonos SPEI demorados con incidentes por mes, costos por causa y un semáforo de riesgo.",
+    imageSize: [2220, 1152],
+    mobileCrop: [1310, 510, 800],
+    alt: "Indicadores de abonos SPEI demorados en 2025, evolución mensual de los incidentes y costo por causa con datos sintéticos.",
     url: "https://eduardo-alanis-garcia.github.io/proyecto-riesgo-operacional/web/",
     repository: "https://github.com/Eduardo-Alanis-Garcia/proyecto-riesgo-operacional"
   },
@@ -48,16 +48,16 @@ const projects = [
     title: "Rutas de transporte de Pachuca",
     year: "2025",
     category: "Aplicaciones",
-    description: "Aplicación para consultar los recorridos del transporte público convencional en la zona metropolitana de Pachuca.",
+    description: "La aplicación muestra qué rutas de transporte público conectan dos puntos de la zona metropolitana de Pachuca.",
     features: [
-      "Búsqueda de lugares y selección de puntos en el mapa.",
-      "Consulta de rutas y visualización del recorrido seleccionado."
+      "Selección de puntos mediante el buscador de lugares o directamente en el mapa.",
+      "Consulta de rutas por clave y visualización del recorrido seleccionado."
     ],
     technologies: ["R", "Shiny", "Leaflet", "shinyMobile"],
     image: "assets/images/Rutas-ZMP.png",
     imageSize: [1910, 907],
-    mobileCrop: [650, 95, 860],
-    alt: "Red de rutas en azul sobre las calles de Pachuca y dos puntos seleccionados.",
+    mobileCrop: [400, 95, 850],
+    alt: "Rutas de transporte en azul sobre las calles de Pachuca y un marcador en el punto seleccionado.",
     url: "https://sigeh.hidalgo.gob.mx/coberturaTC/"
   },
   {
@@ -66,16 +66,16 @@ const projects = [
     title: "Complejidad económica",
     year: "2025",
     category: "Tableros",
-    description: "Modelo histórico y tablero para comparar la complejidad económica de los municipios de Hidalgo y seguir su evolución.",
+    description: "El tablero compara la complejidad económica de los municipios de Hidalgo a partir del personal ocupado y del número de establecimientos.",
     features: [
-      "Mapa municipal del índice de complejidad económica.",
-      "Series históricas por municipio y selección de la unidad de medida."
+      "Cálculo del índice con distintas ediciones del Directorio Estadístico Nacional de Unidades Económicas (DENUE).",
+      "Serie histórica desde 2015 y desglose de las principales actividades del municipio seleccionado."
     ],
     technologies: ["Python", "Dash", "Plotly", "R"],
     image: "assets/images/Tablero-Complejidad.png",
-    imageSize: [1862, 875],
-    mobileCrop: [900, 58, 540],
-    alt: "Mapa municipal y serie histórica del índice de complejidad económica de Pachuca de Soto.",
+    imageSize: [2080, 1063],
+    mobileCrop: [959, 79, 620],
+    alt: "Mapa del índice de complejidad económica, actividades con más personal en Mineral del Chico y serie histórica del municipio.",
     url: "https://sigeh.hidalgo.gob.mx/ice/",
     repository: "https://github.com/SIGEHgo/Complejidad_Economica"
   },
@@ -85,17 +85,17 @@ const projects = [
     title: "Atención a la violencia de género",
     year: "2026",
     category: "Tableros",
-    description: "Visualizador de la atención que brinda el Centro de Justicia para las Mujeres del Estado de Hidalgo en la zona metropolitana de Pachuca.",
+    description: "Con datos del Centro de Justicia para las Mujeres de Hidalgo, el tablero compara el número de usuarias por colonia en seis municipios.",
     features: [
-      "Mapa de atenciones por colonia.",
-      "Filtros por año, modalidad de violencia y tipo de atención.",
-      "Gráficas y generación de reportes en PDF."
+      "Consulta de cifras anuales y acumuladas de 2022 a 2025.",
+      "Filtros por municipio, tipo de violencia y modalidad.",
+      "Gráficas comparativas y fichas descargables por colonia."
     ],
-    technologies: ["JavaScript", "Leaflet", "Chart.js", "jsPDF"],
+    technologies: ["JavaScript", "Leaflet", "Chart.js", "jsPDF", "R"],
     image: "assets/images/CJMH.png",
-    imageSize: [1911, 905],
-    mobileCrop: [560, 130, 890],
-    alt: "Colonias de la zona metropolitana de Pachuca coloreadas según el número de atenciones.",
+    imageSize: [2160, 1110],
+    mobileCrop: [628, 315, 910],
+    alt: "Mapa por colonia de las usuarias del Centro de Justicia para las Mujeres en Pachuca de Soto en 2025.",
     url: "https://sigehgo.github.io/Productos_Publicos/Centro_Justicia_Mujeres/Centro_Justicia_Mujeres_CEIEGH/index.html",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Centro_Justicia_Mujeres/Centro_Justicia_Mujeres_CEIEGH"
   },
@@ -105,10 +105,10 @@ const projects = [
     title: "Acceso a servicios de salud",
     year: "2026",
     category: "Mapas",
-    description: "Mapa de cobertura de la infraestructura de salud en Hidalgo. Estima cuánto tarda una persona en llegar desde su localidad al centro de salud más cercano.",
+    description: "El mapa estima el tiempo de traslado desde las localidades de Hidalgo hasta la unidad de salud más cercana según el nivel de atención.",
     features: [
-      "Consulta de tiempos de traslado por zona.",
-      "Selección del nivel de atención y de las capas de infraestructura."
+      "Tiempos de acceso por área geoestadística básica (AGEB) y localidad rural.",
+      "Filtros por nivel de atención y por unidades públicas o privadas."
     ],
     technologies: ["R", "Shiny", "Leaflet"],
     image: "assets/images/Salud.png",
@@ -124,35 +124,36 @@ const projects = [
     title: "Transporte en comunidades indígenas",
     year: "2026",
     category: "Mapas",
-    description: "Mapa de acceso al transporte público desde localidades indígenas de Hidalgo. Compara las distancias y los tiempos de traslado a las rutas cercanas.",
+    description: "El mapa identifica las localidades indígenas de Hidalgo que tienen una ruta de transporte a menos de 500 metros y estima el tiempo de acceso a pie.",
     features: [
-      "Clasificación de localidades por acceso al transporte.",
-      "Ficha por localidad con distancias y tiempos a pie."
+      "Modelo de accesibilidad que incorpora la pendiente, el uso del suelo y la red vial del INEGI.",
+      "Fichas por localidad con población, distancia a la ruta y tiempo de caminata.",
+      "Consulta de recorridos y descarga de datos por localidad y municipio."
     ],
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Localidades-indigenas.png",
-    imageSize: [1912, 907],
-    mobileCrop: [430, 372, 660],
-    alt: "Mapa de localidades indígenas con una ficha de distancia y tiempo de acceso al transporte.",
+    imageSize: [2160, 1110],
+    mobileCrop: [519, 310, 978],
+    alt: "Rutas de transporte y ficha de El Palmar, en Santiago de Anaya, con distancias y tiempos de acceso a pie.",
     url: "https://sigeh.hidalgo.gob.mx/pags/transporte_com_indig/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Cobertura_Transporte_Comunidades_Indigenas"
   },
   {
     id: "siniestralidad",
     orden: 8,
-    title: "Siniestralidad vial de 2019 a 2024",
+    title: "Siniestralidad vial de 2019 a 2025",
     year: "2025",
     category: "Tableros",
-    description: "Tablero para identificar dónde y cuándo se concentran los siniestros viales registrados por el INEGI en Hidalgo.",
+    description: "El tablero vincula los registros del INEGI con un mapa de calor para identificar dónde y cuándo se concentran los siniestros viales en Hidalgo.",
     features: [
-      "Mapa de calor con selector de año.",
-      "Distribución de accidentes por mes, día de la semana y hora."
+      "Gráficas por mes, día de la semana y hora que se actualizan al cambiar la zona del mapa.",
+      "Selección de periodos desde las gráficas y consulta de cada siniestro al acercar el mapa."
     ],
-    technologies: ["JavaScript", "Leaflet", "Chart.js"],
+    technologies: ["JavaScript", "Leaflet", "Chart.js", "R"],
     image: "assets/images/Siniestralidad.png",
-    imageSize: [1906, 905],
-    mobileCrop: [88, 221, 600],
-    alt: "Mapa de concentración de siniestros y gráficas de su distribución en el tiempo.",
+    imageSize: [2188, 1119],
+    mobileCrop: [133, 243, 624],
+    alt: "Mapa de calor de siniestros viales en 2025 y gráficas por mes, día de la semana y hora.",
     url: "https://sigeh.hidalgo.gob.mx/pags/accidentes_vehiculares/",
     repository: "https://github.com/SIGEHgo/Accidentes_Mapa_publico"
   },
@@ -162,17 +163,17 @@ const projects = [
     title: "Monitoreo sanitario de COPRISEH",
     year: "2026",
     category: "Tableros",
-    description: "Tablero para revisar los resultados microbiológicos y fisicoquímicos de las muestras que toma COPRISEH en Hidalgo.",
+    description: "El tablero de COPRISEH permite localizar muestras con resultados fuera de norma y comparar 13 parámetros de monitoreo sanitario en Hidalgo.",
     features: [
-      "Agrupación de muestras por ubicación.",
-      "Filtros por parámetro, motivo de muestreo y resultados fuera de norma.",
-      "Descarga de los datos filtrados."
+      "Mapa de puntos de muestreo agrupados por ubicación y búsqueda por folio.",
+      "Filtros por parámetro, procedencia, motivo de muestreo y municipio.",
+      "Descarga de los registros seleccionados en Excel."
     ],
-    technologies: ["JavaScript", "Leaflet", "SheetJS", "jsPDF"],
+    technologies: ["JavaScript", "Leaflet", "SheetJS", "jsPDF", "R"],
     image: "assets/images/COPRISEH.png",
-    imageSize: [1907, 1071],
-    mobileCrop: [500, 200, 1040],
-    alt: "Puntos de muestreo agrupados en el mapa estatal junto a los filtros sanitarios.",
+    imageSize: [2080, 1063],
+    mobileCrop: [700, 227, 1000],
+    alt: "Muestras agrupadas por ubicación en Hidalgo, con filtros por parámetro y un resumen de los resultados fuera de norma.",
     url: "https://sigehgo.github.io/Productos_Publicos/COPRISEH/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/COPRISEH"
   },
@@ -182,17 +183,17 @@ const projects = [
     title: "Pérdida de cobertura forestal en El Chico",
     year: "2026",
     category: "Mapas",
-    description: "Mapa para comparar imágenes de 2020 y 2026 y localizar las zonas de deforestación en el Parque Nacional El Chico, Hidalgo.",
+    description: "El mapa compara imágenes de 2020 y 2026 para localizar y clasificar la pérdida de cobertura forestal en el Parque Nacional El Chico, Hidalgo.",
     features: [
-      "Comparación de ambos años al deslizar el divisor sobre el mapa.",
-      "Capas de deforestación alta, media y baja con opacidad ajustable.",
-      "Ubicación de cultivos, cuerpos de agua y vías de comunicación."
+      "Divisor deslizante para observar el mismo sitio en ambos años.",
+      "Tres niveles de deforestación con opacidad ajustable.",
+      "Capas de cultivos, cuerpos de agua, escurrimientos y vías de comunicación."
     ],
-    technologies: ["JavaScript", "Leaflet", "AWS"],
+    technologies: ["JavaScript", "Leaflet", "AWS", "R"],
     image: "assets/images/Deforestacion-El-Chico.png",
-    imageSize: [1920, 940],
-    mobileCrop: [650, 137, 970],
-    alt: "Imágenes del parque en 2020 y 2026 separadas por una línea vertical, con la pérdida de bosque en rojo, amarillo y verde.",
+    imageSize: [2075, 1095],
+    mobileCrop: [756, 180, 1030],
+    alt: "Comparación de imágenes del Parque Nacional El Chico en 2020 y 2026 con las tres capas de deforestación activas.",
     url: "https://main.d2vwemh2cif5yq.amplifyapp.com/"
   },
   {
@@ -201,17 +202,16 @@ const projects = [
     title: "Cuidado de animales de compañía",
     year: "2026",
     category: "Mapas",
-    description: "Mapa de las veterinarias de Hidalgo y de las mordeduras de perro que atienden las unidades de salud.",
+    description: "El mapa de Hidalgo reúne en una misma vista las veterinarias y las unidades de salud que atienden mordeduras de perro.",
     features: [
-      "Búsqueda por municipio o localidad.",
-      "Mapa de calor por número o porcentaje de mordeduras.",
-      "Ubicación de veterinarias agrupadas por cercanía."
+      "Búsqueda por municipio o localidad y agrupación de veterinarias por proximidad.",
+      "Consulta del número de mordeduras y del porcentaje que representan entre los casos atendidos en cada unidad."
     ],
     technologies: ["R", "Leaflet", "htmlwidgets", "JavaScript"],
     image: "assets/images/Cuidado-Animales.png",
-    imageSize: [1920, 940],
-    mobileCrop: [540, 160, 835],
-    alt: "Mapa de calor de mordeduras de perro en Hidalgo con marcadores de huella para las veterinarias.",
+    imageSize: [2160, 1110],
+    mobileCrop: [636, 238, 1025],
+    alt: "Mapa de mordeduras de perro con marcadores de veterinarias individuales y agrupadas en el centro de Hidalgo.",
     url: "https://sigehgo.github.io/Productos_Publicos/Cuidado_Animales_Compa%C3%B1ia/",
     repository: "https://github.com/SIGEHgo/Productos_Publicos/tree/main/Cuidado_Animales_Compa%C3%B1ia"
   },
@@ -221,17 +221,16 @@ const projects = [
     title: "Primer semestre de la MCDI",
     year: "2026",
     category: "Proyectos propios",
-    description: "Repositorio con mis prácticas, experimentos e informes de cuatro materias de la Maestría en Ciencia de Datos e Información de INFOTEC.",
+    description: "El repositorio reúne código, experimentos e informes de cuatro asignaturas de la Maestría en Ciencia de Datos e Información de INFOTEC.",
     features: [
-      "Experimentos de ordenamiento y búsqueda en Julia.",
-      "Prácticas de inferencia estadística y regresión en R.",
-      "Clasificación de textos en Python y ejercicios de optimización matemática."
+      "Comparación en Julia de cinco algoritmos de ordenamiento con datos aleatorios y casi ordenados.",
+      "Inferencia estadística y regresión en R, además de ejercicios de optimización matemática.",
+      "Clasificación de textos en Python con TF-IDF y evaluación mediante una matriz de confusión."
     ],
     technologies: ["Python", "R", "Julia", "Quarto"],
     image: "assets/images/MCDI-Primer-Semestre.png",
-    imageSize: [1950, 980],
-    mobileCrop: [218, 370, 450],
-    alt: "Repositorio de GitHub con carpetas de algoritmos, estadística, procesamiento de información y matemáticas.",
+    imageSize: [2400, 1200],
+    alt: "Tiempo mediano de ejecución de cinco algoritmos de ordenamiento en arreglos casi ordenados de 4 a 512 elementos.",
     url: "https://github.com/Eduardo-Alanis-Garcia/MCDI_1er_Semestre",
     repository: "https://github.com/Eduardo-Alanis-Garcia/MCDI_1er_Semestre"
   },
@@ -241,17 +240,16 @@ const projects = [
     title: "Riesgos hidrometeorológicos",
     year: "2026",
     category: "Aplicaciones",
-    description: "Herramienta para estimar cuántas personas y viviendas están expuestas a fenómenos hidrometeorológicos en un área de Hidalgo.",
+    description: "Al delimitar un área en el mapa de Hidalgo, la aplicación estima su población y muestra las afectaciones por fenómenos hidrometeorológicos.",
     features: [
-      "Superposición de capas vectoriales y ráster.",
-      "Cálculo de población y viviendas dentro de un polígono.",
-      "Consulta de caminos afectados y centros de acopio."
+      "Cruce de capas vectoriales y ráster con el área seleccionada.",
+      "Consulta de localidades y caminos afectados, deslizamientos registrados y centros de acopio."
     ],
     technologies: ["R", "Shiny", "sf", "Leaflet"],
     image: "assets/images/Plataforma Mitigación Riesgos.png",
-    imageSize: [1902, 900],
-    mobileCrop: [820, 170, 620],
-    alt: "Mapa de afectaciones registradas con selector de capas de emergencia e infraestructura.",
+    imageSize: [2080, 1063],
+    mobileCrop: [800, 188, 837],
+    alt: "Área delimitada sobre el mapa de afectaciones de Hidalgo con la estimación de población dentro del rectángulo.",
     url: "https://sigeh.hidalgo.gob.mx/pags/capas_emergencias/",
     repository: "https://github.com/SIGEHgo/Emergencias",
     collaboration: true
@@ -262,16 +260,16 @@ const projects = [
     title: "Calidad del agua en Hidalgo",
     year: "2025",
     category: "Mapas",
-    description: "Actualización del mapa de la Comisión Estatal del Agua y Alcantarillado con datos de 2025 y nuevas capas sobre las acciones de desinfección.",
+    description: "El mapa de la Comisión Estatal del Agua y Alcantarillado integra datos de 2025 sobre cloro residual e infraestructura de desinfección en Hidalgo.",
     features: [
-      "Consulta de indicadores de cloro residual libre por municipio.",
-      "Selección de capas de infraestructura y tratamiento de agua."
+      "Comparación de los niveles de cloro residual libre por municipio.",
+      "Ubicación de dosificadores de cloro, purificadoras y potabilizadores."
     ],
-    technologies: ["Python", "Dash", "GeoPandas", "Leaflet"],
+    technologies: ["Python", "Dash", "GeoPandas", "Leaflet", "R"],
     image: "assets/images/CEAA.png",
-    imageSize: [1911, 905],
-    mobileCrop: [545, 118, 900],
-    alt: "Municipios de Hidalgo clasificados por los niveles de cloro residual libre en el agua.",
+    imageSize: [2080, 1063],
+    mobileCrop: [493, 130, 1150],
+    alt: "Municipios de Hidalgo clasificados por nivel de cloro residual libre y ubicación de potabilizadores en azul.",
     url: "https://sigeh.hidalgo.gob.mx/ceaa/",
     repository: "https://github.com/SIGEHgo/CEEA_Ambos_Mapas"
   },
@@ -281,16 +279,17 @@ const projects = [
     title: "Hábitos de movilidad",
     year: "2025",
     category: "Tableros",
-    description: "Tablero sobre los desplazamientos de las personas servidoras públicas entre sus hogares y centros de trabajo.",
+    description: "A partir de una encuesta, el tablero compara cómo se traslada al trabajo el personal del Gobierno de Hidalgo, cuánto tarda y cuánto gasta.",
     features: [
-      "Mapa de zonas de trabajo y distribución por dependencia.",
-      "Comparación de medios de transporte, frecuencia de viajes y gasto mensual."
+      "Mapa de zonas de trabajo y distribución de las personas encuestadas por dependencia.",
+      "Medios de transporte, frecuencia de los viajes y gasto mensual.",
+      "Comparación de horarios y tiempos de viaje de ida y vuelta."
     ],
-    technologies: ["JavaScript", "Leaflet", "Chart.js"],
+    technologies: ["JavaScript", "Leaflet", "Chart.js", "R"],
     image: "assets/images/Habitos-Movilidad.png",
-    imageSize: [1907, 902],
-    mobileCrop: [185, 85, 1010],
-    alt: "Mapa y gráficas con el perfil de las personas encuestadas sobre sus hábitos de movilidad.",
+    imageSize: [2160, 1110],
+    mobileCrop: [1524, 613, 618],
+    alt: "Mapa y gráficas sobre medios de transporte, frecuencia de viajes, viajes intermedios y gasto mensual del personal encuestado.",
     url: "https://sigehgo.github.io/Habitos_movilidad/index.html",
     repository: "https://github.com/SIGEHgo/Habitos_movilidad"
   },
@@ -300,16 +299,16 @@ const projects = [
     title: "Accesibilidad carretera",
     year: "2025",
     category: "Aplicaciones",
-    description: "Aplicación para calcular el tiempo de acceso a puntos de interés a pie o en vehículo a través de la red carretera.",
+    description: "Un modelo de grafos estima el tiempo mínimo para llegar a pie o por carretera al destino más cercano entre los puntos seleccionados.",
     features: [
-      "Carga de archivos vectoriales y selección de puntos en el mapa.",
-      "Cálculo de accesibilidad con un tiempo máximo de recorrido.",
-      "Descarga de resultados en formato TIFF."
+      "Cálculo con la red vial de Hidalgo, las velocidades de circulación, el uso del suelo y la elevación.",
+      "Selección de destinos en el mapa o mediante archivos vectoriales.",
+      "Límite de tiempo configurable y descarga del mapa en formato TIFF."
     ],
     technologies: ["R", "Shiny", "sf", "Leaflet"],
     image: "assets/images/Accesibilidad-Carretera.png",
     imageSize: [1893, 901],
-    mobileCrop: [0, 30, 950],
+    mobileCrop: [42, 130, 800],
     alt: "Mapa de tiempos de acceso junto a una tabla de coordenadas y controles para descargar resultados.",
     url: "https://sigeh.hidalgo.gob.mx/accesibilidad_carretera/",
     repository: "https://github.com/SIGEHgo/Accesibilidad_a_puntos"
@@ -320,16 +319,16 @@ const projects = [
     title: "Actividades económicas de Hidalgo",
     year: "2025",
     category: "Tableros",
-    description: "Explorador de la distribución geográfica de las actividades económicas en el estado y sus cambios desde 2015.",
+    description: "El tablero permite localizar los establecimientos de una actividad económica en Hidalgo y seguir los cambios en su distribución desde 2015.",
     features: [
-      "Búsqueda y selección de la actividad económica.",
-      "Comparación de distintos periodos mediante una línea de tiempo."
+      "Buscador de actividades y mapa de concentración de establecimientos.",
+      "Línea de tiempo para comparar periodos o reproducir la evolución de la actividad seleccionada."
     ],
-    technologies: ["Python", "Dash", "Leaflet"],
+    technologies: ["Python", "Dash", "Leaflet", "R"],
     image: "assets/images/Actividades-Economicas.png",
-    imageSize: [1907, 902],
-    mobileCrop: [616, 228, 700],
-    alt: "Mapa de establecimientos con selector de actividad económica y controles de fecha.",
+    imageSize: [2080, 1063],
+    mobileCrop: [464, 160, 1110],
+    alt: "Concentración de agencias de cobranza y comunicaciones en Hidalgo en el primer periodo de 2026, con la serie desde 2015.",
     url: "https://sigeh.hidalgo.gob.mx/pags/actividades_economicas/"
   },
   {
@@ -338,16 +337,17 @@ const projects = [
     title: "Uso y percepción de vialidades",
     year: "2025",
     category: "Mapas",
-    description: "Mapa que relaciona el número de viajes por las vialidades de Hidalgo con la opinión ciudadana sobre la infraestructura vial.",
+    description: "El mapa relaciona el volumen de viajes en automóvil con la percepción ciudadana sobre la calidad de las vialidades de Hidalgo.",
     features: [
-      "Capas de intensidad de uso y percepción de la infraestructura.",
-      "Visualización de la correlación entre ambas variables."
+      "Asignación de los trayectos de una semana de 2023 a la vía más cercana de la red del INEGI.",
+      "Estimación de la percepción mediante densidad de kernel con 6,060 registros de la encuesta estatal de 2025.",
+      "Correlación local de Pearson entre el uso y la valoración de la infraestructura vial."
     ],
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Vialidades-Mayor-Transito.png",
-    imageSize: [1910, 912],
-    mobileCrop: [540, 60, 900],
-    alt: "Distribución de viajes y valoraciones de la infraestructura vial en el mapa de Hidalgo.",
+    imageSize: [2160, 1110],
+    mobileCrop: [645, 225, 1000],
+    alt: "Mapa de correlación de Pearson entre el número de viajes y la percepción de las vialidades, con una escala de −1 a 1.",
     url: "https://sigehgo.github.io/Nivel-de-uso-y-percepcion-de-vialidades/Mapa_web_Correlaciones.html",
     repository: "https://github.com/SIGEHgo/Nivel-de-uso-y-percepcion-de-vialidades"
   },
@@ -357,16 +357,17 @@ const projects = [
     title: "Hidalgo en el contexto nacional",
     year: "2025",
     category: "Tableros",
-    description: "Tablero para situar los indicadores de Hidalgo en el contexto de las demás entidades federativas y consultar su evolución histórica.",
+    description: "El tablero permite comparar indicadores de Hidalgo, como los ingresos por remesas, con los de las demás entidades y seguir su evolución.",
     features: [
-      "Buscador de indicadores y navegación por tema.",
-      "Comparación entre estados y consulta de series históricas de Hidalgo."
+      "Búsqueda por tema con información sobre la fuente, la unidad de medida y la periodicidad.",
+      "Mapa y gráfica de barras para comparar entidades en el periodo seleccionado.",
+      "Serie histórica de Hidalgo con línea de tendencia."
     ],
-    technologies: ["JavaScript", "Leaflet", "Chart.js"],
+    technologies: ["JavaScript", "Leaflet", "Chart.js", "R"],
     image: "assets/images/Tablero-Indicadores-Contexto-Nacional.png",
-    imageSize: [1877, 897],
-    mobileCrop: [407, 61, 1045],
-    alt: "Pantalla de bienvenida al tablero con buscador y selección de indicadores por tema.",
+    imageSize: [2090, 1056],
+    mobileCrop: [1054, 228, 1034],
+    alt: "Ingresos por remesas en el tercer trimestre de 2026, con Hidalgo resaltado en el mapa de México y en la gráfica por entidad.",
     url: "https://labpoliticas.hidalgo.gob.mx/tablero",
     repository: "https://github.com/JairEsc/Tablero_Indicadores",
     collaboration: true
@@ -377,16 +378,16 @@ const projects = [
     title: "Incidentes con fauna feral",
     year: "2025",
     category: "Mapas",
-    description: "Mapa de incidentes con perros y gatos ferales en Hidalgo. Muestra la distribución territorial de las mordeduras registradas.",
+    description: "El mapa muestra dónde se atienden más mordeduras de perro en Hidalgo y qué proporción representan entre los casos de cada unidad de salud.",
     features: [
-      "Consulta de casos por unidad de salud.",
-      "Cambio entre el número y el porcentaje de mordeduras."
+      "Búsqueda por ubicación y ficha con el nombre del establecimiento y su municipio.",
+      "Cambio entre cifras absolutas y porcentajes en un mapa de círculos proporcionales."
     ],
     technologies: ["R", "sf", "Leaflet"],
     image: "assets/images/Incidentes-Fauna-Feral-Mapa-Web.png",
-    imageSize: [1912, 897],
-    mobileCrop: [540, 60, 900],
-    alt: "Mapa de Hidalgo con los casos de mordeduras de perros por unidad de salud.",
+    imageSize: [2160, 1110],
+    mobileCrop: [481, 288, 682],
+    alt: "Ficha de la unidad de salud de la colonia Cubitos, en Pachuca de Soto, con el número y el porcentaje de casos de mordeduras de perro.",
     url: "https://sigeh.hidalgo.gob.mx/pags/mordeduras/",
     repository: "https://github.com/SIGEHgo/Mordeduras_perritos",
     collaboration: true
@@ -397,16 +398,17 @@ const projects = [
     title: "Índice de prioridad alimentaria",
     year: "2025",
     category: "Mapas",
-    description: "Mapa de las zonas de atención alimentaria prioritaria en Hidalgo y su relación con la ubicación de los comedores.",
+    description: "El mapa contrasta la prioridad de atención alimentaria de las localidades de Hidalgo con la ubicación y la cobertura de los comedores.",
     features: [
-      "Clasificación territorial por nivel de prioridad.",
-      "Consulta de comedores y capas de cobertura."
+      "Clasificación en cuatro niveles de prioridad alimentaria, de nula a alta.",
+      "Comparación de métodos de cálculo del índice, entre ellos la puntuación z y la clasificación por rangos.",
+      "Superposición de las áreas de cobertura de los comedores."
     ],
     technologies: ["R", "Leaflet", "htmlwidgets"],
     image: "assets/images/Índice-Prioridad-Alimentaria-Mapa-Web.png",
-    imageSize: [1911, 907],
-    mobileCrop: [480, 180, 890],
-    alt: "Mapa con niveles de prioridad alimentaria en colores y círculos de cobertura de comedores.",
+    imageSize: [2100, 1140],
+    mobileCrop: [766, 381, 922],
+    alt: "Niveles de prioridad alimentaria de las localidades y zonas de cobertura de los comedores representadas con círculos azules.",
     url: "https://sigeh.hidalgo.gob.mx/pags/alimentario/",
     collaboration: true
   },
@@ -416,13 +418,13 @@ const projects = [
     title: "Ciudades más seguras en Hidalgo",
     year: "2026",
     category: "Publicaciones",
-    description: "Guía técnica que compara las llamadas al 911 con los registros de delitos para identificar dónde concentrar las acciones de prevención en Hidalgo.",
+    description: "Guía técnica que contrasta los reportes al 911 con las carpetas de investigación para orientar la prevención del delito en Hidalgo.",
     features: [
-      "Mapas de calor por tipo de delito en las cinco macrorregiones y los 84 municipios.",
-      "Identificación de las colonias con más reportes en los municipios prioritarios.",
-      "Estrategias de prevención e indicadores de seguimiento."
+      "Mapas de calor por categoría para las cinco macrorregiones y los 84 municipios.",
+      "Identificación de las colonias y los horarios con más reportes en los municipios prioritarios.",
+      "Estrategias de prevención y criterios para evaluar su aplicación."
     ],
-    technologies: ["Mapas de calor", "Análisis espacial", "Estadística descriptiva"],
+    technologies: ["Mapas de calor", "Análisis espacial", "Estadística descriptiva", "R"],
     image: "assets/images/Ciudades-Seguras.png",
     imageSize: [2128, 1064],
     documentCrop: [554, 1020],
@@ -436,12 +438,12 @@ const projects = [
     title: "Inversión comercial en Tula-Tepeji",
     year: "2026",
     category: "Publicaciones",
-    description: "Nota de inversión sobre el comercio minorista en la región Tula-Tepeji. Examina el gasto de los hogares, la oferta comercial y la conectividad vial.",
+    description: "Nota de inversión que evalúa el potencial del comercio minorista en Tula-Tepeji a partir del gasto de los hogares y la oferta comercial.",
     features: [
-      "Comparación de la especialización y la complejidad económica de los municipios.",
-      "Identificación de predios con infraestructura y uso de suelo compatibles con el comercio."
+      "Comparación de la especialización y la complejidad económica de cuatro municipios.",
+      "Selección de zonas según su conectividad vial, infraestructura y uso del suelo."
     ],
-    technologies: ["Índice de Balassa", "Complejidad económica", "Análisis espacial"],
+    technologies: ["Índice de Balassa", "Complejidad económica", "Análisis espacial", "R"],
     image: "assets/images/Inversion-Tula-Tepeji.png",
     imageSize: [2128, 1064],
     documentCrop: [554, 1020],
@@ -455,12 +457,13 @@ const projects = [
     title: "Vialidades más transitadas de Hidalgo",
     year: "2025",
     category: "Publicaciones",
-    description: "Estudio de las vías con mayor flujo vehicular en el estado. Combina datos de movilidad y percepción ciudadana para detectar necesidades de infraestructura.",
+    description: "Estudio que relaciona los viajes por vialidad con la percepción ciudadana sobre el estado de las carreteras de Hidalgo para priorizar obras.",
     features: [
-      "Identificación de las vialidades con mayor demanda.",
-      "Análisis de accesibilidad y conectividad regional."
+      "Análisis de 1,140,646 trayectos en automóvil registrados del 2 al 8 de octubre de 2023.",
+      "Correlación espacial entre el uso de las vialidades y los resultados de una encuesta de 2025 en los 84 municipios.",
+      "Índice de pertinencia de obras carreteras y análisis de sensibilidad."
     ],
-    technologies: ["Análisis espacial", "Estadística descriptiva"],
+    technologies: ["Análisis espacial", "Estadística descriptiva", "R"],
     image: "assets/images/Vialidades-Transitadas.png",
     imageSize: [1851, 861],
     documentCrop: [409, 1019],
@@ -473,12 +476,12 @@ const projects = [
     title: "Perspectivas económicas de Hidalgo",
     year: "2025",
     category: "Publicaciones",
-    description: "Estudio de los sectores estratégicos de Hidalgo a partir de la especialización productiva de sus municipios.",
+    description: "Estudio prospectivo que identifica sectores estratégicos en las 12 regiones de Hidalgo a partir de la especialización productiva municipal.",
     features: [
-      "Comparación de la concentración del empleo por actividad económica.",
-      "Análisis de producción e inversión con datos del INEGI."
+      "Índice de especialización municipal calculado con datos de empleo de los Censos Económicos de 2014 y 2019 del INEGI.",
+      "Análisis de desafíos y oportunidades para fortalecer las cadenas productivas regionales."
     ],
-    technologies: ["Índice de Balassa", "SCIAN", "Análisis estadístico"],
+    technologies: ["Índice de Balassa", "SCIAN", "Análisis estadístico", "R"],
     image: "assets/images/Análisis-Prospectivo-Desarrollo-Económico.png",
     imageSize: [1892, 852],
     documentCrop: [539, 816],
@@ -491,12 +494,12 @@ const projects = [
     title: "Mujer de Maíz",
     year: "2025",
     category: "Publicaciones",
-    description: "Diagnóstico del programa Mujer de Maíz, que entrega molinos a mujeres indígenas de Hidalgo. Analiza a quiénes llega el apoyo y cómo se distribuye.",
+    description: "Diagnóstico de la cobertura del programa Mujer de Maíz y del perfil socioeconómico de las mujeres indígenas que recibieron molinos en Hidalgo.",
     features: [
-      "Perfil socioeconómico de las beneficiarias a partir del padrón y de datos del INEGI.",
-      "Mapa de las 269 localidades donde se entregaron 601 molinos en 2024."
+      "Comparación del padrón de beneficiarias con datos del Censo de Población y Vivienda 2020 del INEGI.",
+      "Distribución de los 601 molinos entregados en 2024 en 269 localidades de 29 municipios."
     ],
-    technologies: ["Estadística descriptiva", "Cartografía"],
+    technologies: ["Estadística descriptiva", "Cartografía", "R"],
     image: "assets/images/Mujer-de-Maiz.png",
     imageSize: [2128, 1064],
     documentCrop: [554, 1020],
@@ -510,12 +513,12 @@ const projects = [
     title: "Selección de unidades paisajísticas",
     year: "2025",
     category: "Publicaciones",
-    description: "Estudio que identifica zonas de Hidalgo donde el pago por servicios ambientales puede contribuir a conservar y restaurar el paisaje.",
+    description: "Estudio que delimita tres áreas de Hidalgo donde el pago por servicios ambientales podría favorecer la conservación del paisaje.",
     features: [
-      "Agrupación de áreas con características similares de relieve, suelo y vegetación.",
-      "Selección de zonas según su extensión, continuidad y régimen de propiedad."
+      "Clasificación del territorio en 15 grupos mediante un modelo de mezclas gaussianas.",
+      "Selección de áreas según su extensión, continuidad geográfica y régimen de propiedad."
     ],
-    technologies: ["Análisis espacial", "Mezclas gaussianas", "Ráster"],
+    technologies: ["Análisis espacial", "Mezclas gaussianas", "Ráster", "R"],
     image: "assets/images/Unidades-Paisajisticas.png",
     imageSize: [2128, 1064],
     documentCrop: [554, 1020],
@@ -529,12 +532,12 @@ const projects = [
     title: "Aptitud territorial para un rastro TIF",
     year: "2025",
     category: "Publicaciones",
-    description: "Estudio para identificar zonas de Hidalgo donde sería viable instalar un rastro de tipo inspección federal para ganado bovino o porcino.",
+    description: "Análisis espacial que identifica en Hidalgo 25 zonas de alta viabilidad para instalar un rastro Tipo Inspección Federal (TIF).",
     features: [
-      "Ponderación de la producción pecuaria, el uso del suelo y los servicios disponibles.",
-      "Identificación de 25 zonas de alta viabilidad."
+      "Evaluación de la producción bovina y porcina, la capacidad de sacrificio, el uso del suelo y el acceso a servicios.",
+      "Ponderación de criterios mediante comparaciones por pares y combinación de capas ráster."
     ],
-    technologies: ["Análisis multicriterio", "Ráster", "Jerarquías analíticas"],
+    technologies: ["Análisis multicriterio", "Ráster", "Jerarquías analíticas", "R"],
     image: "assets/images/Rasters_TIFF.png",
     imageSize: [1882, 852],
     documentCrop: [538, 816],
@@ -548,10 +551,10 @@ const projects = [
     title: "Hidalgo en números",
     year: "2024",
     category: "Publicaciones",
-    description: "Colección de infografías que reúne datos estadísticos y geográficos de Hidalgo en distintas escalas territoriales.",
+    description: "Colección de infografías que reúne indicadores de población, salud, vivienda y economía para comparar los territorios de Hidalgo.",
     features: [
-      "Consulta por municipio, región, área metropolitana o estado.",
-      "Descarga de infografías para cada ámbito geográfico."
+      "Cálculo de porcentajes sobre población, empleo y vivienda a partir de datos municipales.",
+      "Consulta y descarga de fichas municipales, regionales, metropolitanas y estatales."
     ],
     technologies: ["R", "Quarto", "dplyr", "Excel"],
     image: "assets/images/Infografias.png",
