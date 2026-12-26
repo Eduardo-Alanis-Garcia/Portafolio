@@ -123,12 +123,39 @@
 
 #tool-detail {
   --inset: clamp(20px, 3.5vw, 32px);
+  position: fixed;
+  inset: 0;
   width: min(660px, 94vw);
   max-width: none;
   max-height: 92dvh;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
   scroll-padding-top: 88px;
   border-radius: var(--radius);
-  animation: enter 180ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tool-detail[open] { animation: tool-open 220ms var(--ease); }
+  @keyframes tool-open { from { opacity: 0; scale: .965; } }
+
+  /* El cierre nativo devuelve el foco sin esperar al final del fundido. */
+  @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+    #tool-detail, #tool-detail::backdrop {
+      opacity: 0;
+      transition: opacity 150ms ease-in, scale 150ms ease-in,
+                  display 150ms allow-discrete, overlay 150ms allow-discrete;
+    }
+    #tool-detail { scale: .965; }
+    #tool-detail[open], #tool-detail[open]::backdrop {
+      opacity: 1;
+      transition: opacity 180ms ease-out, scale 220ms var(--ease);
+    }
+    #tool-detail[open] { scale: 1; animation: none; }
+    @starting-style {
+      #tool-detail[open], #tool-detail[open]::backdrop { opacity: 0; }
+      #tool-detail[open] { scale: .965; }
+    }
+  }
 }
 #tool-detail form {
   display: flex;

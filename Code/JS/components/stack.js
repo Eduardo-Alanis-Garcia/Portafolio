@@ -7,6 +7,10 @@
   const all = "Todas";
   const labels = [all, ...skillGroups.map(group => group.label)];
   const tools = new Map(skillGroups.flatMap(group => group.tools.map(tool => [tool.name, tool])));
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const easing = getComputedStyle(dialog).getPropertyValue("--ease").trim();
+  let parentScroll = 0;
+  let animations = [];
 
   function projectsFor(tool) {
     return projects.filter(project => project.technologies.includes(tool.projectTag || tool.name));
@@ -99,10 +103,47 @@
       <p>${escapeHTML(tool.description)}</p>
       ${connections(tool)}
       ${examples(tool)}`;
-    dialog.scrollTop = 0;
-    if (!dialog.open) dialog.showModal();
-    else if (returnTo) body.querySelector(`[data-tool="${CSS.escape(returnTo)}"]`).focus();
-    else heading.querySelector("h2").focus({ preventScroll: true });
+    if (!dialog.open) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      return;
+    }
+    dialog.scrollTop = returnTo ? parentScroll : 0;
+    const focus = returnTo ? body.querySelector(`[data-tool="${CSS.escape(returnTo)}"]`) : heading.querySelector("h2");
+    focus.focus({ preventScroll: true });
+  }
+
+  function cancelAnimations() {
+    for (const animation of animations) {
+      animation.onfinish = null;
+      animation.cancel();
+    }
+    animations = [];
+  }
+
+  // Solo se desplazan el título y el contenido. El botón de cierre sigue disponible.
+  function switchTool(tool, parent, returnTo) {
+    cancelAnimations();
+    if (reducedMotion.matches) return showTool(tool, parent, returnTo);
+    const direction = returnTo ? -1 : 1;
+    const parts = [heading, body];
+    const rest = { opacity: 1, transform: "none" };
+    const offset = x => ({ opacity: 0, transform: `translateX(${direction * x}px)` });
+    animations = parts.map(part => part.animate([rest, offset(-10)], {
+      duration: 90, easing: "ease-in", fill: "forwards"
+    }));
+    animations[0].onfinish = () => {
+      cancelAnimations();
+      if (!dialog.open) return;
+      const from = dialog.offsetHeight;
+      showTool(tool, parent, returnTo);
+      if (reducedMotion.matches) return;
+      const to = dialog.offsetHeight;
+      animations = parts.map(part => part.animate([offset(16), rest], { duration: 210, easing }));
+      if (from !== to) {
+        animations.push(dialog.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 230, easing }));
+      }
+    };
   }
 
   skills.innerHTML = skillGroups.map(area).join("");
@@ -121,15 +162,29 @@
 
   skills.addEventListener("click", event => {
     const button = event.target.closest("[data-tool]");
-    if (button) showTool(tools.get(button.dataset.tool));
+    if (!button) return;
+    cancelAnimations();
+    showTool(tools.get(button.dataset.tool));
+  });
+  dialog.addEventListener("close", cancelAnimations);
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) animations.forEach(animation => animation.finish());
   });
   dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) {
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      return;
+    }
     const button = event.target.closest("[data-tool], [data-back]");
     if (!button) return;
     const { tool, back } = button.dataset;
     const current = heading.querySelector("h2").textContent;
-    if (back) showTool(tools.get(back), null, current);
-    else showTool(tools.get(tool), current);
+    if (back) switchTool(tools.get(back), null, current);
+    else {
+      parentScroll = dialog.scrollTop;
+      switchTool(tools.get(tool), current);
+    }
   });
 })();
