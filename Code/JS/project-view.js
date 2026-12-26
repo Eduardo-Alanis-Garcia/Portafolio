@@ -151,11 +151,11 @@ const projectView = (() => {
 
   function projectNavigation({ previous, next, index, total }) {
     return `<nav class="project-nav" aria-label="Navegación de proyectos">
-      <a class="more project-back" href="#proyectos">${icon("arrow")} Volver al catálogo</a>
+      <a class="more project-back" href="#proyectos" aria-keyshortcuts="Escape">${icon("arrow")} Volver al catálogo</a>
       ${next ? `
         <span class="project-index">${index + 1} de ${total}</span>
-        <a class="project-step" href="${escapeHTML(href(previous))}" rel="prev" aria-label="Proyecto anterior" title="${escapeHTML(previous.title)}">${icon("chevron")}</a>
-        <a class="project-step" href="${escapeHTML(href(next))}" rel="next" aria-label="Siguiente proyecto" title="${escapeHTML(next.title)}">${icon("chevron")}</a>` : ""}
+        <a class="project-step" href="${escapeHTML(href(previous))}" rel="prev" aria-keyshortcuts="ArrowLeft" aria-label="Proyecto anterior" title="${escapeHTML(previous.title)}">${icon("chevron")}</a>
+        <a class="project-step" href="${escapeHTML(href(next))}" rel="next" aria-keyshortcuts="ArrowRight" aria-label="Siguiente proyecto" title="${escapeHTML(next.title)}">${icon("chevron")}</a>` : ""}
     </nav>`;
   }
 

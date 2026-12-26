@@ -7,6 +7,7 @@
   const detail = document.querySelector("#project-detail");
   const theme = document.querySelector("#theme");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const slides = setupProjectSlides(detail, reducedMotion);
   const homeTitle = document.title;
   const description = document.querySelector('meta[name="description"]');
   const homeDescription = description.content;
@@ -49,7 +50,7 @@
     image.addEventListener("load", () => image.style.removeProperty("background-image"), { once: true });
   }
 
-  function navigate(initial = false) {
+  function navigate(initial = false, step = "") {
     if (transition) {
       transition.skipTransition();
       transition = null;
@@ -57,7 +58,8 @@
     const hash = location.hash;
     const origin = history.state;
     const results = projectCatalog.restore(origin?.catalog);
-    const route = projectView.resolve(hash, origin?.catalog ? results : projects);
+    const items = origin?.catalog ? results : projects;
+    const route = projectView.resolve(hash, items);
     if (!route && hash.startsWith("#proyectos/")) history.replaceState(null, "", "#proyectos");
 
     const destination = route ? "#proyectos" : location.hash;
@@ -69,6 +71,10 @@
       ? cardLink(previous, hash)?.closest(".project").querySelector(".cover img") : null;
     const reverse = returning && origin.card && currentProject === origin.card;
     const outgoing = source || (reverse && detailImage());
+    const animate = !initial && !reducedMotion.matches;
+    const slide = animate && route && previous === detail && currentProject !== hash;
+    // Al usar Atrás o Adelante no hay un enlace pulsado que indique el sentido.
+    if (slide && !step) step = detail.querySelector('.project-step[rel="prev"]')?.hash === hash ? "prev" : "next";
 
     function render() {
       delete root.dataset.loading;
@@ -78,10 +84,8 @@
         else link.removeAttribute("aria-current");
       }
       currentProject = route ? hash : null;
-      if (route) {
-        detail.replaceChildren(projectView.detail(route));
-        if (!route.project.cover) keepPreview(source);
-      } else detail.replaceChildren();
+      slides.show(route, items, slide ? step : "");
+      if (route && !route.project.cover) keepPreview(source);
       for (const page of pages) page.hidden = page !== section;
       if (section === home && !carouselReady) {
         setupProjectCarousel(projects);
@@ -104,11 +108,10 @@
       return route ? detailImage() : card && card.closest(".project").querySelector(".cover img");
     }
 
-    const animate = !initial && !reducedMotion.matches;
     previous.classList.remove("fade");
     if (!animate || !outgoing || !document.startViewTransition) {
       render();
-      if (animate) section.classList.add("fade");
+      if (animate && !slide) section.classList.add("fade");
       return;
     }
 
@@ -158,7 +161,7 @@
     }
     if (link.hash !== location.hash) history.pushState(state, "", link.hash);
     else history.replaceState(state, "");
-    navigate();
+    navigate(false, link.rel);
   });
 
   document.addEventListener("keydown", event => {
@@ -170,7 +173,17 @@
       preferences.save("shortcuts", String(useShortcuts));
       updateShortcuts();
     } else if (!event.altKey && !event.ctrlKey) {
-      links.find(link => link.getAttribute("aria-keyshortcuts") === event.key)?.click();
+      const matchesShortcut = link => link.getAttribute("aria-keyshortcuts") === event.key;
+      if (!detail.hidden && !document.fullscreenElement) {
+        if (event.key.startsWith("Arrow") && event.target.matches("video")) return;
+        const action = [...detail.querySelectorAll(".project-nav a")].find(matchesShortcut);
+        if (action) {
+          event.preventDefault();
+          action.click();
+          return;
+        }
+      }
+      links.find(matchesShortcut)?.click();
     }
   });
 
