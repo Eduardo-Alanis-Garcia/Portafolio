@@ -40,12 +40,21 @@
   font-weight: 510;
   color: var(--muted);
 }
-#navigation a { display: flex; align-items: center; min-height: 44px; }
-#navigation [aria-current] {
-  text-decoration: underline;
-  text-underline-offset: 7px;
-  text-decoration-thickness: 2px;
-  color: var(--accent);
+#navigation a { position: relative; display: flex; align-items: center; min-height: 44px; }
+#navigation [aria-current] { color: var(--accent); }
+.nav-indicator {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% + .8em);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  transition: scale 180ms var(--ease);
+}
+#navigation a:not([aria-current]) .nav-indicator { scale: 0 1; }
+@media (forced-colors: active) {
+  .nav-indicator { background: LinkText; }
 }
 .identity[aria-current] .role { color: var(--accent); }
 #theme {
@@ -56,6 +65,15 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
+}
+#theme svg {
+  grid-area: 1 / 1;
+  transition: opacity 160ms ease, transform 280ms var(--ease);
+}
+#theme[aria-checked="true"] .moon { opacity: 0; transform: rotate(-35deg) scale(.65); }
+#theme[aria-checked="false"] .sun { opacity: 0; transform: rotate(35deg) scale(.65); }
+@supports not selector(::view-transition-group(root)) {
+  body, .site-header { transition: background-color 220ms ease, color 220ms ease; }
 }
 @media (hover: hover) {
   #navigation a:hover, .identity:hover { color: var(--accent); }

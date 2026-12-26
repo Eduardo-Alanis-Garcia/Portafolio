@@ -20,12 +20,20 @@ function projectSwipeRelease(samples, width) {
 }
 
 function setupProjectSlides(detail, reducedMotion) {
-  const layout = card => card.querySelector(".detail-layout");
+  const parts = card => card.querySelectorAll(".detail-layout > :not(.project-nav)");
   const translate = x => `translateX(${x}px)`;
   const offset = step => step === "next" ? window.innerWidth : -window.innerWidth;
   const easing = getComputedStyle(document.documentElement).getPropertyValue("--ease").trim();
   let items;
   let drag;
+
+  function position(card, x) {
+    for (const part of parts(card)) part.style.transform = x ? translate(x) : "";
+  }
+
+  function slideAnimations(container) {
+    return container.getAnimations({ subtree: true }).filter(animation => animation.id === "project-slide");
+  }
 
   // Solo la ficha activa participa en la lectura, el foco y el alto de la página.
   function makeInactive(card) {
@@ -41,12 +49,17 @@ function setupProjectSlides(detail, reducedMotion) {
     const duration = advance ? gesture?.duration ?? 360 : 200;
     const outgoing = advance ? current : neighbor;
     function move(card, origin) {
-      const grid = layout(card);
-      grid.style.removeProperty("transform");
-      const animation = grid.animate([
+      const frames = [
         { transform: translate(origin + dx) },
         { transform: translate(origin + target) }
-      ], { duration, easing, fill: card === outgoing ? "forwards" : "none" });
+      ];
+      const options = { id: "project-slide", duration, easing, fill: card === outgoing ? "forwards" : "none" };
+      // Todas las piezas comparten los mismos tiempos. La barra permanece en su celda.
+      let animation;
+      for (const part of parts(card)) {
+        part.style.removeProperty("transform");
+        animation = part.animate(frames, options);
+      }
       if (card === outgoing) animation.onfinish = () => card.remove();
     }
     move(current, 0);
@@ -86,13 +99,11 @@ function setupProjectSlides(detail, reducedMotion) {
   reducedMotion.addEventListener("change", () => {
     if (!reducedMotion.matches) return;
     if (drag?.preview) {
-      layout(drag.current).style.removeProperty("transform");
+      position(drag.current, 0);
       drag.preview.remove();
       drag.preview = null;
     }
-    for (const grid of detail.querySelectorAll(".detail-layout")) {
-      grid.getAnimations().forEach(animation => animation.finish());
-    }
+    slideAnimations(detail).forEach(animation => animation.finish());
   });
 
   detail.addEventListener("touchstart", event => {
@@ -111,7 +122,7 @@ function setupProjectSlides(detail, reducedMotion) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
       if (Math.abs(dx) < 1.5 * Math.abs(dy)) return cancel();
       detail.querySelector("[inert]")?.remove();
-      layout(drag.current).getAnimations().forEach(animation => animation.cancel());
+      slideAnimations(drag.current).forEach(animation => animation.cancel());
     }
     if (event.cancelable) event.preventDefault();
     const step = dx === 0 ? drag.link.rel : dx < 0 ? "next" : "prev";
@@ -127,8 +138,8 @@ function setupProjectSlides(detail, reducedMotion) {
     drag.dx = dx;
     drag.samples.push({ dx, time: event.timeStamp });
     if (drag.preview) {
-      layout(drag.current).style.transform = translate(dx);
-      layout(drag.preview).style.transform = translate(dx + offset(step));
+      position(drag.current, dx);
+      position(drag.preview, dx + offset(step));
     }
   }
 

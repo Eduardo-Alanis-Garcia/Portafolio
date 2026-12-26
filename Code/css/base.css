@@ -176,14 +176,16 @@ dialog::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }
   padding: 64px clamp(8px, 2.5vw, 40px);
   border: 0;
   background: transparent;
+  align-items: center;
+  justify-content: center;
   cursor: zoom-out;
 }
-.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox[open] { display: flex; }
 .lightbox::backdrop { background: rgb(0 0 0 / 56%); backdrop-filter: blur(4px); }
 @media (prefers-reduced-motion: no-preference) {
   .lightbox[open], .lightbox::backdrop { animation: enter 180ms ease-out; }
 }
-.lightbox[open] > :not(button) {
+.lightbox > :not(button) {
   max-height: 100%;
   height: auto;
   border-radius: 8px;

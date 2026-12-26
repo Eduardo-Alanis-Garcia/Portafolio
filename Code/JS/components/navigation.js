@@ -6,7 +6,11 @@
   const catalog = document.querySelector("#proyectos");
   const detail = document.querySelector("#project-detail");
   const theme = document.querySelector("#theme");
+  const indicator = document.createElement("span");
+  indicator.className = "nav-indicator";
+  indicator.setAttribute("aria-hidden", "true");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const easing = getComputedStyle(root).getPropertyValue("--ease").trim();
   const slides = setupProjectSlides(detail, reducedMotion);
   const homeTitle = document.title;
   const description = document.querySelector('meta[name="description"]');
@@ -17,12 +21,44 @@
   let carouselReady = false;
   history.scrollRestoration = "manual";
 
+  // La línea pertenece al enlace activo y se ajusta con él al cambiar el ancho o la fuente.
+  function moveIndicator(link, animate) {
+    if (link === links[0] || link === indicator.parentElement) return;
+    const from = indicator.getBoundingClientRect();
+    indicator.getAnimations().forEach(animation => animation.cancel());
+    link.append(indicator);
+    if (!animate) return;
+
+    const to = indicator.getBoundingClientRect();
+    // Si los enlaces ocupan filas distintas, evita cruzar el texto con la línea.
+    const slide = from.width && Math.abs(from.top - to.top) < 1;
+    const dx = slide ? from.left - to.left + (from.width - to.width) / 2 : 0;
+    const scale = slide ? from.width / to.width : 0;
+    indicator.animate([
+      { transform: `translateX(${dx}px) scaleX(${scale})` },
+      { transform: "none" }
+    ], { duration: slide ? 280 : 180, easing });
+  }
+
   function updateTheme() {
     const dark = root.dataset.theme !== "light";
     theme.setAttribute("aria-checked", String(dark));
     theme.title = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
-    theme.querySelector("use").setAttribute("href", dark ? "#sun" : "#moon");
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
+  }
+
+  function toggleTheme() {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    updateTheme();
+  }
+
+  function startTransition(update) {
+    const change = document.startViewTransition(update);
+    // Otra pulsación puede interrumpir la captura del tema o de una ficha.
+    change.ready.catch(error => {
+      if (error.name !== "AbortError") throw error;
+    });
+    return change;
   }
 
   function updateShortcuts() {
@@ -83,6 +119,7 @@
         if (link === current) link.setAttribute("aria-current", route ? "location" : "page");
         else link.removeAttribute("aria-current");
       }
+      moveIndicator(current, animate);
       currentProject = route ? hash : null;
       slides.show(route, items, slide ? step : "");
       if (route && !route.project.cover) keepPreview(source);
@@ -117,16 +154,15 @@
 
     outgoing.style.viewTransitionName = "project-image";
     let incoming;
-    const change = document.startViewTransition(() => {
+    const change = startTransition(() => {
       if (transition !== change) return;
       incoming = render();
-      if (incoming) incoming.style.viewTransitionName = "project-image";
+      if (incoming) {
+        incoming.style.viewTransitionName = "project-image";
+        if (route) incoming.dataset.fromCard = "";
+      }
     });
     transition = change;
-    // Una segunda navegación puede cancelar la captura antes de que esté lista.
-    change.ready.catch(error => {
-      if (error.name !== "AbortError") throw error;
-    });
     change.finished.then(() => {
       outgoing.style.removeProperty("view-transition-name");
       if (incoming) incoming.style.removeProperty("view-transition-name");
@@ -134,9 +170,12 @@
     });
   }
 
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) indicator.getAnimations().forEach(animation => animation.cancel());
+  });
   theme.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    updateTheme();
+    if (reducedMotion.matches || !document.startViewTransition) toggleTheme();
+    else startTransition(toggleTheme);
   });
   document.addEventListener("click", event => {
     const link = event.target.closest('a[href^="#"]');
