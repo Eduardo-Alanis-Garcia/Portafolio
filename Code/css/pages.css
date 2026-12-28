@@ -7,6 +7,10 @@ main, footer {
 }
 :root[data-loading] :is(#inicio, footer) { display: none; }
 .page.fade { animation: enter 180ms ease-out; }
+.page.section-enter { animation: section-enter 280ms var(--ease); }
+@keyframes section-enter {
+  from { opacity: 0; translate: 0 8px; }
+}
 ::view-transition-group(root) { animation-duration: 180ms; }
 ::view-transition-group(project-image) {
   animation-duration: 360ms;
@@ -54,8 +58,16 @@ main, footer {
   line-height: 1.06;
   font-weight: 675;
 }
+.hero h1 > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  #inicio[data-intro="fade"] { --intro-animation: enter; }
+  #inicio[data-intro] :where(#home-title > span, .intro-details > p) {
+    animation: var(--intro-animation, section-enter) 520ms var(--ease) backwards;
+  }
+  #inicio[data-intro] .profession { animation-delay: 120ms; }
+  #inicio[data-intro] .intro-details > p { animation-delay: 240ms; }
+}
 .hero .profession {
-  display: block;
   margin-top: 9px;
   font-size: .79em;
   line-height: 1.12;
@@ -129,6 +141,24 @@ footer { padding-top: clamp(28px, 3vw, 48px); }
 #channels a:hover { color: var(--accent); }
 #channels svg:last-child { color: var(--muted); width: 16px; margin-left: auto; }
 #channels + button { margin-top: 22px; }
+[data-copy] use {
+  transform-origin: center;
+  transition: opacity 140ms, scale 180ms var(--ease);
+}
+.copy-check {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity 120ms, stroke-dashoffset 0s 120ms;
+}
+[data-copy].copied use { opacity: 0; scale: .7; }
+[data-copy].copied .copy-check {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: opacity 100ms 70ms, stroke-dashoffset 300ms var(--ease) 70ms;
+}
 #message-form {
   display: grid;
   align-content: start;

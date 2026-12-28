@@ -188,4 +188,10 @@ function setupProjectCarousel(items) {
     updatePlayback();
   }).observe(viewport);
   setPaused(paused);
+
+  // Al recargar una ficha o recorrer el historial, la tarjeta puede haber salido del carrusel.
+  return function revealProject(hash) {
+    const index = projects.findIndex(project => projectView.href(project) === hash);
+    if (index >= 0 && cards.get(index)?.querySelector("a").tabIndex !== 0) render(index);
+  };
 }

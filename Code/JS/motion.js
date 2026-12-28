@@ -94,12 +94,19 @@ const motion = (() => {
   }
 
   if (available) {
+    const home = document.querySelector("#inicio");
     const resizeHome = () => {
-      if (section?.id !== "inicio") return;
+      if (section !== home) return;
       scene?.layout();
       fitAbout();
     };
-    new ResizeObserver(resizeHome).observe(document.querySelector("#inicio"));
+    new ResizeObserver(resizeHome).observe(home);
+    // La entrada mueve «Sobre mí» sin cambiar su tamaño. Medir de nuevo en su posición final.
+    const afterEntrance = event => {
+      if (event.target === home) resizeHome();
+    };
+    home.addEventListener("animationend", afterEntrance);
+    home.addEventListener("animationcancel", afterEntrance);
     window.addEventListener("resize", resizeHome);
     const finish = event => {
       const group = event.target.closest?.("[data-sc-in].sc-in");

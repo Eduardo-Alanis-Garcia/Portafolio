@@ -18,7 +18,7 @@
   let useShortcuts = preferences.read("shortcuts") !== "false";
   let currentProject;
   let transition;
-  let carouselReady = false;
+  let revealFeatured;
   history.scrollRestoration = "manual";
 
   // La línea pertenece al enlace activo y se ajusta con él al cambiar el ancho o la fuente.
@@ -95,7 +95,7 @@
     const origin = history.state;
     const results = projectCatalog.restore(origin?.catalog);
     const items = origin?.catalog ? results : projects;
-    const route = projectView.resolve(hash, items);
+    const route = projectView.resolve(hash, items, origin?.section);
     if (!route && hash.startsWith("#proyectos/")) history.replaceState(null, "", "#proyectos");
 
     const destination = route ? "#proyectos" : location.hash;
@@ -113,6 +113,9 @@
     if (slide && !step) step = detail.querySelector('.project-step[rel="prev"]')?.hash === hash ? "prev" : "next";
 
     function render() {
+      // En la primera visita desde otra sección, el ascenso ya lo hace la página.
+      if (initial && section !== home) home.dataset.intro = "fade";
+      else if (previous === home && section !== home) home.removeAttribute("data-intro");
       delete root.dataset.loading;
       document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
       for (const link of links) {
@@ -124,19 +127,20 @@
       slides.show(route, items, slide ? step : "");
       if (route && !route.project.cover) keepPreview(source);
       for (const page of pages) page.hidden = page !== section;
-      if (section === home && !carouselReady) {
-        setupProjectCarousel(projects);
-        carouselReady = true;
+      if (section === home) {
+        revealFeatured ??= setupProjectCarousel(projects);
+        if (returning && origin.card) revealFeatured?.(origin.card);
       }
       if (section === catalog) projectCatalog.show(origin?.catalog);
+      const toolRestored = returning && origin.tool && toolStack.restore(origin.tool);
       motion.enter(section);
 
       const heading = section.querySelector("h1");
       document.title = section === home ? homeTitle : heading.textContent.replace(/\.$/, "") + " · " + homeTitle;
       description.content = route?.project.description || homeDescription;
-      const card = returning && cardLink(section, origin.card);
+      const card = returning && origin.card && cardLink(section, origin.card);
       if (card) card.focus({ preventScroll: true });
-      else if (!initial) {
+      else if (!initial && !toolRestored) {
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
       }
@@ -145,10 +149,13 @@
       return route ? detailImage() : card && card.closest(".project").querySelector(".cover img");
     }
 
-    previous.classList.remove("fade");
+    previous.classList.remove("fade", "section-enter");
     if (!animate || !outgoing || !document.startViewTransition) {
+      if (animate && previous !== section) {
+        const involvesDetail = previous === detail || section === detail;
+        section.classList.add(involvesDetail ? "fade" : "section-enter");
+      }
       render();
-      if (animate && !slide) section.classList.add("fade");
       return;
     }
 
@@ -170,8 +177,14 @@
     });
   }
 
+  document.addEventListener("animationend", event => {
+    if (event.target.matches(".page")) event.target.classList.remove("fade", "section-enter");
+  });
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) indicator.getAnimations().forEach(animation => animation.cancel());
+    if (!home.hidden) home.removeAttribute("data-intro");
+    if (!reducedMotion.matches) return;
+    indicator.getAnimations().forEach(animation => animation.cancel());
+    pages.forEach(page => page.classList.remove("fade", "section-enter"));
   });
   theme.addEventListener("click", () => {
     if (reducedMotion.matches || !document.startViewTransition) toggleTheme();
@@ -189,14 +202,20 @@
     // Cada entrada conserva su listado, incluso al recorrer varias fichas y usar Atrás.
     let state = null;
     const card = link.closest(".project") ? link.hash : null;
-    if (card || !catalog.hidden) {
+    if (link.matches(".stack-example")) {
+      state = { section: "#stack", top: window.scrollY, tool: toolStack.snapshot(link.hash) };
+      history.replaceState(state, "");
+    } else if (card || !catalog.hidden) {
       const origin = catalog.hidden
         ? { section: "#inicio", top: window.scrollY, card }
         : projectCatalog.snapshot(card);
       history.replaceState(origin, "");
       if (card) state = origin;
-    } else if (!detail.hidden && (link.rel === "prev" || link.rel === "next" || link.hash === history.state?.section)) {
-      state = history.state;
+    } else if (!detail.hidden) {
+      const origin = history.state;
+      // La cabecera permite ir a Herramientas sin reabrir el diálogo del ejemplo.
+      const back = link.hash === origin?.section && (!origin.tool || link.matches(".project-back"));
+      if (link.rel === "prev" || link.rel === "next" || back) state = origin;
     }
     if (link.hash !== location.hash) history.pushState(state, "", link.hash);
     else history.replaceState(state, "");

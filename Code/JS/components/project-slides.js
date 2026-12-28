@@ -130,7 +130,8 @@ function setupProjectSlides(detail, reducedMotion) {
       drag.link = drag.current.querySelector(`.project-step[rel="${step}"]`);
       if (!reducedMotion.matches) {
         drag.preview?.remove();
-        drag.preview = projectView.detail(projectView.resolve(drag.link.hash, items));
+        const origin = drag.current.querySelector(".project-back").hash;
+        drag.preview = projectView.detail(projectView.resolve(drag.link.hash, items, origin));
         makeInactive(drag.preview);
         detail.append(drag.preview);
       }

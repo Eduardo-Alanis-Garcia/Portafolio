@@ -37,7 +37,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 /* El desborde lateral se recorta en body, sin convertirlo en un contenedor con desplazamiento. */
-:root { overflow-y: auto; }
+:root { overflow-y: auto; scrollbar-gutter: stable; }
 body { overflow-x: clip; }
 [hidden], .symbols { display: none !important; }
 body, h1, h2, h3, p, ol, ul, figure { margin: 0; }
@@ -125,9 +125,13 @@ p { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .button { transition: background-color .18s, color .18s, border-color .18s, scale .14s var(--ease); }
   .button:active { scale: .97; }
-  .more svg { transition: translate .3s var(--ease); }
+  .more svg, .primary .arrow-disc svg { transition: translate .3s var(--ease); }
+  .primary svg:has(use[href="#arrow"]) { --arrow-shift: 3px 0; }
+  .primary svg:has(use[href="#external"]) { --arrow-shift: 2px -2px; }
+  .primary:is(:focus-visible, :active) .arrow-disc svg { translate: var(--arrow-shift, none); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .primary:hover .arrow-disc svg { translate: var(--arrow-shift, none); }
   .more:hover svg:last-child { translate: 3px 0; }
   .more[target="_blank"]:hover svg:last-child { translate: 2px -2px; }
 }

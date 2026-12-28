@@ -65,3 +65,8 @@
 :root[data-motion] #timeline > li[data-pending] .timeline-marker { opacity: 0; scale: .86; }
 :root[data-motion] #timeline > li[data-pending] :is(.timeline-entry > .timeline-content) { opacity: 0; translate: 0 8px; }
 :root[data-motion] #timeline > li[data-pending] summary > svg { opacity: 0; }
+
+/* La sección ya sube 8px. Los elementos visibles conservan su fundido escalonado. */
+:root[data-motion] .section-enter :is([data-sc-in]:not([data-sc-stagger]), [data-sc-stagger] > *, #timeline .timeline-content) {
+  transition-property: opacity;
+}

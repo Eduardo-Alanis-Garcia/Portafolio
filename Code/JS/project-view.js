@@ -15,13 +15,19 @@ const projectView = (() => {
     return `#proyectos/${encodeURIComponent(project.id)}`;
   }
 
-  function resolve(hash, items) {
+  function backLink(section) {
+    if (section === "#inicio") return { href: section, label: "Volver al inicio" };
+    if (section === "#stack") return { href: section, label: "Volver a herramientas" };
+    return { href: "#proyectos", label: "Volver al catálogo" };
+  }
+
+  function resolve(hash, items, section) {
     if (!hash.startsWith("#proyectos/")) return null;
     const index = items.findIndex(item => href(item) === hash);
     if (index < 0) return null;
     const total = items.length;
     return {
-      project: items[index], index, total,
+      project: items[index], index, total, back: backLink(section),
       previous: total > 1 ? items[(index + total - 1) % total] : null,
       next: total > 1 ? items[(index + 1) % total] : null
     };
@@ -149,9 +155,9 @@ const projectView = (() => {
     return `<ul class="project-tools">${items.join("")}</ul>`;
   }
 
-  function projectNavigation({ previous, next, index, total }) {
+  function projectNavigation({ previous, next, index, total, back }) {
     return `<nav class="project-nav" aria-label="Navegación de proyectos">
-      <a class="more project-back" href="#proyectos" aria-keyshortcuts="Escape">${icon("arrow")} Volver al catálogo</a>
+      <a class="more project-back" href="${back.href}" aria-keyshortcuts="Escape">${icon("arrow")} ${back.label}</a>
       ${next ? `
         <span class="project-index">${index + 1} de ${total}</span>
         <a class="project-step" href="${escapeHTML(href(previous))}" rel="prev" aria-keyshortcuts="ArrowLeft" aria-label="Proyecto anterior" title="${escapeHTML(previous.title)}">${icon("chevron")}</a>

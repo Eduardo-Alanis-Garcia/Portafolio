@@ -51,10 +51,10 @@
   <script src="Code/JS/components/carousel.js" defer></script>
   <script src="Code/JS/components/projects.js" defer></script>
   <script src="Code/JS/components/project-slides.js" defer></script>
+  <script src="Code/JS/components/stack.js" defer></script>
   <script src="Code/JS/components/navigation.js" defer></script>
   <script src="Code/JS/components/contact.js" defer></script>
   <script src="Code/JS/components/profile.js" defer></script>
-  <script src="Code/JS/components/stack.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -78,7 +78,6 @@
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5a2 2 0 0 0 2 2h1"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
@@ -116,11 +115,14 @@
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section id="inicio" class="page" aria-labelledby="home-title">
+    <section id="inicio" class="page" aria-labelledby="home-title" data-intro>
       <div class="hero">
         <canvas class="hero-grid" aria-hidden="true"></canvas>
         <div class="intro">
-          <h1 id="home-title">Hola, soy Eduardo Alanís García<span class="period">.</span> <span class="profession">Matemático Aplicado</span></h1>
+          <h1 id="home-title">
+            <span>Hola, soy Eduardo Alanís García<span class="period">.</span></span>
+            <span class="profession">Matemático Aplicado</span>
+          </h1>
         </div>
         <div class="intro-details">
           <p>Soy analista de datos especializado en análisis geoespacial, con <strong>más de 30 soluciones</strong> de datos y plataformas web desarrolladas para el sector público.</p>
@@ -236,7 +238,13 @@
       <div class="contact-layout" data-sc-in data-sc-stagger="90">
         <section aria-label="Canales de contacto">
           <div id="channels"></div>
-          <button type="button" class="button secondary" data-copy><svg aria-hidden="true"><use href="#copy"/></svg><span>Copiar correo</span></button>
+          <button type="button" class="button secondary" data-copy>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#copy"/>
+              <path class="copy-check" pathLength="1" d="m4 12 5 5L20 6"/>
+            </svg>
+            <span>Copiar correo</span>
+          </button>
         </section>
         <form id="message-form">
           <h2>Escríbeme</h2>
@@ -258,7 +266,13 @@
     <div class="footer-content">
       <a class="more" href="#contacto">Contáctame</a>
       <div id="social-links"></div>
-      <a class="button secondary" href="assets/CV_Eduardo Alanis Garcia.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar mi CV</a>
+      <a class="button secondary" href="assets/CV_Eduardo Alanis Garcia.pdf" download>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path class="download-arrow" d="M12 3v12m-5-5 5 5 5-5"/>
+          <path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+        </svg>
+        Descargar mi CV
+      </a>
     </div>
   </footer>
   <dialog id="tool-detail" aria-labelledby="tool-title">

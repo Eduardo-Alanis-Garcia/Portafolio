@@ -2,6 +2,9 @@
   const form = document.querySelector("#message-form");
   const recipient = document.querySelector("#recipient");
   const feedback = document.querySelector("#notice");
+  const download = document.querySelector("footer [download]");
+  const arrow = download.querySelector(".download-arrow");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const phone = contact.phone.replace(/\D/g, "");
   const profiles = [
     { name: "GitHub", symbol: "github", url: contact.github },
@@ -38,20 +41,25 @@
     }
   }
 
-  function notify(message) {
+  function clearFeedback() {
     clearTimeout(timeout);
-    feedback.textContent = message;
-    timeout = setTimeout(() => { feedback.textContent = ""; }, 2800);
+    feedback.textContent = "";
+    document.querySelector("[data-copy].copied")?.classList.remove("copied");
   }
 
-  async function copyText(text, success) {
+  async function copyText(text, success, button) {
     try {
       await navigator.clipboard.writeText(text);
-      notify(success);
     } catch {
       // En algunos navegadores file: y HTTP no tienen acceso al portapapeles.
+      clearFeedback();
       window.prompt("Selecciona y copia el texto", text);
+      return;
     }
+    clearFeedback();
+    button?.classList.add("copied");
+    feedback.textContent = success;
+    timeout = setTimeout(clearFeedback, 2800);
   }
 
   function readDraft() {
@@ -72,10 +80,25 @@
   recipient.href = "mailto:" + contact.email;
 
   for (const button of document.querySelectorAll("[data-copy]")) {
-    button.addEventListener("click", () => copyText(contact.email, "Correo copiado"));
+    button.addEventListener("click", () => copyText(contact.email, "Correo copiado", button));
   }
   document.querySelector("#copy-message").addEventListener("click", () => {
     if (form.reportValidity()) copyText(readDraft().body, "Mensaje copiado");
+  });
+
+  // El enlace inicia la descarga de forma nativa. Solo se mueve la flecha.
+  function stopDownloadAnimation() {
+    arrow.getAnimations().forEach(animation => animation.cancel());
+  }
+  reducedMotion.addEventListener("change", stopDownloadAnimation);
+  download.addEventListener("click", event => {
+    if (event.defaultPrevented || reducedMotion.matches) return;
+    stopDownloadAnimation();
+    arrow.animate({
+      translate: ["none", "0 -1.5px", "0 3px", "none"],
+      stroke: ["currentColor", "var(--accent)", "currentColor"],
+      easing: "ease-in-out"
+    }, 480);
   });
 
   const message = form.elements.message;

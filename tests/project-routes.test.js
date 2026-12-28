@@ -25,6 +25,21 @@ test("Cada enlace abre su ficha y permite recorrer el catálogo en ambos sentido
   }
 });
 
+test("La ficha vuelve a su sección de origen y los enlaces directos llevan al catálogo", () => {
+  const hash = projectView.href(projects[0]);
+  for (const [section, href, label] of [
+    ["#inicio", "#inicio", "Volver al inicio"],
+    ["#proyectos", "#proyectos", "Volver al catálogo"],
+    ["#stack", "#stack", "Volver a herramientas"],
+    [undefined, "#proyectos", "Volver al catálogo"],
+    ["#otro", "#proyectos", "Volver al catálogo"]
+  ]) {
+    const { back } = projectView.resolve(hash, projects, section);
+    assert.equal(back.href, href);
+    assert.equal(back.label, label);
+  }
+});
+
 test("Anterior y siguiente recorren solo los resultados de categoría y búsqueda", () => {
   const matches = vm.runInNewContext(source + "\nmatchesProject");
   const results = projects.filter(item => item.category === "Mapas" && matches(item, "R"));
