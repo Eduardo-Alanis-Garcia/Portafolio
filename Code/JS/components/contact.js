@@ -10,10 +10,10 @@
     { name: "GitHub", symbol: "github", url: contact.github },
     { name: "LinkedIn", symbol: "linkedin", url: contact.linkedin }
   ];
-  const gmail = {
+  const mail = {
     symbol: "mail",
-    url: createGmailLink(contact.email),
-    title: "Redactar en Gmail (se abre en una pestaña nueva)"
+    url: `mailto:${contact.email}`,
+    title: "Redactar en tu aplicación de correo predeterminada"
   };
   let timeout;
 
@@ -68,16 +68,22 @@
 
   renderLinks(document.querySelector("#social-links"), [
     ...profiles,
-    { name: "Correo", ...gmail }
+    { name: "Correo", ...mail }
   ]);
   renderLinks(document.querySelector("#channels"), [
     { name: "Escribir por WhatsApp", symbol: "whatsapp", url: () => createWhatsAppLink(contact) },
     { name: `Llamar`, symbol: "phone", url: `tel:+${phone}` },
     ...profiles,
-    { name: contact.email, ...gmail }
+    { name: contact.email, ...mail },
+    {
+      name: "Escribir en Gmail",
+      symbol: "globe",
+      url: createGmailLink(contact.email),
+      title: "Redactar en Gmail (se abre en una pestaña nueva)"
+    }
   ]);
   recipient.textContent = contact.email;
-  recipient.href = "mailto:" + contact.email;
+  recipient.href = mail.url;
 
   for (const button of document.querySelectorAll("[data-copy]")) {
     button.addEventListener("click", () => copyText(contact.email, "Correo copiado", button));
@@ -107,7 +113,12 @@
   });
   form.addEventListener("submit", event => {
     event.preventDefault();
+    const draft = readDraft();
     document.querySelector("#draft-help").hidden = false;
-    window.open(readDraft().href, "_blank", "noopener,noreferrer");
+    if (event.submitter?.value === "gmail") {
+      window.open(draft.href, "_blank", "noopener,noreferrer");
+    } else {
+      window.location.href = draft.mailto;
+    }
   });
 })();

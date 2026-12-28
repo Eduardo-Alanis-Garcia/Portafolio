@@ -290,6 +290,26 @@ test("El formulario prepara el asunto y el mensaje en Gmail sin añadir destinat
   assert.equal(url.searchParams.get("body"), draft.body);
 });
 
+test("El borrador mailto conserva los alias, el asunto y los saltos CRLF sin añadir destinatarios", () => {
+  const recipient = "contacto+web@example.com";
+  const data = {
+    name: "Ángela & Sol",
+    email: "hola+mapas@example.com",
+    message: "¿Mapas al 100%?\n#1 &cc=otro@example.com\r\nR + SQL &bcc=copia@example.com"
+  };
+  const { mailto } = createDraft(recipient, data);
+  assert.equal(typeof mailto, "string");
+  const url = new URL(mailto);
+  assert.equal(url.protocol, "mailto:");
+  assert.equal(decodeURIComponent(url.pathname), recipient);
+  assert.equal(url.hash, "");
+  assert.deepEqual([...url.searchParams.keys()].sort(), ["body", "subject"]);
+  assert.equal(url.searchParams.get("subject"), "Contacto desde el portafolio · " + data.name);
+  assert.equal(url.searchParams.get("body"), [
+    "¿Mapas al 100%?", "#1 &cc=otro@example.com", "R + SQL &bcc=copia@example.com", "", data.name, data.email
+  ].join("\r\n"));
+});
+
 test("El contenido solo se oculta para animarlo cuando el motor está activo", () => {
   assert.ok(files.includes("Code/vendor/scrollcraft/LICENSE"));
   assert.ok(scripts.indexOf("Code/vendor/scrollcraft/scrollcraft.js") < scripts.indexOf("Code/JS/motion.js"));

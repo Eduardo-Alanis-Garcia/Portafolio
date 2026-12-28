@@ -38,9 +38,11 @@ function createGmailLink(recipient) {
 
 function createDraft(recipient, { name, email, message }) {
   const body = [message.trim(), "", name.trim(), email.trim()].join("\r\n");
-  const subject = "Contacto desde el portafolio · " + name.trim();
-  const href = `${createGmailLink(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return { body, href };
+  const subject = encodeURIComponent("Contacto desde el portafolio · " + name.trim());
+  const href = `${createGmailLink(recipient)}&su=${subject}&body=${encodeURIComponent(body)}`;
+  const mailtoBody = body.replace(/\r\n?|\n/g, "\r\n");
+  const mailto = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(mailtoBody)}`;
+  return { body, href, mailto };
 }
 
 function setupFilters(element, labels, onChange) {

@@ -184,6 +184,9 @@ footer { padding-top: clamp(28px, 3vw, 48px); }
   resize: vertical;
 }
 #message-form button { justify-self: start; }
+@container (max-width: 410px) {
+  #message-form .actions button { width: 100%; }
+}
 #draft-help :is(a, button) { text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
 #notice {
   position: fixed;

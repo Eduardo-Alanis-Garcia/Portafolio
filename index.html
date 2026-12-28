@@ -251,10 +251,13 @@
           <label>Nombre<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*" title="Escribe tu nombre"></label>
           <label>Correo electrónico<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
           <label>Mensaje<textarea name="message" required rows="5" maxlength="1200"></textarea></label>
-          <p>Gmail se abrirá en otra pestaña para que revises el mensaje antes de enviarlo.</p>
-          <button type="submit" class="button primary">Preparar correo <span class="arrow-disc"><svg aria-hidden="true"><use href="#external"/></svg></span></button>
+          <p>Elige dónde revisar el borrador antes de enviarlo.</p>
+          <div class="actions">
+            <button type="submit" value="mailto" class="button primary">Abrir en mi correo <span class="arrow-disc"><svg aria-hidden="true"><use href="#mail"/></svg></span></button>
+            <button type="submit" value="gmail" class="button secondary">Abrir en Gmail <svg aria-hidden="true"><use href="#external"/></svg></button>
+          </div>
           <div id="draft-help" hidden>
-            <p>Si Gmail no muestra el borrador, copia el mensaje y envíalo a <a id="recipient"></a>.</p>
+            <p>Si no se abre el borrador, copia el mensaje y envíalo a <a id="recipient"></a>.</p>
             <button type="button" class="more" id="copy-message">Copiar mensaje</button>
           </div>
         </form>
